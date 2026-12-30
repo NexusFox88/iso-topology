@@ -9,15 +9,32 @@ mode: "custom"
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1>
-      <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">Watch demo · 34s</a></div><a className="iso-dev-manual" href="/getting-started/01-install">Manual setup ↗</a></div>
+      <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#try-an-edit">Try an edit ↓</a></div><a className="iso-dev-manual" href="/getting-started/01-install">Manual setup ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" fetchPriority="high" /></a>
-      <p className="iso-plate-caption">Show how traffic spans two availability zones.</p>
+      <div className="iso-plate-note"><span className="iso-plate-caption">Show how traffic spans two availability zones.</span></div>
       <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
+<section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
+<div className="iso-route-art">
+<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="Orders and Reports both connect to Primary. Primary replicates to Replica." /></a>
+<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">Download project ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">Save SVG ↓</a></div>
+</div>
+<div className="iso-route-copy">
+<h2 id="iso-route-title">Move reads. Keep writes in place.</h2>
+<p>Reporting queries slow down checkout. Send them to Replica and check that orders still go to Primary.</p>
+<div className="iso-route-controls"><button type="button" hidden>Move reads to Replica</button><a href="https://nexusfox88.github.io/iso-topology/?example=replica" target="_blank" rel="noopener">Try in Playground ↗</a></div>
+<div className="iso-route-review">
+<span>primary.isotopo.json</span>
+<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
+<p aria-live="polite">Original project · 4 nodes and 3 connections</p>
+</div>
+<div className="iso-route-resources"><a href="/quickstart">Follow the steps →</a><a href="/articles/verify-architecture-diagram-changes">Check it in CI ↗</a></div>
+</div>
+</section>
 <section className="iso-desktop" aria-labelledby="iso-desktop-heading">
 <div className="iso-desktop-copy">
 <h2 id="iso-desktop-heading">What changed in the diagram?</h2>
@@ -52,22 +69,6 @@ mode: "custom"
 <div className="iso-film-caption"><a href="/examples/custom-logos">Follow the tutorial ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">Download project ↓</a></div>
 </div>
 </section>
-<section className="iso-route" aria-labelledby="iso-route-title">
-<div className="iso-route-art">
-<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="Orders and Reports both connect to Primary. Primary replicates to Replica." /></a>
-<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">Download project ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">Save SVG ↓</a></div>
-</div>
-<div className="iso-route-copy">
-<h2 id="iso-route-title">Review a diagram like code</h2>
-<p>Ask your agent to move reporting queries to a replica. Check the diff to make sure orders still go to the primary.</p>
-<div className="iso-route-controls"><button type="button" hidden>Move reads to Replica</button><a href="/articles/verify-architecture-diagram-changes">Check it in CI ↗</a></div>
-<div className="iso-route-review">
-<span>primary.isotopo.json</span>
-<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
-<p aria-live="polite">Original project · 4 nodes and 3 connections</p>
-</div>
-</div>
-</section>
 <section className="iso-zones" aria-labelledby="iso-zones-title">
 <div className="iso-zone-head">
 <div><h2 id="iso-zones-title">How many pods survive a zone outage?</h2>
@@ -82,7 +83,7 @@ mode: "custom"
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions/office-network">Review wiring ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a data-office-editor="" href="/solutions/office-network">Review wiring ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
@@ -101,9 +102,9 @@ mode: "custom"
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="Enlarge DuckDB"><img src="/assets/plates/duckdb.svg" alt="Query data from different sources in DuckDB." width="3565" height="2014" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Show how DuckDB queries multiple sources.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Download project ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="azure-jobs">
-        <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions and queue storage" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Show which functions handle background jobs.</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
+      <div className="iso-work" data-work="azure-hub">
+        <a className="iso-work-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-hub.svg" alt="Azure hub with VPN gateway and two spokes" width="1811" height="1159" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-hub.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Trace traffic through the hub firewall.</p><div className="iso-work-actions"><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="Enlarge Databricks"><img src="/assets/plates/databricks.svg" alt="From Delta tables to model serving" width="2159" height="1494" loading="lazy" /></a>
@@ -117,9 +118,9 @@ mode: "custom"
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="Enlarge Snowflake"><img src="/assets/plates/snowflake.svg" alt="Share approved views with BI tools and an agent." width="1886" height="1236" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>See who can query shared views.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Download project ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="gcp-sensors">
-        <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="Telemetry from sensors to BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Trace sensor data into BigQuery.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
+      <div className="iso-work" data-work="gcp-regions">
+        <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud regional APIs behind a global load balancer" width="1704" height="1117" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Follow requests across two regions.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" loading="lazy" /></a>

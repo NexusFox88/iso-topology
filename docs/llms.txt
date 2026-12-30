@@ -89,7 +89,7 @@
 - [Share a wiring plan and a presentation](https://iso-topology.beauty/guides/deliver.md): Render a flat plan and an isometric SVG from one file. Verify a cable in both views and package the editable source for offline use.
 - [Review an Azure private app before writing Terraform](https://iso-topology.beauty/guides/design-architecture-before-terraform.md): Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation.
 - [Keep editing an AI-generated architecture diagram](https://iso-topology.beauty/guides/edit-ai-generated-diagrams.md): Watch an actual agent-to-editor-to-agent source handoff, download all four YAML stages, and reproduce the next edit without losing a label change.
-- [Embed a diagram in an application](https://iso-topology.beauty/guides/embed.md): Choose a static SVG, a Go renderer, or a preview SDK for Node.js, React and Vue. Test a view switch before wiring up persistence.
+- [Embed a diagram in an application](https://iso-topology.beauty/guides/embed.md): Trace two hops in EventCatalog or inspect a Quarkus dependency in two views. Choose a renderer and decide where to save edits.
 - [Extend the renderer](https://iso-topology.beauty/guides/extending.md): Find the implementation, preserve the public API, and verify new shapes, fields, layout engines, and composition features.
 - [Frequently asked questions](https://iso-topology.beauty/guides/faq.md): Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
 - [Keep multiple architecture diagrams consistent](https://iso-topology.beauty/guides/keep-diagram-views-consistent.md): Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
@@ -220,7 +220,7 @@
 - [把布线图和汇报图交给不同的人](https://iso-topology.beauty/zh/guides/deliver.md): 一份网络工程导出两张 SVG。交付前核对端口，保留可编辑工程，断网后也能打开。
 - [写 Terraform 前，先评审 Azure 私网应用的三条路径](https://iso-topology.beauty/zh/guides/design-architecture-before-terraform.md): 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
-- [把架构图放进自己的应用](https://iso-topology.beauty/zh/guides/embed.md): 按需选择 SVG、Go 渲染器或 Node.js、React、Vue 预览版 SDK，先验证切换视图，再接入保存逻辑。
+- [把架构图放进自己的应用](https://iso-topology.beauty/zh/guides/embed.md): 从 EventCatalog 追踪两跳消息，或在两种视图中核对 Quarkus 依赖。按数据来源和保存方式选择接入路径。
 - [扩展绘图引擎](https://iso-topology.beauty/zh/guides/extending.md): 为形状、布局和字段编辑器添加能力，验证 CLI、Go 和 Studio 的行为一致。
 - [从第一次绘图到交付的常见问题](https://iso-topology.beauty/zh/guides/faq.md): 根据图源、编辑、导出和 Agent 接入中的具体问题查找解决办法。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。

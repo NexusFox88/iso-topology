@@ -1,21 +1,92 @@
 ---
 title: "把架构图放进自己的应用"
 sidebarTitle: "嵌入应用"
-description: "按需选择 SVG、Go 渲染器或 Node.js、React、Vue 预览版 SDK，先验证切换视图，再接入保存逻辑。"
+description: "从 EventCatalog 追踪两跳消息，或在两种视图中核对 Quarkus 依赖。按数据来源和保存方式选择接入路径。"
 ---
 
-只读页面可以[导出两张 SVG](/zh/guides/deliver)，切换图片地址，并为不同视图提供相应的替代文字。需要选择节点、在线编辑或重新渲染时，保留工程。
+支付服务收到什么事件才会放行？从一个服务出发，沿着事件找到发布者。
 
-## 在服务端渲染
+## EventCatalog
 
-- **Go**。[运行 Go 示例](/zh/reference/examples)，对照 CLI 输出，再通过[公共 API](/zh/reference/api)接入服务。
-- **Node.js**。按照[预览版示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example)配套安装 SDK `0.1.0-alpha.4` 和 0.30.0 渲染器。在空目录准备好两个组件后运行 `node preview.mjs`，检查 `top.svg` 和 `iso.svg` 里的 C17。
+在空目录中使用 Node.js 24 运行以下命令。适配器通过 `@eventcatalog/sdk` 2.35.0 读取本地 MDX，输出 Mermaid。这一步无需启动目录站点或安装 iso-topology CLI。
 
-## 在浏览器渲染
+```sh
+git clone --depth 1 https://github.com/NexusFox88/iso-topology-diagrams-example.git
+cd iso-topology-diagrams-example/network-events
+npm ci --ignore-scripts
+node adapter.mjs catalog/after --resource services/PaymentService@2.0.0 --depth 2 --stdout
+```
 
-通过 HTTP 打开[网页示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web)。先看静态预览，再选 **Explore diagram**，切换视图。React 18/19 用 `projection` 和 `onProjectionChange`，Vue 3.4+ 用 `v-model:projection`。切换前后应能跟住同一节点的 ID。
+预期得到 **3 个节点和 2 条连线**。第一跳找到事件，第二跳找到发布者。
 
-SDK 预览版有独立安装步骤。CLI 的 npm 包提供本地命令。保存前比较磁盘上的当前文件与打开时的版本。如果别人已修改，先另存副本，[检查差异](/zh/articles/verify-architecture-diagram-changes)。
+```text
+FraudService → FraudCleared → PaymentService
+```
+
+[输入目录](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/catalog/after) · [Mermaid](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/events.mmd) · [平面图](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/top.svg) · [2.5D](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/iso.svg) · [可编辑工程](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/diagram.isotopo.json)
+
+要生成双视图，按[环境说明](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events#run-locally)装好 Python 3.12、PyYAML 6.0.3 和 `isotopo` 0.31.0。从刚才的目录运行，输出到新目录。
+
+```sh
+node adapter.mjs catalog/after out/payment --resource services/PaymentService@2.0.0 --depth 2
+isotopo studio out/payment/diagram.isotopo.json
+```
+
+换成自己的目录和带版本的服务 ID。[适配器](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md)按声明的关系出图。Studio 修改导出的副本，原目录保持不变。
+
+## Quarkus
+
+哪个接口依赖 H2？Parcel Desk 示例使用架构原型导出的 `/q/arch` 快照。接入实际应用前，先确认它能提供同格式的 JSON。
+
+[下载离线查看器](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/index.html) · [输入快照](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/snapshots/before.json) · [可编辑工程](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/architecture.isotopo.json)
+
+保存 HTML 后在本地打开。选择 **What depends on H2?**，再切到 **Flat**。H2 应保持选中。沿着 `ParcelApi → Dispatch → ParcelStore → H2` 核对依赖。
+
+从上一节的示例目录开始，需要 Python 3.10 以上和 `isotopo` 0.31.0。
+
+```sh
+cd ../quarkus-arch
+python3 adapter.py snapshots/before.json initial --strict
+```
+
+打开 `initial/index.html`，检查 7 个组件和 6 条关系。用 Studio 编辑 `initial/architecture.isotopo.json`。两个适配器都是独立示例，均不回写上游。
+
+<span id="runtimes" />
+
+## 选择接入方式
+
+只读页面可以[导出两张 SVG](/zh/guides/deliver)，切换图片时同步切换替代文字。需要编辑时，保留打开时的源文件，保存前先和当前版本对比。
+
+| 输入与交付方式 | 运行 | 结果与限制 |
+| --- | --- | --- |
+| [Go](/zh/reference/examples) 0.31.0 · `api -> db` | `go run . > diagram.svg` | 服务端生成 SVG 和诊断，应用负责保存。 |
+| [Node SDK](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) 0.1.0-alpha.4 · C17 | `node preview.mjs` | 本地预览，生成两张 SVG，宿主负责保存。 |
+| [EventCatalog](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) · MDX | `node adapter.mjs catalog/after --stdout` | Node 24 示例，输出整个示例目录的 Mermaid。 |
+| [Quarkus](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/quarkus-arch) · JSON | `python3 adapter.py snapshots/before.json initial --strict` | 离线 HTML 和工程，只展示快照。 |
+| [NetBox](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/netbox-importer.zip) · office.json | `node import.mjs --file example/office.json first` | Node 20+ 配合 handoff-preview.1，本地编辑 physical.isotopo.json，不更新资产库。 |
+| [MkDocs](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/mkdocs-preview.zip) · office | `mkdocs build --strict` | MkDocs 1.6.1 配合插件 0.1.0a2，生成静态页，修改后需重建。 |
+| [Backstage](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage) · office | `node integrations/backstage/build.mjs` | 参数见下方。源码示例，实体页只读预生成的 JSON。 |
+| [Grafana](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/grafana) · C17 | `node integrations/grafana/build.mjs dist/panels` | 本地未签名面板，查询更新状态，布线固定。 |
+
+按 [NetBox](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/netbox) 和 [MkDocs](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/mkdocs) 的说明解压，配合支持 bridge 的 CLI。Backstage 和 Grafana 从同一份 0.31.0 源码构建 CLI 和依赖。按 [Backstage 示例](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage#build-the-two-examples)传入实体引用、UID、两份工程和输出路径。
+
+从源码仓库根目录运行，使用测试实体，输出到新文件。
+
+```sh
+npm ci --prefix integrations --ignore-scripts
+export ISOTOPO_BINARY="$(command -v isotopo)"
+node integrations/backstage/build.mjs component:default/office office-uid \
+  docs/assets/office-network/before.isotopo.json \
+  docs/assets/office-network/office-network.isotopo.json office-snapshot.json
+```
+
+## 为 SDK 指定渲染器
+
+[Node 示例](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example)从预览压缩包安装 SDK，单独传入 0.30.0 二进制路径。CLI 的 npm 包只提供命令。使用 0.31.0 时，把 `version` 也设为 `0.31.0`，版本不匹配会在出图前报错。两组匹配的配置都已实测，平面图和等距图中都能找到 C17。
+
+原生服务可直接使用 [Go API](/zh/reference/api)。通过 HTTP 打开[网页示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web)。先看静态预览，再选 **Explore diagram**，切换视图。React 18/19 用 `projection` 和 `onProjectionChange`，Vue 3.4+ 用 `v-model:projection`。切换前后应能跟住同一节点的 ID。
+
+如果源文件已变化，先另存副本再[审查差异](/zh/articles/verify-architecture-diagram-changes)。
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />

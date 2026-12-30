@@ -1,21 +1,92 @@
 ---
 title: "Embed a diagram in an application"
 sidebarTitle: "Embed a diagram"
-description: "Choose a static SVG, a Go renderer, or a preview SDK for Node.js, React and Vue. Test a view switch before wiring up persistence."
+description: "Trace two hops in EventCatalog or inspect a Quarkus dependency in two views. Choose a renderer and decide where to save edits."
 ---
 
-For a read-only page, [export two SVGs](/guides/deliver) and switch the image source. Give each view its own alt text. Keep the project if you need selection, editing or live rendering.
+Which event lets a payment go through? Start with one service and trace its input back to the publisher.
 
-## Render on the server
+## EventCatalog
 
-- **Go.** [Run the Go example](/reference/examples) and compare the output with the CLI. Use the [public API](/reference/api) for a native service.
-- **Node.js.** Follow the [versioned preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example). It pairs SDK `0.1.0-alpha.4` with the 0.30.0 renderer. In an empty directory, run `node preview.mjs` after installing the two components. Check C17 in both `top.svg` and `iso.svg`.
+Run this in a new directory with Node.js 24. The adapter reads local MDX with `@eventcatalog/sdk` 2.35.0 and prints Mermaid. No running catalog or iso-topology CLI is required for this step.
 
-## Render in a browser
+```sh
+git clone --depth 1 https://github.com/NexusFox88/iso-topology-diagrams-example.git
+cd iso-topology-diagrams-example/network-events
+npm ci --ignore-scripts
+node adapter.mjs catalog/after --resource services/PaymentService@2.0.0 --depth 2 --stdout
+```
 
-[Run the web preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web) over HTTP. Start with the poster, select **Explore diagram**, then switch views. Use React 18/19 with `projection` and `onProjectionChange` or Vue 3.4+ with `v-model:projection`. Keep the selected ID when switching views.
+Expect **three nodes and two edges**. One hop finds the event. The second finds its publisher.
 
-The SDK is a preview with its own installation steps. The CLI npm package supplies native commands. For edits, compare the current file with the version you opened before saving. If it changed, offer a copy and [review the difference](/articles/verify-architecture-diagram-changes).
+```text
+FraudService → FraudCleared → PaymentService
+```
+
+[Input MDX](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/catalog/after) · [Mermaid](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/events.mmd) · [Flat](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/top.svg) · [2.5D](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/iso.svg) · [Editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/diagram.isotopo.json)
+
+For both projections, follow [local setup](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events#run-locally) with Python 3.12, PyYAML 6.0.3 and `isotopo` 0.31.0. In the same folder, export to a new directory.
+
+```sh
+node adapter.mjs catalog/after out/payment --resource services/PaymentService@2.0.0 --depth 2
+isotopo studio out/payment/diagram.isotopo.json
+```
+
+Replace `catalog/after` and the versioned service ID with your own. [The adapter](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) reads declared relationships. Studio saves the copy and leaves the catalog untouched.
+
+## Quarkus
+
+Which endpoint depends on H2? Parcel Desk uses a `/q/arch` snapshot from the architecture prototype. Check that your application exposes the same JSON format before using its URL.
+
+[Download offline viewer](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/index.html) · [Snapshot](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/snapshots/before.json) · [Editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/architecture.isotopo.json)
+
+Save the HTML and open it locally. Select **What depends on H2?** and switch to **Flat**. H2 should stay selected. Follow `ParcelApi → Dispatch → ParcelStore → H2`.
+
+From the EventCatalog example directory, use Python 3.10+ and `isotopo` 0.31.0.
+
+```sh
+cd ../quarkus-arch
+python3 adapter.py snapshots/before.json initial --strict
+```
+
+Open `initial/index.html`. Expect seven components and six relationships. Edit `initial/architecture.isotopo.json` in Studio. Both adapters are independent examples. Neither writes to the upstream tool.
+
+<span id="runtimes" />
+
+## Choose how to deliver the diagram
+
+For a read-only page, [export two SVGs](/guides/deliver) and switch the image and alt text together. For edits, compare the original with the current file before saving.
+
+| Input and distribution | Run | Result and limits |
+| --- | --- | --- |
+| [Go](/reference/examples) 0.31.0 · `api -> db` | `go run . > diagram.svg` | Server SVG and diagnostics. Your app stores the source. |
+| [Node SDK](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) 0.1.0-alpha.4 · C17 | `node preview.mjs` | Local preview, two SVGs. Only the host saves edits. |
+| [EventCatalog](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) · MDX | `node adapter.mjs catalog/after --stdout` | Node 24 example. Mermaid for the whole sample catalog. |
+| [Quarkus](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/quarkus-arch) · JSON | `python3 adapter.py snapshots/before.json initial --strict` | Offline HTML and project. Snapshot only. |
+| [NetBox](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/netbox-importer.zip) · office.json | `node import.mjs --file example/office.json first` | Node 20+, handoff-preview.1. Edit physical.isotopo.json locally. No inventory writes. |
+| [MkDocs](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/mkdocs-preview.zip) · office | `mkdocs build --strict` | Plugin 0.1.0a2 for MkDocs 1.6.1. Static pages, rebuild after edits. |
+| [Backstage](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage) · office | `node integrations/backstage/build.mjs` | Source example. Read-only entity JSON. Run with the arguments below. |
+| [Grafana](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/grafana) · C17 | `node integrations/grafana/build.mjs dist/panels` | Unsigned local panel. Queries update status, wiring stays fixed. |
+
+Use the [NetBox](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/netbox) and [MkDocs](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/mkdocs) archive instructions with a bridge-capable CLI. For Backstage and Grafana, build the CLI and dependencies from the same 0.31.0 checkout. Pass the entity reference, UID, two projects and output path as in the [Backstage example](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage#build-the-two-examples).
+
+Run from the source checkout with a test entity and a new output file.
+
+```sh
+npm ci --prefix integrations --ignore-scripts
+export ISOTOPO_BINARY="$(command -v isotopo)"
+node integrations/backstage/build.mjs component:default/office office-uid \
+  docs/assets/office-network/before.isotopo.json \
+  docs/assets/office-network/office-network.isotopo.json office-snapshot.json
+```
+
+## Pair the SDK with its renderer
+
+The [Node example](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) installs a preview tarball and passes a separate 0.30.0 binary path. The CLI npm package supplies commands only. If you supply 0.31.0, set `version` to `0.31.0` too. A mismatch stops the example before rendering. We checked C17 with both matching configurations in `top.svg` and `iso.svg`.
+
+[Use the Go API](/reference/api) for a native service. [Run the web preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web) over HTTP. Start with the poster, select **Explore diagram**, then switch views. Use React 18/19 with `projection` and `onProjectionChange` or Vue 3.4+ with `v-model:projection`. Keep the selected ID when switching views.
+
+If the source has changed, save a copy and [review the difference](/articles/verify-architecture-diagram-changes).
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />

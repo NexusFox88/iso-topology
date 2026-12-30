@@ -6,9 +6,15 @@ description: "画出订单和报表访问数据库的路径，把报表查询改
 
 每天生成报表时，下单会变慢。能不能让报表去读副本，订单照常写入主库？先看图里的绿色连线。
 
-![改动前，订单服务 Orders 写入主库 Primary，报表 Reports 也从主库读取。](/assets/read-routing/primary.png)
+[在浏览器里动手试](https://nexusfox88.github.io/iso-topology/?example=replica)。点击 **Read from Replica**，切到 **Top-down**，检查订单仍写入主库，再切回 **Isometric**，点击 **Save project**。前后视角一致，才能比较连线走向。这是练习场的实际录屏。
 
-[下载起始工程](/assets/read-routing/primary.isotopo.json) · [用编辑器或命令行开始](/zh/start)
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/try.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" aria-label="14 秒看完报表改线、平面图核对和工程下载">
+<source src="/assets/read-routing/try.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+[原图 (PNG)](/assets/read-routing/primary.png) · [下载起始工程](/assets/read-routing/primary.isotopo.json) · [用编辑器或命令行开始](/zh/start)
 
 <span id="让-agent-安装并出图" />
 <span id="2-说出你想看的图" />

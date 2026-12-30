@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>安装 VS Code 扩展</strong></a> ·
-  <a href="#在浏览器里改一处">在线试改</a> ·
+  <a href="https://nexusfox88.github.io/iso-topology/?example=replica">在线试改</a> ·
+  <a href="https://iso-topology.beauty/zh/guides/embed">集成到我的应用</a> ·
   <a href="#让-agent-画第一张图">让 Agent 画图</a> ·
   <a href="#手动安装">安装 CLI</a> ·
   <a href="https://iso-topology.beauty/zh/evaluation">动手评测</a> ·
@@ -29,6 +30,8 @@
 [![VS Code 中选中 ClickPipes，左侧定位到相应的 YAML](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/zh/articles/clickhouse-two-views)
 
 [下载 ClickHouse 工程](docs/assets/plates/clickhouse.isotopo.json) · [29 秒看完第一次画图](https://iso-topology.beauty/assets/editor/orders-cache.mp4) · [在 Cursor 里审查告警分支](https://iso-topology.beauty/zh/integrations/cursor) · [在 Obsidian 中引用](https://iso-topology.beauty/zh/integrations/obsidian)
+
+**已有依赖数据？** 画出 [PaymentService 的两跳上游](https://iso-topology.beauty/zh/guides/embed#eventcatalog)，或在两种视图中追踪 [Quarkus 请求如何到达 H2](https://iso-topology.beauty/zh/guides/embed#quarkus)。
 
 ## 审查一次换线
 

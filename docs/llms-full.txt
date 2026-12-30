@@ -9736,20 +9736,91 @@ The [artifact provenance](../assets/evidence/2026-12-02/source-handoff/provenanc
 ## Embed a diagram in an application
 Source: https://iso-topology.beauty/guides/embed
 
-Choose a static SVG, a Go renderer, or a preview SDK for Node.js, React and Vue. Test a view switch before wiring up persistence.
+Trace two hops in EventCatalog or inspect a Quarkus dependency in two views. Choose a renderer and decide where to save edits.
 
-For a read-only page, [export two SVGs](/guides/deliver) and switch the image source. Give each view its own alt text. Keep the project if you need selection, editing or live rendering.
+Which event lets a payment go through? Start with one service and trace its input back to the publisher.
 
-## Render on the server
+## EventCatalog
 
-- **Go.** [Run the Go example](/reference/examples) and compare the output with the CLI. Use the [public API](/reference/api) for a native service.
-- **Node.js.** Follow the [versioned preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example). It pairs SDK `0.1.0-alpha.4` with the 0.30.0 renderer. In an empty directory, run `node preview.mjs` after installing the two components. Check C17 in both `top.svg` and `iso.svg`.
+Run this in a new directory with Node.js 24. The adapter reads local MDX with `@eventcatalog/sdk` 2.35.0 and prints Mermaid. No running catalog or iso-topology CLI is required for this step.
 
-## Render in a browser
+```sh
+git clone --depth 1 https://github.com/NexusFox88/iso-topology-diagrams-example.git
+cd iso-topology-diagrams-example/network-events
+npm ci --ignore-scripts
+node adapter.mjs catalog/after --resource services/PaymentService@2.0.0 --depth 2 --stdout
+```
 
-[Run the web preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web) over HTTP. Start with the poster, select **Explore diagram**, then switch views. Use React 18/19 with `projection` and `onProjectionChange` or Vue 3.4+ with `v-model:projection`. Keep the selected ID when switching views.
+Expect **three nodes and two edges**. One hop finds the event. The second finds its publisher.
 
-The SDK is a preview with its own installation steps. The CLI npm package supplies native commands. For edits, compare the current file with the version you opened before saving. If it changed, offer a copy and [review the difference](/articles/verify-architecture-diagram-changes).
+```text
+FraudService → FraudCleared → PaymentService
+```
+
+[Input MDX](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/catalog/after) · [Mermaid](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/events.mmd) · [Flat](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/top.svg) · [2.5D](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/iso.svg) · [Editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/diagram.isotopo.json)
+
+For both projections, follow [local setup](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events#run-locally) with Python 3.12, PyYAML 6.0.3 and `isotopo` 0.31.0. In the same folder, export to a new directory.
+
+```sh
+node adapter.mjs catalog/after out/payment --resource services/PaymentService@2.0.0 --depth 2
+isotopo studio out/payment/diagram.isotopo.json
+```
+
+Replace `catalog/after` and the versioned service ID with your own. [The adapter](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) reads declared relationships. Studio saves the copy and leaves the catalog untouched.
+
+## Quarkus
+
+Which endpoint depends on H2? Parcel Desk uses a `/q/arch` snapshot from the architecture prototype. Check that your application exposes the same JSON format before using its URL.
+
+[Download offline viewer](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/index.html) · [Snapshot](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/snapshots/before.json) · [Editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/architecture.isotopo.json)
+
+Save the HTML and open it locally. Select **What depends on H2?** and switch to **Flat**. H2 should stay selected. Follow `ParcelApi → Dispatch → ParcelStore → H2`.
+
+From the EventCatalog example directory, use Python 3.10+ and `isotopo` 0.31.0.
+
+```sh
+cd ../quarkus-arch
+python3 adapter.py snapshots/before.json initial --strict
+```
+
+Open `initial/index.html`. Expect seven components and six relationships. Edit `initial/architecture.isotopo.json` in Studio. Both adapters are independent examples. Neither writes to the upstream tool.
+
+<span id="runtimes" />
+
+## Choose how to deliver the diagram
+
+For a read-only page, [export two SVGs](/guides/deliver) and switch the image and alt text together. For edits, compare the original with the current file before saving.
+
+| Input and distribution | Run | Result and limits |
+| --- | --- | --- |
+| [Go](/reference/examples) 0.31.0 · `api -> db` | `go run . > diagram.svg` | Server SVG and diagnostics. Your app stores the source. |
+| [Node SDK](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) 0.1.0-alpha.4 · C17 | `node preview.mjs` | Local preview, two SVGs. Only the host saves edits. |
+| [EventCatalog](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) · MDX | `node adapter.mjs catalog/after --stdout` | Node 24 example. Mermaid for the whole sample catalog. |
+| [Quarkus](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/quarkus-arch) · JSON | `python3 adapter.py snapshots/before.json initial --strict` | Offline HTML and project. Snapshot only. |
+| [NetBox](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/netbox-importer.zip) · office.json | `node import.mjs --file example/office.json first` | Node 20+, handoff-preview.1. Edit physical.isotopo.json locally. No inventory writes. |
+| [MkDocs](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/mkdocs-preview.zip) · office | `mkdocs build --strict` | Plugin 0.1.0a2 for MkDocs 1.6.1. Static pages, rebuild after edits. |
+| [Backstage](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage) · office | `node integrations/backstage/build.mjs` | Source example. Read-only entity JSON. Run with the arguments below. |
+| [Grafana](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/grafana) · C17 | `node integrations/grafana/build.mjs dist/panels` | Unsigned local panel. Queries update status, wiring stays fixed. |
+
+Use the [NetBox](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/netbox) and [MkDocs](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/mkdocs) archive instructions with a bridge-capable CLI. For Backstage and Grafana, build the CLI and dependencies from the same 0.31.0 checkout. Pass the entity reference, UID, two projects and output path as in the [Backstage example](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage#build-the-two-examples).
+
+Run from the source checkout with a test entity and a new output file.
+
+```sh
+npm ci --prefix integrations --ignore-scripts
+export ISOTOPO_BINARY="$(command -v isotopo)"
+node integrations/backstage/build.mjs component:default/office office-uid \
+  docs/assets/office-network/before.isotopo.json \
+  docs/assets/office-network/office-network.isotopo.json office-snapshot.json
+```
+
+## Pair the SDK with its renderer
+
+The [Node example](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) installs a preview tarball and passes a separate 0.30.0 binary path. The CLI npm package supplies commands only. If you supply 0.31.0, set `version` to `0.31.0` too. A mismatch stops the example before rendering. We checked C17 with both matching configurations in `top.svg` and `iso.svg`.
+
+[Use the Go API](/reference/api) for a native service. [Run the web preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web) over HTTP. Start with the poster, select **Explore diagram**, then switch views. Use React 18/19 with `projection` and `onProjectionChange` or Vue 3.4+ with `v-model:projection`. Keep the selected ID when switching views.
+
+If the source has changed, save a copy and [review the difference](/articles/verify-architecture-diagram-changes).
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />
@@ -12416,15 +12487,32 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1>
-      <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">Watch demo · 34s</a></div><a className="iso-dev-manual" href="/getting-started/01-install">Manual setup ↗</a></div>
+      <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#try-an-edit">Try an edit ↓</a></div><a className="iso-dev-manual" href="/getting-started/01-install">Manual setup ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" fetchPriority="high" /></a>
-      <p className="iso-plate-caption">Show how traffic spans two availability zones.</p>
+      <div className="iso-plate-note"><span className="iso-plate-caption">Show how traffic spans two availability zones.</span></div>
       <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
+<section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
+<div className="iso-route-art">
+<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="Orders and Reports both connect to Primary. Primary replicates to Replica." /></a>
+<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">Download project ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">Save SVG ↓</a></div>
+</div>
+<div className="iso-route-copy">
+<h2 id="iso-route-title">Move reads. Keep writes in place.</h2>
+<p>Reporting queries slow down checkout. Send them to Replica and check that orders still go to Primary.</p>
+<div className="iso-route-controls"><button type="button" hidden>Move reads to Replica</button><a href="https://nexusfox88.github.io/iso-topology/?example=replica" target="_blank" rel="noopener">Try in Playground ↗</a></div>
+<div className="iso-route-review">
+<span>primary.isotopo.json</span>
+<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
+<p aria-live="polite">Original project · 4 nodes and 3 connections</p>
+</div>
+<div className="iso-route-resources"><a href="/quickstart">Follow the steps →</a><a href="/articles/verify-architecture-diagram-changes">Check it in CI ↗</a></div>
+</div>
+</section>
 <section className="iso-desktop" aria-labelledby="iso-desktop-heading">
 <div className="iso-desktop-copy">
 <h2 id="iso-desktop-heading">What changed in the diagram?</h2>
@@ -12459,22 +12547,6 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
 <div className="iso-film-caption"><a href="/examples/custom-logos">Follow the tutorial ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">Download project ↓</a></div>
 </div>
 </section>
-<section className="iso-route" aria-labelledby="iso-route-title">
-<div className="iso-route-art">
-<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="Orders and Reports both connect to Primary. Primary replicates to Replica." /></a>
-<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">Download project ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">Save SVG ↓</a></div>
-</div>
-<div className="iso-route-copy">
-<h2 id="iso-route-title">Review a diagram like code</h2>
-<p>Ask your agent to move reporting queries to a replica. Check the diff to make sure orders still go to the primary.</p>
-<div className="iso-route-controls"><button type="button" hidden>Move reads to Replica</button><a href="/articles/verify-architecture-diagram-changes">Check it in CI ↗</a></div>
-<div className="iso-route-review">
-<span>primary.isotopo.json</span>
-<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
-<p aria-live="polite">Original project · 4 nodes and 3 connections</p>
-</div>
-</div>
-</section>
 <section className="iso-zones" aria-labelledby="iso-zones-title">
 <div className="iso-zone-head">
 <div><h2 id="iso-zones-title">How many pods survive a zone outage?</h2>
@@ -12489,7 +12561,7 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions/office-network">Review wiring ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a data-office-editor="" href="/solutions/office-network">Review wiring ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
@@ -12508,9 +12580,9 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="Enlarge DuckDB"><img src="/assets/plates/duckdb.svg" alt="Query data from different sources in DuckDB." width="3565" height="2014" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Show how DuckDB queries multiple sources.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Download project ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="azure-jobs">
-        <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions and queue storage" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Show which functions handle background jobs.</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
+      <div className="iso-work" data-work="azure-hub">
+        <a className="iso-work-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-hub.svg" alt="Azure hub with VPN gateway and two spokes" width="1811" height="1159" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-hub.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Trace traffic through the hub firewall.</p><div className="iso-work-actions"><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="Enlarge Databricks"><img src="/assets/plates/databricks.svg" alt="From Delta tables to model serving" width="2159" height="1494" loading="lazy" /></a>
@@ -12524,9 +12596,9 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="Enlarge Snowflake"><img src="/assets/plates/snowflake.svg" alt="Share approved views with BI tools and an agent." width="1886" height="1236" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>See who can query shared views.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Download project ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="gcp-sensors">
-        <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="Telemetry from sensors to BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Trace sensor data into BigQuery.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
+      <div className="iso-work" data-work="gcp-regions">
+        <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud regional APIs behind a global load balancer" width="1704" height="1117" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Follow requests across two regions.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" loading="lazy" /></a>
@@ -12603,6 +12675,7 @@ Source: https://iso-topology.beauty/integrations
 Install one drawing skill for your coding agent. Review the saved project in VS Code or Cursor, embed it in Obsidian, or render it in CI.
 
 <div className="iso-gallery iso-directory iso-integrations" lang="en" data-home-path="/integrations">
+<div className="iso-build-path"><a href="/guides/embed"><strong>Build into my app →</strong><span>Render an EventCatalog service or a Quarkus dependency graph.</span></a><a href="/guides/embed#runtimes">Compare options ↗</a></div>
 <section id="agents" className="iso-desk">
 <div className="iso-desk-body">
 <h1>Draw with your coding agent</h1>
@@ -12847,9 +12920,15 @@ Give a coding agent a four-part order system. Move reporting reads to a replica,
 
 An end-of-day report slows down checkout. Can we move the report to a replica and leave order writes alone? Follow the green line in this example.
 
-![Before the change, Reports reads Primary and Orders writes to Primary.](/assets/read-routing/primary.png)
+[Try it in your browser](https://nexusfox88.github.io/iso-topology/?example=replica). Select **Read from Replica**, check the write path in **Top-down**, then switch back to **Isometric** before you **Save project**. Matching views let you compare route geometry. This 14-second recording shows the Playground steps.
 
-[Open the starting project](/assets/read-routing/primary.isotopo.json) · [Choose an editor or terminal instead](/start)
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/try.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" aria-label="Move the reporting query, check both paths and save the project in 14 seconds">
+<source src="/assets/read-routing/try.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+[Before (PNG)](/assets/read-routing/primary.png) · [Open the starting project](/assets/read-routing/primary.isotopo.json) · [Choose an editor or terminal instead](/start)
 
 <span id="let-your-agent-install-and-draw" />
 <span id="2-say-what-you-want-to-see" />
@@ -26240,20 +26319,91 @@ isotopo render architecture.yaml ./out
 ## 把架构图放进自己的应用
 Source: https://iso-topology.beauty/zh/guides/embed
 
-按需选择 SVG、Go 渲染器或 Node.js、React、Vue 预览版 SDK，先验证切换视图，再接入保存逻辑。
+从 EventCatalog 追踪两跳消息，或在两种视图中核对 Quarkus 依赖。按数据来源和保存方式选择接入路径。
 
-只读页面可以[导出两张 SVG](/zh/guides/deliver)，切换图片地址，并为不同视图提供相应的替代文字。需要选择节点、在线编辑或重新渲染时，保留工程。
+支付服务收到什么事件才会放行？从一个服务出发，沿着事件找到发布者。
 
-## 在服务端渲染
+## EventCatalog
 
-- **Go**。[运行 Go 示例](/zh/reference/examples)，对照 CLI 输出，再通过[公共 API](/zh/reference/api)接入服务。
-- **Node.js**。按照[预览版示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example)配套安装 SDK `0.1.0-alpha.4` 和 0.30.0 渲染器。在空目录准备好两个组件后运行 `node preview.mjs`，检查 `top.svg` 和 `iso.svg` 里的 C17。
+在空目录中使用 Node.js 24 运行以下命令。适配器通过 `@eventcatalog/sdk` 2.35.0 读取本地 MDX，输出 Mermaid。这一步无需启动目录站点或安装 iso-topology CLI。
 
-## 在浏览器渲染
+```sh
+git clone --depth 1 https://github.com/NexusFox88/iso-topology-diagrams-example.git
+cd iso-topology-diagrams-example/network-events
+npm ci --ignore-scripts
+node adapter.mjs catalog/after --resource services/PaymentService@2.0.0 --depth 2 --stdout
+```
 
-通过 HTTP 打开[网页示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web)。先看静态预览，再选 **Explore diagram**，切换视图。React 18/19 用 `projection` 和 `onProjectionChange`，Vue 3.4+ 用 `v-model:projection`。切换前后应能跟住同一节点的 ID。
+预期得到 **3 个节点和 2 条连线**。第一跳找到事件，第二跳找到发布者。
 
-SDK 预览版有独立安装步骤。CLI 的 npm 包提供本地命令。保存前比较磁盘上的当前文件与打开时的版本。如果别人已修改，先另存副本，[检查差异](/zh/articles/verify-architecture-diagram-changes)。
+```text
+FraudService → FraudCleared → PaymentService
+```
+
+[输入目录](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/catalog/after) · [Mermaid](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/events.mmd) · [平面图](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/top.svg) · [2.5D](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/iso.svg) · [可编辑工程](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/network-events/focused/payment/diagram.isotopo.json)
+
+要生成双视图，按[环境说明](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events#run-locally)装好 Python 3.12、PyYAML 6.0.3 和 `isotopo` 0.31.0。从刚才的目录运行，输出到新目录。
+
+```sh
+node adapter.mjs catalog/after out/payment --resource services/PaymentService@2.0.0 --depth 2
+isotopo studio out/payment/diagram.isotopo.json
+```
+
+换成自己的目录和带版本的服务 ID。[适配器](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md)按声明的关系出图。Studio 修改导出的副本，原目录保持不变。
+
+## Quarkus
+
+哪个接口依赖 H2？Parcel Desk 示例使用架构原型导出的 `/q/arch` 快照。接入实际应用前，先确认它能提供同格式的 JSON。
+
+[下载离线查看器](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/index.html) · [输入快照](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/snapshots/before.json) · [可编辑工程](https://raw.githubusercontent.com/NexusFox88/iso-topology-diagrams-example/main/quarkus-arch/demo/architecture.isotopo.json)
+
+保存 HTML 后在本地打开。选择 **What depends on H2?**，再切到 **Flat**。H2 应保持选中。沿着 `ParcelApi → Dispatch → ParcelStore → H2` 核对依赖。
+
+从上一节的示例目录开始，需要 Python 3.10 以上和 `isotopo` 0.31.0。
+
+```sh
+cd ../quarkus-arch
+python3 adapter.py snapshots/before.json initial --strict
+```
+
+打开 `initial/index.html`，检查 7 个组件和 6 条关系。用 Studio 编辑 `initial/architecture.isotopo.json`。两个适配器都是独立示例，均不回写上游。
+
+<span id="runtimes" />
+
+## 选择接入方式
+
+只读页面可以[导出两张 SVG](/zh/guides/deliver)，切换图片时同步切换替代文字。需要编辑时，保留打开时的源文件，保存前先和当前版本对比。
+
+| 输入与交付方式 | 运行 | 结果与限制 |
+| --- | --- | --- |
+| [Go](/zh/reference/examples) 0.31.0 · `api -> db` | `go run . > diagram.svg` | 服务端生成 SVG 和诊断，应用负责保存。 |
+| [Node SDK](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example) 0.1.0-alpha.4 · C17 | `node preview.mjs` | 本地预览，生成两张 SVG，宿主负责保存。 |
+| [EventCatalog](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) · MDX | `node adapter.mjs catalog/after --stdout` | Node 24 示例，输出整个示例目录的 Mermaid。 |
+| [Quarkus](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/quarkus-arch) · JSON | `python3 adapter.py snapshots/before.json initial --strict` | 离线 HTML 和工程，只展示快照。 |
+| [NetBox](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/netbox-importer.zip) · office.json | `node import.mjs --file example/office.json first` | Node 20+ 配合 handoff-preview.1，本地编辑 physical.isotopo.json，不更新资产库。 |
+| [MkDocs](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/mkdocs-preview.zip) · office | `mkdocs build --strict` | MkDocs 1.6.1 配合插件 0.1.0a2，生成静态页，修改后需重建。 |
+| [Backstage](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage) · office | `node integrations/backstage/build.mjs` | 参数见下方。源码示例，实体页只读预生成的 JSON。 |
+| [Grafana](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/grafana) · C17 | `node integrations/grafana/build.mjs dist/panels` | 本地未签名面板，查询更新状态，布线固定。 |
+
+按 [NetBox](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/netbox) 和 [MkDocs](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/mkdocs) 的说明解压，配合支持 bridge 的 CLI。Backstage 和 Grafana 从同一份 0.31.0 源码构建 CLI 和依赖。按 [Backstage 示例](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/backstage#build-the-two-examples)传入实体引用、UID、两份工程和输出路径。
+
+从源码仓库根目录运行，使用测试实体，输出到新文件。
+
+```sh
+npm ci --prefix integrations --ignore-scripts
+export ISOTOPO_BINARY="$(command -v isotopo)"
+node integrations/backstage/build.mjs component:default/office office-uid \
+  docs/assets/office-network/before.isotopo.json \
+  docs/assets/office-network/office-network.isotopo.json office-snapshot.json
+```
+
+## 为 SDK 指定渲染器
+
+[Node 示例](https://github.com/NexusFox88/iso-topology/tree/v0.31.0/integrations/sdk#run-the-node-example)从预览压缩包安装 SDK，单独传入 0.30.0 二进制路径。CLI 的 npm 包只提供命令。使用 0.31.0 时，把 `version` 也设为 `0.31.0`，版本不匹配会在出图前报错。两组匹配的配置都已实测，平面图和等距图中都能找到 C17。
+
+原生服务可直接使用 [Go API](/zh/reference/api)。通过 HTTP 打开[网页示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web)。先看静态预览，再选 **Explore diagram**，切换视图。React 18/19 用 `projection` 和 `onProjectionChange`，Vue 3.4+ 用 `v-model:projection`。切换前后应能跟住同一节点的 ID。
+
+如果源文件已变化，先另存副本再[审查差异](/zh/articles/verify-architecture-diagram-changes)。
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />
@@ -27973,15 +28123,32 @@ Source: https://iso-topology.beauty/zh
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">和 Agent 一起<br />绘制和修改架构图。</h1>
-      <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/getting-started/01-install">手动安装 ↗</a></div>
+      <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#try-an-edit">试改一条线 ↓</a></div><a className="iso-dev-manual" href="/zh/getting-started/01-install">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
-      <p className="iso-plate-caption">看流量如何分到两个可用区。</p>
+      <div className="iso-plate-note"><span className="iso-plate-caption">看流量如何分到两个可用区。</span></div>
       <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div>
     </section>
     <a className="iso-view-all" href="/zh/gallery">浏览 35 张作品 ↗</a>
   </div>
+<section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
+<div className="iso-route-art">
+<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="订单写入主库，报表也从主库读取，主库同步到副本。" /></a>
+<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">下载项目 ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">保存 SVG ↓</a></div>
+</div>
+<div className="iso-route-copy">
+<h2 id="iso-route-title">报表读副本，订单仍写主库。</h2>
+<p>报表查询拖慢了下单。把查询切到副本，检查订单是否仍写入主库。</p>
+<div className="iso-route-controls"><button type="button" hidden>把查询切到副本</button><a href="https://nexusfox88.github.io/iso-topology/?example=replica" target="_blank" rel="noopener">从头练习 ↗</a></div>
+<div className="iso-route-review">
+<span>primary.isotopo.json</span>
+<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
+<p aria-live="polite">原始项目 · 4 个节点，3 条连线</p>
+</div>
+<div className="iso-route-resources"><a href="/zh/quickstart">分步教程 →</a><a href="/zh/articles/verify-architecture-diagram-changes">在 CI 中检查 ↗</a></div>
+</div>
+</section>
 <section className="iso-desktop" aria-labelledby="iso-desktop-heading">
 <div className="iso-desktop-copy">
 <h2 id="iso-desktop-heading">改了设备名，接线还对吗？</h2>
@@ -28016,22 +28183,6 @@ Source: https://iso-topology.beauty/zh
 <div className="iso-film-caption"><a href="/zh/examples/custom-logos">跟着教程画一遍 ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">下载可编辑项目 ↓</a></div>
 </div>
 </section>
-<section className="iso-route" aria-labelledby="iso-route-title">
-<div className="iso-route-art">
-<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="订单写入主库，报表也从主库读取，主库同步到副本。" /></a>
-<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">下载项目 ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">保存 SVG ↓</a></div>
-</div>
-<div className="iso-route-copy">
-<h2 id="iso-route-title">像审代码一样审图</h2>
-<p>让 Agent 把报表查询切到只读副本。对比修改前后的连线，核实订单仍然写入主库。</p>
-<div className="iso-route-controls"><button type="button" hidden>把查询切到副本</button><a href="/zh/articles/verify-architecture-diagram-changes">在 CI 中检查 ↗</a></div>
-<div className="iso-route-review">
-<span>primary.isotopo.json</span>
-<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
-<p aria-live="polite">原始项目 · 4 个节点，3 条连线</p>
-</div>
-</div>
-</section>
 <section className="iso-zones" aria-labelledby="iso-zones-title">
 <div className="iso-zone-head">
 <div><h2 id="iso-zones-title">一个可用区下线，还剩多少副本？</h2>
@@ -28046,7 +28197,7 @@ Source: https://iso-topology.beauty/zh
 <div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions/office-network">交换机换线 ↗</a><a href="/zh/solutions">对照视图 ↗</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 ↗</a><a href="/zh/gallery">案例库 ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a data-office-editor="" href="/zh/solutions/office-network">交换机换线 ↗</a><a href="/zh/solutions">对照视图 ↗</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 ↗</a><a href="/zh/gallery">案例库 ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
@@ -28065,9 +28216,9 @@ Source: https://iso-topology.beauty/zh
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="放大 DuckDB"><img src="/assets/plates/duckdb.svg" alt="用 DuckDB 查询多个数据源。" width="3565" height="2014" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>看 DuckDB 如何查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="azure-jobs">
-        <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions 与存储队列" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>看哪些函数负责处理后台任务。</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
+      <div className="iso-work" data-work="azure-hub">
+        <a className="iso-work-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-hub.svg" alt="Azure 中心网络、VPN 网关和两个辐射网络" width="1811" height="1159" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-hub.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>沿着流量路径查看中心网络的防火墙。</p><div className="iso-work-actions"><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="放大 Databricks"><img src="/assets/plates/databricks.svg" alt="从 Delta 表到模型服务" width="2159" height="1494" loading="lazy" /></a>
@@ -28081,9 +28232,9 @@ Source: https://iso-topology.beauty/zh
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="放大 Snowflake"><img src="/assets/plates/snowflake.svg" alt="BI 工具和 Agent 访问授权视图。" width="1886" height="1236" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>看哪些应用可以查询共享视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="gcp-sensors">
-        <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="从传感器到 BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪传感器数据如何进入 BigQuery。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
+      <div className="iso-work" data-work="gcp-regions">
+        <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud 全球负载均衡器后面的两组区域 API" width="1704" height="1117" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪请求如何分流到两个区域。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" loading="lazy" /></a>
@@ -28159,6 +28310,7 @@ Source: https://iso-topology.beauty/zh/integrations
 给编程助手安装绘图 Skill，用 VS Code 或 Cursor 检查改动，在 Obsidian 引用同一份工程，或通过 CI 更新图片。
 
 <div className="iso-gallery iso-directory iso-integrations" lang="zh" data-home-path="/zh/integrations">
+<div className="iso-build-path"><a href="/zh/guides/embed"><strong>集成到我的应用 →</strong><span>从 EventCatalog 服务或 Quarkus 依赖关系生成架构图。</span></a><a href="/zh/guides/embed#runtimes">对比接入方式 ↗</a></div>
 <section id="agents" className="iso-desk">
 <div className="iso-desk-body">
 <h1>用熟悉的 Agent 画图</h1>
@@ -28403,9 +28555,15 @@ Source: https://iso-topology.beauty/zh/quickstart
 
 每天生成报表时，下单会变慢。能不能让报表去读副本，订单照常写入主库？先看图里的绿色连线。
 
-![改动前，订单服务 Orders 写入主库 Primary，报表 Reports 也从主库读取。](/assets/read-routing/primary.png)
+[在浏览器里动手试](https://nexusfox88.github.io/iso-topology/?example=replica)。点击 **Read from Replica**，切到 **Top-down**，检查订单仍写入主库，再切回 **Isometric**，点击 **Save project**。前后视角一致，才能比较连线走向。这是练习场的实际录屏。
 
-[下载起始工程](/assets/read-routing/primary.isotopo.json) · [用编辑器或命令行开始](/zh/start)
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/try.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" aria-label="14 秒看完报表改线、平面图核对和工程下载">
+<source src="/assets/read-routing/try.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+[原图 (PNG)](/assets/read-routing/primary.png) · [下载起始工程](/assets/read-routing/primary.isotopo.json) · [用编辑器或命令行开始](/zh/start)
 
 <span id="让-agent-安装并出图" />
 <span id="2-说出你想看的图" />

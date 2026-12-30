@@ -11,7 +11,8 @@ Draw architecture diagrams in VS Code or Cursor. Let your coding agent edit the 
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>Install in VS Code</strong></a> ·
-  <a href="#try-an-edit-in-your-browser">Try an edit</a> ·
+  <a href="https://nexusfox88.github.io/iso-topology/?example=replica">Try an edit online</a> ·
+  <a href="https://iso-topology.beauty/guides/embed">Build into my app</a> ·
   <a href="#let-your-agent-draw">Draw with an agent</a> ·
   <a href="#install-it-yourself">Install the CLI</a> ·
   <a href="https://iso-topology.beauty/evaluation">Reviewer kit</a> ·
@@ -29,6 +30,8 @@ As the system grows, the on-call engineer needs to trace inputs and the design t
 [![ClickPipes selected beside its YAML in the VS Code desktop extension](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/articles/clickhouse-two-views)
 
 [Open the ClickHouse project](docs/assets/plates/clickhouse.isotopo.json) · [29-second drawing demo](https://iso-topology.beauty/assets/editor/orders-cache.mp4) · [Review an alert branch in Cursor](https://iso-topology.beauty/integrations/cursor) · [Embed in Obsidian](https://iso-topology.beauty/integrations/obsidian)
+
+**Already have a dependency graph?** Draw the two hops into [PaymentService](https://iso-topology.beauty/guides/embed#eventcatalog) or trace a [Quarkus request to H2](https://iso-topology.beauty/guides/embed#quarkus) across both views.
 
 ## Review a cable move
 

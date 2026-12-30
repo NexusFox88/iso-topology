@@ -89,3 +89,37 @@ class TestJourneys(unittest.TestCase):
                     self.assertIn(prefix + "/guides/start-from-gallery#" + case["id"], gallery)
                     self.assertIn(case["template"], templates)
                     self.assertTrue(page(prefix + case["page"]))
+
+
+class TestFirstVisit(unittest.TestCase):
+    def test_editor_targets_match_the_deployed_build_inputs(self):
+        # Read the actual Pages generator without executing a build in a unit test.
+        import ast
+        tree = ast.parse(read(DOCS.parent/'tools/cloud-editor/build.py'))
+        pages = next(ast.literal_eval(node.value) for node in tree.body
+                     if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'pages')
+        script = read(DOCS/'home-carousel.js')
+        targets = dict(re.findall(r"\['/assets/([^']+)\.isotopo\.json', '([a-z]+)'\]", script))
+        self.assertEqual(set(targets.values()), {'aws', 'azure', 'gcp', 'network'})
+        for asset, slug in targets.items():
+            self.assertEqual(pages[slug][3], asset)
+            self.assertTrue((DOCS/f'assets/{asset}.isotopo.json').is_file())
+            if slug == 'network':
+                continue
+            for prefix in ('', '/zh'):
+                for path in ('/index', '/gallery'):
+                    self.assertIn(f'/assets/{asset}.isotopo.json', page(prefix+path))
+
+    def test_first_edit_and_embed_entry_points(self):
+        for prefix in ('', '/zh'):
+            home = page(prefix+'/index')
+            self.assertLess(home.index('id="try-an-edit"'), home.index('className="iso-desktop"'))
+            self.assertIn('href="#try-an-edit"', home)
+            self.assertIn('/assets/read-routing/try.mp4', page(prefix+'/quickstart'))
+            self.assertIn(f'href="{prefix}/guides/embed"', page(prefix+'/integrations'))
+            guide = page(prefix+'/guides/embed')
+            for fragment in ('## EventCatalog', '## Quarkus', 'id="runtimes"',
+                             'services/PaymentService@2.0.0 --depth 2 --stdout',
+                             'python3 adapter.py snapshots/before.json initial --strict',
+                             '0.1.0-alpha.4', '0.30.0', '0.31.0'):
+                self.assertIn(fragment, guide)

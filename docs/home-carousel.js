@@ -1,6 +1,41 @@
 // The static homepage is the fallback and single source for all slide content.
 (() => {
   const mounted = new Map();
+  // Key by the actual file, never by vendor. Other diagrams from the same
+  // vendor can have entirely different nodes and saved positions.
+  const editors = new Map([
+    ['/assets/plates/aws-dual-az.isotopo.json', 'aws'],
+    ['/assets/plates/azure-hub.isotopo.json', 'azure'],
+    ['/assets/plates/gcp-regions.isotopo.json', 'gcp'],
+    ['/assets/office-network/office-network.isotopo.json', 'network']
+  ]);
+  function editorLink(project, label) {
+    const slug = editors.get(project);
+    if (!slug) return null;
+    const a = document.createElement('a');
+    a.className = 'iso-open-editor';
+    a.href = 'https://nexusfox88.github.io/iso-topology/' + slug + '/';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = label + ' ↗';
+    return a;
+  }
+  function addGalleryLinks(gallery) {
+    const zh = gallery.lang === 'zh';
+    for (const actions of gallery.querySelectorAll('.iso-print-actions:not([data-editor-checked])')) {
+      const file = actions.querySelector('a[download]');
+      if (!file) continue;
+      actions.dataset.editorChecked = '';
+      const link = editorLink(file.pathname, zh ? '在线编辑' : 'Edit online');
+      if (link) actions.append(link);
+    }
+    addOfficeLink(gallery.querySelector('.iso-collection-intro'), zh);
+  }
+  function addOfficeLink(row, zh) {
+    if (!row || row.querySelector('.iso-open-editor')) return;
+    row.append(editorLink('/assets/office-network/office-network.isotopo.json',
+      zh ? '改接 C17' : 'Rewire C17'));
+  }
   // Use the native download action for same-origin Studio projects. Keep
   // the framework router from overriding the selected file.
   document.addEventListener('click', event => {
@@ -30,8 +65,10 @@
     const title = hero.querySelector('.iso-system-bar strong');
     const caption = hero.querySelector('.iso-plate-caption');
     const edit = hero.querySelector('.iso-carousel-edit');
+    const note = caption.parentElement;
+    addOfficeLink(home.querySelector('[data-office-editor]')?.parentElement, zh);
     const vendors = [
-      ['azure-jobs', 'azure'], ['gcp-sensors', 'googlecloud'],
+      ['azure-hub', 'azure'], ['gcp-regions', 'googlecloud'],
       ['kubernetes-request', 'kubernetes'], ['databricks', 'databricks'], ['clickhouse', 'clickhouse'],
       ['duckdb', 'duckdb'], ['snowflake', 'snowflake'], ['langchain', 'langchain']
     ];
@@ -193,7 +230,12 @@
     // A slow download must never offer a different file from the drawing.
     function showLinks(index) {
       const slide = slides[index];
+      const link = editorLink(slide.project, zh ? '编辑这张 ' + slide.title + ' 图' : 'Edit this ' + slide.title + ' diagram');
       caption.textContent = slide.description;
+      note.querySelector('.iso-open-editor')?.remove();
+      if (link) note.append(link);
+      // Preserve this drawing across a language switch in the same tab.
+      try { sessionStorage.setItem('iso-last-art', JSON.stringify({zh, project: slide.project})); } catch {}
       edit.title = zh ? '下载可编辑项目' : 'Download editable project';
       edit.setAttribute('aria-label', edit.title + ' · ' + slide.title);
       image.width = slide.width;
@@ -327,13 +369,22 @@
       observer.disconnect();
       resize.disconnect();
     });
-    select(0, false);
+    let start = 0;
+    try {
+      const last = JSON.parse(sessionStorage.getItem('iso-last-art'));
+      if (last && last.zh !== zh) {
+        start = Math.max(0, slides.findIndex(slide => slide.project === last.project));
+        if (start) auto = false;
+      }
+    } catch { /* Storage can be disabled. */ }
+    select(start, false);
   }
   function scan() {
     for (const [home, cleanup] of mounted) {
       if (!home.isConnected) { cleanup(); mounted.delete(home); }
     }
     document.querySelectorAll('.iso-home').forEach(mount);
+    document.querySelectorAll('.iso-print-grid').forEach(grid => addGalleryLinks(grid.closest('.iso-gallery')));
   }
   // Mintlify may load this script before the custom page has hydrated.
   let queued = false;

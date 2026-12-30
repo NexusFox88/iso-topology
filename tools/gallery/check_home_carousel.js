@@ -5,7 +5,7 @@
   const hero = document.querySelector('.iso-carousel');
   assert(hero, 'Carousel did not initialize');
   const buttons = [...document.querySelectorAll('.iso-carousel-picker button')];
-  const works = ['azure-jobs','gcp-sensors','kubernetes-request','databricks',
+  const works = ['azure-hub','gcp-regions','kubernetes-request','databricks',
     'clickhouse','duckdb','snowflake','langchain'].map(id => document.querySelector('.iso-work[data-work="'+id+'"]'));
   assert(buttons.length === works.length + 1, 'Missing artwork');
   const image = hero.querySelector('.iso-system-art img');
@@ -105,6 +105,10 @@
       && art.pathname === '/assets/plates/' + art.querySelector(':scope>svg').dataset.plate + '.svg', 'Artwork did not load');
     assert(project.pathname === art.pathname.replace(/\.svg$/, '.isotopo.json')
       && project.download === project.pathname.split('/').pop(), 'Incorrect project URL or filename');
+    const editor = hero.querySelector('.iso-open-editor');
+    const slug = ['aws','azure','gcp'][i];
+    assert(slug ? editor?.href === 'https://nexusfox88.github.io/iso-topology/' + slug + '/' &&
+      editor.offsetWidth > 0 && editor.textContent.includes(btn.title) : !editor, 'Incorrect editor for ' + art.pathname);
     assert(panel.querySelector('code').textContent === request, 'Example changed independent prompt');
     assert(buttons.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1,'Ambiguous selection');
     heights.push(hero.getBoundingClientRect().height);

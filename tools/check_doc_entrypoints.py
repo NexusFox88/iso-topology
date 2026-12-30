@@ -169,6 +169,15 @@ for readme in (root/'README.md', root/'README.zh-CN.md'):
             failures.append(f'{readme.name} needs exactly one {slug} editor link')
         allowed.setdefault(readme, []).append(url)
 
+# The first edit starts from the exact same four-node project everywhere.
+trial = 'https://nexusfox88.github.io/iso-topology/?example=replica'
+for prefix, readme in [('', 'README.md'), ('zh/', 'README.zh-CN.md')]:
+    for page in [root/readme, root/'docs'/prefix/'index.mdx', root/'docs'/prefix/'quickstart.mdx']:
+        target = f']({trial})' if page.name == 'quickstart.mdx' else f'href="{trial}"'
+        if page.read_text().count(target) != 1:
+            failures.append(f'{page.name} needs one direct trial entry')
+        allowed.setdefault(page, []).append(trial)
+
 for path in sorted(docs.union(entries)):
     if not path.is_file() or path.suffix not in {'.md', '.mdx', '.txt', '.json', '.html', '.js', '.css', '.vtt', '.xml', '.py', '.ps1', '.sh', '.cjs'}:
         continue
@@ -181,6 +190,10 @@ for path in sorted(docs.union(entries)):
                     failures.append(f'{path.relative_to(root)}:{n} link directly to {asset_aliases[link]}')
         for url in allowed.get(path, ()):
             line = line.replace(f']({url})', ']()')
+            if url == trial:
+                line = line.replace(f'href="{trial}"', '')
+        if path == root/'docs/home-carousel.js':
+            line = line.replace("a.href = 'https://nexusfox88.github.io/iso-topology/' + slug + '/';", '')
         line = download.sub(lambda m: '' if m[1] in files else m[0], line)
         if pinned.search(line) or URL in line or legacy.search(line) or (editor.search(line) and path in docs):
             failures.append(f'{path.relative_to(root)}:{n}')

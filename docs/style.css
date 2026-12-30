@@ -114,7 +114,6 @@ body:has(.iso-home,.iso-gallery) #navbar {border-bottom:1px solid var(--iso-line
 .iso-agent-prompt-actions button,.iso-actions .iso-primary {font-size:15px;color:var(--stock);background:var(--iso-ink);border:0;padding:0 22px;transition:background .16s}
 .iso-agent-prompt-actions button:before {content:"";width:15px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 17' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M5 5h10v11H5zM1 12V1h10'/%3E%3C/svg%3E") center/contain no-repeat}
 .iso-agent-prompt-actions button:hover {background:var(--iso-brand)}
-.iso-agent-prompt-actions a:before {content:"";border-left:10px solid currentColor;border-block:6px solid transparent}
 .iso-agent-prompt summary,.iso-agent-prompt details>a,.iso-agent-prompt-status {font-size:13px;color:var(--iso-muted)}
 .iso-agent-prompt summary {cursor:pointer;color:var(--iso-ink);font-weight:550;list-style:none}
 .iso-agent-prompt summary::after {content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
@@ -510,7 +509,7 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 .dark .iso-system-art>svg:is([data-plate=duckdb],[data-plate=aws-dual-az]) {--route-ink:#b7d2d5}
 :root:not(.dark) .iso-system-art>svg[data-plate=langchain] {--route-ink:#366a8c}
 :root:not(.dark) .iso-system-art>svg[data-plate=clickhouse] {--route-ink:#625c02}
-:root:not(.dark) .iso-system-art>svg[data-plate=azure-jobs] [stroke-dasharray] {stroke:#7a5fbd}
+:root:not(.dark) .iso-system-art>svg[data-plate=azure-hub] [stroke-dasharray] {stroke:#7a5fbd}
 :is(.dark .iso-system-art>svg:is([data-plate=duckdb],[data-plate=aws-dual-az]),:root:not(.dark) .iso-system-art>svg:is([data-plate=langchain],[data-plate=clickhouse])) [data-connector] {stroke:var(--route-ink)}
 :is(.dark .iso-system-art>svg:is([data-plate=duckdb],[data-plate=aws-dual-az]),:root:not(.dark) .iso-system-art>svg:is([data-plate=langchain],[data-plate=clickhouse])) [data-layer=connector-overlay] polygon {fill:var(--route-ink)}
 .iso-system-art>svg path[data-connector] {vector-effect:non-scaling-stroke;stroke-width:1.6px}
@@ -1180,3 +1179,50 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 .iso-print-actions a:last-child {color:var(--iso-muted)}
 .iso-shell:has(.iso-copy-manual) {flex-wrap:wrap}
 .iso-copy-manual {flex-basis:100%;width:100%;padding:10px;background:var(--stock);font:14px/1.45 var(--iso-mono);overflow-wrap:anywhere}
+
+/* Keep the action with the drawing, even when the logo rail scrolls. */
+.iso-plate-note {
+  grid-area:1/1;align-self:end;display:flex;align-items:center;justify-content:center;
+  column-gap:18px;min-height:38px;z-index:1;pointer-events:none;
+}
+.iso-plate-note .iso-plate-caption {align-self:center}
+.iso-open-editor,.iso-print-actions a.iso-open-editor {
+  display:inline-flex;align-items:center;min-height:40px;color:var(--iso-brand);
+  font-size:14px;font-weight:600;white-space:nowrap;pointer-events:auto;
+}
+.iso-open-editor:hover,.iso-build-path a:hover {color:var(--iso-ink)}
+.iso-gallery .iso-collection-intro .iso-open-editor {font-size:14px}
+.iso-print-actions:has(.iso-open-editor) a:not([download],.iso-open-editor) {display:none}
+.iso-print-actions .iso-open-editor {order:-1}
+.iso-route {scroll-margin-top:80px}
+.iso-route-controls {margin-block:22px}
+.iso-route-resources {display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;font-size:14px}
+.iso-route-resources :is(button,a) {font:inherit;background:none;border:none;color:inherit;cursor:pointer;padding:10px 0}
+.iso-route-resources :is(button,a):hover,.iso-route[data-edited] .iso-route-review [aria-live] {color:#dfff81}
+.iso-route[data-edited] .iso-sheet-tools a[download$=".json"] {color:#dfff81}
+.iso-build-path,.iso-build-path a {
+  display:flex;align-items:baseline;gap:6px 24px;flex-wrap:wrap;
+}
+.iso-build-path {
+  justify-content:space-between;padding-bottom:22px;margin-bottom:clamp(28px,4vw,56px);
+  border-bottom:1px solid var(--iso-line);font-size:15px;
+}
+.iso-build-path a {color:var(--iso-brand)}
+.iso-build-path strong {font-size:18px;letter-spacing:-.025em;font-weight:600}
+.iso-build-path span {color:var(--iso-muted)}
+@media(max-width:1060px) {
+  .iso-plate-note:has(a) .iso-plate-caption {display:none}
+}
+@media(max-width:790px),(max-height:500px) {
+  .iso-plate-note {min-height:24px}
+  .iso-plate-note a {min-height:32px;font-size:13px}
+  .iso-system-hero .iso-system-art {margin-bottom:30px}
+  .iso-gallery .iso-collection-intro:has(.iso-open-editor) {align-items:center;gap:4px 8px}
+  .iso-gallery .iso-collection-intro:has(.iso-open-editor) h1 {font-size:clamp(21px,6.8vw,30px)}
+  .iso-gallery .iso-collection-intro .iso-open-editor {font-size:13px}
+  .iso-route-copy>.iso-route-resources {order:1}
+  .iso-route-resources {gap:2px 14px;font-size:13px}
+}
+@media(max-width:1023px) {
+  .iso-route {scroll-margin-top:126px}
+}

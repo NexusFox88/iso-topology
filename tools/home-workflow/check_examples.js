@@ -31,16 +31,22 @@
   const change = route.querySelector('.iso-route-controls button');
   const lines = route.querySelector('.iso-route-lines');
   check(route, '/assets/read-routing/primary');
+  const status = route.querySelector('[aria-live]');
+  const start = status.textContent;
+  assert(home.querySelector('.iso-agent-prompt-actions a').hash === '#'+route.id, 'First edit anchor missing');
+  assert(route.querySelector('.iso-route-controls a').search === '?example=replica', 'Wrong practice project');
   const original = lines.textContent;
   change.click();
   await wait(route);
   check(route, '/assets/read-routing/replica');
+  assert(status.textContent !== start && route.hasAttribute('data-edited'), 'Missing read-path confirmation');
   assert(lines.children.length === 2 &&
     lines.firstChild.textContent === '- reports.port-back → primary.port-front' &&
     lines.lastChild.textContent === '+ reports.port-right → replica.port-front', 'Incorrect review output');
   change.click();
   await wait(route);
   check(route, '/assets/read-routing/primary');
+  assert(status.textContent === start && !route.hasAttribute('data-edited'), 'Undo left stale confirmation');
   assert(lines.textContent === original, 'Undo lost the original routes');
 
   const [spread, outage] = zones.querySelectorAll('[role=switch]');

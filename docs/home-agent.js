@@ -70,6 +70,27 @@
       heading: heading.textContent, label: move.textContent, alt: route.querySelector('img').alt, summary: summary.textContent,
       lines: [...lines.children]
     };
+    const task = zh
+      ? '打开 primary.isotopo.json，只把 Reports 的读取目标从 Primary 改为 Replica。保留订单写入、主从同步和四个节点的位置。另存为 replica.isotopo.json，检查差异并导出 SVG。'
+      : 'Open primary.isotopo.json. Move only the Reports read from Primary to Replica. Preserve order writes, replication and all four positions. Save as replica.isotopo.json, review the diff and export SVG.';
+    const copy = element('button', '', zh ? '复制修改要求' : 'Copy task');
+    copy.type = 'button';
+    copy.setAttribute('aria-live', 'polite');
+    const label = copy.textContent;
+    const fallback = element('p', 'iso-route-task', task);
+    fallback.hidden = true;
+    route.querySelector('.iso-route-resources').prepend(copy);
+    route.querySelector('.iso-route-review').append(fallback);
+    on(copy, 'click', async () => {
+      try {
+        await navigator.clipboard.writeText(task);
+        copy.textContent = zh ? '已复制' : 'Copied';
+        setTimeout(() => { copy.textContent = label; }, 1800);
+      } catch {
+        fallback.hidden = false;
+        window.getSelection()?.selectAllChildren(fallback);
+      }
+    });
     move.hidden = false;
     let changed = false;
     on(move, 'click', async () => {
@@ -79,13 +100,13 @@
       const shown = await showRoute(changed ? 'replica' : 'primary', changed ? alt : original.alt, () => {
         route.toggleAttribute('data-edited', changed);
         move.textContent = changed ? (zh ? '撤销修改' : 'Undo change') : original.label;
-        heading.textContent = changed ? 'isotopo review' : original.heading;
+        heading.textContent = changed ? 'replica.isotopo.json' : original.heading;
         if (changed) {
           lines.replaceChildren(
             element('span', 'iso-route-old', '- reports.port-back → primary.port-front'),
             element('span', 'iso-route-new', '+ reports.port-right → replica.port-front')
           );
-          summary.textContent = zh ? '4 个节点位置不变，另 2 条路径未改变。' : 'All 4 nodes stayed in place. The other 2 routes are unchanged.';
+          summary.textContent = zh ? '已切到副本。订单仍写入主库，主库仍同步到副本。' : 'Reports now reads from Replica. Orders still writes to Primary, and replication is unchanged.';
         } else {
           lines.replaceChildren(...original.lines);
           summary.textContent = original.summary;
@@ -161,10 +182,9 @@
     promptCode.append(promptText);
     const copy = button(zh ? '复制完整提示词' : 'Copy full prompt', zh ? '复制完整提示词' : 'Copy full prompt');
     const promptActions = element('div', 'iso-agent-prompt-actions');
-    const proof = element('a', '', zh ? '看 34 秒演示' : 'Watch demo · 34s');
-    proof.href = '#diagram-workflow';
-    proof.dataset.workflowLink = 'demo';
-    promptActions.append(copy, proof);
+    const trial = element('a', '', zh ? '试改一条线 ↓' : 'Try an edit ↓');
+    trial.href = '#try-an-edit';
+    promptActions.append(copy, trial);
     preview.append(promptCode);
     const promptStatus = element('span', 'iso-agent-prompt-status');
     promptStatus.setAttribute('aria-live', 'polite');
@@ -215,7 +235,6 @@
         const rect = video.getBoundingClientRect();
         if (rect.top < 115 || rect.bottom > innerHeight) video.scrollIntoView({block: 'center'});
       }
-      on(proof, 'click', e => playAt(e, 0));
       for (const link of chapters) on(link, 'click', e => playAt(e, Number(link.dataset.seek)), {capture:true});
       on(video, 'timeupdate', () => {
         const active = chapters.filter(link => Number(link.dataset.seek) <= video.currentTime).pop();

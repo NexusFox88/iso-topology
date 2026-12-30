@@ -9,15 +9,32 @@ mode: "custom"
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">和 Agent 一起<br />绘制和修改架构图。</h1>
-      <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/getting-started/01-install">手动安装 ↗</a></div>
+      <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#try-an-edit">试改一条线 ↓</a></div><a className="iso-dev-manual" href="/zh/getting-started/01-install">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
-      <p className="iso-plate-caption">看流量如何分到两个可用区。</p>
+      <div className="iso-plate-note"><span className="iso-plate-caption">看流量如何分到两个可用区。</span></div>
       <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div>
     </section>
     <a className="iso-view-all" href="/zh/gallery">浏览 35 张作品 ↗</a>
   </div>
+<section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
+<div className="iso-route-art">
+<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="订单写入主库，报表也从主库读取，主库同步到副本。" /></a>
+<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">下载项目 ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">保存 SVG ↓</a></div>
+</div>
+<div className="iso-route-copy">
+<h2 id="iso-route-title">报表读副本，订单仍写主库。</h2>
+<p>报表查询拖慢了下单。把查询切到副本，检查订单是否仍写入主库。</p>
+<div className="iso-route-controls"><button type="button" hidden>把查询切到副本</button><a href="https://nexusfox88.github.io/iso-topology/?example=replica" target="_blank" rel="noopener">从头练习 ↗</a></div>
+<div className="iso-route-review">
+<span>primary.isotopo.json</span>
+<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
+<p aria-live="polite">原始项目 · 4 个节点，3 条连线</p>
+</div>
+<div className="iso-route-resources"><a href="/zh/quickstart">分步教程 →</a><a href="/zh/articles/verify-architecture-diagram-changes">在 CI 中检查 ↗</a></div>
+</div>
+</section>
 <section className="iso-desktop" aria-labelledby="iso-desktop-heading">
 <div className="iso-desktop-copy">
 <h2 id="iso-desktop-heading">改了设备名，接线还对吗？</h2>
@@ -52,22 +69,6 @@ mode: "custom"
 <div className="iso-film-caption"><a href="/zh/examples/custom-logos">跟着教程画一遍 ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">下载可编辑项目 ↓</a></div>
 </div>
 </section>
-<section className="iso-route" aria-labelledby="iso-route-title">
-<div className="iso-route-art">
-<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="订单写入主库，报表也从主库读取，主库同步到副本。" /></a>
-<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">下载项目 ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">保存 SVG ↓</a></div>
-</div>
-<div className="iso-route-copy">
-<h2 id="iso-route-title">像审代码一样审图</h2>
-<p>让 Agent 把报表查询切到只读副本。对比修改前后的连线，核实订单仍然写入主库。</p>
-<div className="iso-route-controls"><button type="button" hidden>把查询切到副本</button><a href="/zh/articles/verify-architecture-diagram-changes">在 CI 中检查 ↗</a></div>
-<div className="iso-route-review">
-<span>primary.isotopo.json</span>
-<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
-<p aria-live="polite">原始项目 · 4 个节点，3 条连线</p>
-</div>
-</div>
-</section>
 <section className="iso-zones" aria-labelledby="iso-zones-title">
 <div className="iso-zone-head">
 <div><h2 id="iso-zones-title">一个可用区下线，还剩多少副本？</h2>
@@ -82,7 +83,7 @@ mode: "custom"
 <div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions/office-network">交换机换线 ↗</a><a href="/zh/solutions">对照视图 ↗</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 ↗</a><a href="/zh/gallery">案例库 ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a data-office-editor="" href="/zh/solutions/office-network">交换机换线 ↗</a><a href="/zh/solutions">对照视图 ↗</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 ↗</a><a href="/zh/gallery">案例库 ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
@@ -101,9 +102,9 @@ mode: "custom"
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="放大 DuckDB"><img src="/assets/plates/duckdb.svg" alt="用 DuckDB 查询多个数据源。" width="3565" height="2014" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>看 DuckDB 如何查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="azure-jobs">
-        <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions 与存储队列" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>看哪些函数负责处理后台任务。</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
+      <div className="iso-work" data-work="azure-hub">
+        <a className="iso-work-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-hub.svg" alt="Azure 中心网络、VPN 网关和两个辐射网络" width="1811" height="1159" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-hub.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>沿着流量路径查看中心网络的防火墙。</p><div className="iso-work-actions"><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="放大 Databricks"><img src="/assets/plates/databricks.svg" alt="从 Delta 表到模型服务" width="2159" height="1494" loading="lazy" /></a>
@@ -117,9 +118,9 @@ mode: "custom"
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="放大 Snowflake"><img src="/assets/plates/snowflake.svg" alt="BI 工具和 Agent 访问授权视图。" width="1886" height="1236" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>看哪些应用可以查询共享视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="gcp-sensors">
-        <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="从传感器到 BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪传感器数据如何进入 BigQuery。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
+      <div className="iso-work" data-work="gcp-regions">
+        <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud 全球负载均衡器后面的两组区域 API" width="1704" height="1117" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪请求如何分流到两个区域。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" loading="lazy" /></a>
