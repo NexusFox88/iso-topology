@@ -1,0 +1,98 @@
+{
+  "share": "approved-snapshot",
+  "nodes": [
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "FraudService",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "event",
+      "resource": "FraudCleared",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "event",
+      "resource": "OrderCreated",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "InventoryService",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "NotifyService",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "OrderService",
+      "version": "1.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "PaymentService",
+      "version": "2.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "event",
+      "resource": "OrderCreated",
+      "version": "2.0.0",
+      "visible": true
+    },
+    {
+      "catalog": "orders",
+      "kind": "service",
+      "resource": "Warehouse",
+      "version": "2.0.0",
+      "visible": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "orders/services/FraudService@1.0.0",
+      "to": "orders/events/FraudCleared@1.0.0"
+    },
+    {
+      "from": "orders/events/OrderCreated@1.0.0",
+      "to": "orders/services/FraudService@1.0.0"
+    },
+    {
+      "from": "orders/events/OrderCreated@1.0.0",
+      "to": "orders/services/InventoryService@1.0.0"
+    },
+    {
+      "from": "orders/events/OrderCreated@1.0.0",
+      "to": "orders/services/NotifyService@1.0.0"
+    },
+    {
+      "from": "orders/services/OrderService@1.0.0",
+      "to": "orders/events/OrderCreated@1.0.0"
+    },
+    {
+      "from": "orders/events/FraudCleared@1.0.0",
+      "to": "orders/services/PaymentService@2.0.0"
+    },
+    {
+      "from": "orders/events/OrderCreated@2.0.0",
+      "to": "orders/services/Warehouse@2.0.0"
+    }
+  ]
+}
