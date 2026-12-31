@@ -1,0 +1,55 @@
+[
+  {
+    "id": "A",
+    "versionId": "v1",
+    "nodes": [
+      {
+        "id": "sub-A",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "parameters": {
+          "workflowId": {
+            "mode": "id",
+            "value": "B"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "versionId": "v1",
+    "nodes": [
+      {
+        "id": "sub-B",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "parameters": {
+          "workflowId": {
+            "mode": "id",
+            "value": "C"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "versionId": "v1",
+    "nodes": []
+  },
+  {
+    "id": "D",
+    "versionId": "v1",
+    "nodes": [
+      {
+        "id": "sub-D",
+        "type": "n8n-nodes-base.executeWorkflow",
+        "parameters": {
+          "workflowId": {
+            "mode": "id",
+            "value": "C"
+          }
+        }
+      }
+    ]
+  }
+]

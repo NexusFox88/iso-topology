@@ -1,0 +1,25 @@
+name: Inspect sub-workflows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund @nexusfox88/iso-topology@0.32.0
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          cd adapters/n8n
+          node cli.mjs examples/before examples/after C review --instance demo --aliases examples/aliases.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow-review
+          path: adapters/n8n/review/
+          retention-days: 3
