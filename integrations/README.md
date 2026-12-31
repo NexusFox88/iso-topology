@@ -17,6 +17,15 @@ Take the [office network](../docs/assets/office-network/office-network.isotopo.j
 | Check a shared workflow before deletion | [n8n](n8n/) | Find direct and indirect callers and review unresolved references. |
 | Publish a Mermaid architecture | [Static cloud views](mermaid/) | Keep the original source and verify the sides of each rendered connection. |
 | Check both sides of a cabinet | [Rackula](rackula/) and [NetBox](netbox/) | Review U numbers, a cable move and the two recorded interface IDs. |
+| Find subscribers to an event version | [EventCatalog snapshot](eventcatalog/) | Limit the export to the approved resource and depth. |
+| Explain a drop or tool retry | [Observed events](replay/) | Replay Hubble, LangGraph, Langfuse, ADK or a SigNoz summary offline. |
+| Inspect a graph outside the viewport | [Print and motion](vector/) | Tile a PatternFly graph or animate selected Python Diagrams paths. |
+| Check a crossing before moving a pipe | [draw.io and Studio](pipe/) | Compare vertex pairs. Edit the port on a local copy. |
+| Review changed dependencies | [Terraform, OpenTofu and GitHub Actions](dependencies/) | Read the change report before opening the full graph. |
+| Follow an energy meter | [Home Assistant and Grafana](energy/) | Test both directions using recorded readings. |
+| Inspect the same namespace twice | [Headlamp example](headlamp/) | Compare two isolated, read-only snapshots. |
+| Replace one cloud diagram | [AFFiNE whiteboard](whiteboard/) | Swap a picture and keep its original project. |
+| Keep a map readable without a plugin | [Gitea](gitea/) | Commit the PNG and editable file with the README. |
 | Follow one connection on a phone | [Offline diagram studies](design/) | Expand any route. Download the original project for Studio. |
 | Present a revision | [Offline handoff](export/) | Editable source, vector artwork, native shapes, slides, video and PDFs. |
 | Compare two snapshots in a notebook | [Jupyter](notebook/) | Saves a separate copy. Static PNGs travel with the notebook. |

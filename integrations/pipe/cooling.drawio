@@ -1,0 +1,17 @@
+<mxfile compressed="false"><diagram name="Cooling"><mxGraphModel><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="feed" value="Feed" vertex="1" parent="1" style="rounded=0;fillColor=#64DBCB;strokeColor=#354961;"><mxGeometry x="30" y="240" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="tee" value="Tee" vertex="1" parent="1" style="rounded=0;fillColor=#64DBCB;strokeColor=#354961;"><mxGeometry x="234" y="240" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="valve" value="Valve" vertex="1" parent="1" style="rounded=0;fillColor=#FFB84B;strokeColor=#354961;"><mxGeometry x="648" y="240" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="elbow" value="Elbow" vertex="1" parent="1" style="rounded=0;fillColor=#64DBCB;strokeColor=#354961;"><mxGeometry x="866" y="240" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="tank" value="Tank" vertex="1" parent="1" style="rounded=0;fillColor=#64DBCB;strokeColor=#354961;"><mxGeometry x="866" y="432" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="drain" value="Drain" vertex="1" parent="1" style="rounded=0;fillColor=#64DBCB;strokeColor=#354961;"><mxGeometry x="234" y="385" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="return" value="Return" vertex="1" parent="1" style="rounded=0;fillColor=#ADC3FA;strokeColor=#354961;"><mxGeometry x="478" y="43" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="bypass" value="Bypass" vertex="1" parent="1" style="rounded=0;fillColor=#ADC3FA;strokeColor=#354961;"><mxGeometry x="478" y="432" width="110" height="64" as="geometry"/></mxCell>
+<mxCell id="pipe0" edge="1" parent="1" source="feed" target="tee"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pipe1" edge="1" parent="1" source="tee" target="valve"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pipe2" edge="1" parent="1" source="valve" target="elbow"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pipe3" edge="1" parent="1" source="elbow" target="tank"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pipe4" edge="1" parent="1" source="tee" target="drain"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="pipe5" edge="1" parent="1" source="return" target="bypass"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "theme:\n  use: clean-light\ncanvas:\n  background: '#F7F9FE'\n  padding: 32\n  aspectRatio: -1\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: feed\n      label: Feed\n      shape: octprism\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#64DBCB'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: tee\n      label: Tee\n      shape: rectangle\n      offset:\n        wx: 300\n        wy: 0\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#64DBCB'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: valve\n      label: Valve\n      shape: hexprism\n      offset:\n        wx: 910\n        wy: 0\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#FFB84B'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: elbow\n      label: Elbow\n      shape: rectangle\n      offset:\n        wx: 1230\n        wy: 0\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#64DBCB'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: tank\n      label: Tank\n      shape: octprism\n      offset:\n        wx: 1230\n        wy: 370\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#64DBCB'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: drain\n      label: Drain\n      shape: octprism\n      offset:\n        wx: 300\n        wy: 280\n        wz: 0\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#64DBCB'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: return\n      label: Return\n      shape: rectangle\n      offset:\n        wx: 660\n        wy: -380\n        wz: 92\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#ADC3FA'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    - id: bypass\n      label: Bypass\n      shape: rectangle\n      offset:\n        wx: 660\n        wy: 370\n        wz: 92\n      geom:\n        w: 162\n        d: 126\n        h: 44\n      style:\n        palette:\n          top: '#ADC3FA'\n          left: '#36526E'\n          right: '#1C324D'\n        text:\n          family: sans-serif\n          size: 26\n          color: '#10213B'\n          weight: '600'\n          orient: iso\n        effects:\n          faceSplit: false\n          cornerRadius: 0\n    connectors:\n    - from: feed.port-right\n      to: tee.port-left\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#137C75'\n    - from: tee.port-right\n      to: valve.port-left\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#137C75'\n    - from: valve.port-right\n      to: elbow.port-left\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#137C75'\n    - from: elbow.port-front\n      to: tank.port-back\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#137C75'\n    - from: tee.port-front\n      to: drain.port-back\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#137C75'\n    - from: return.port-front\n      to: bypass.port-back\n      routing: straight\n      arrow: none\n      stroke:\n        width: 10\n        color: '#405BCE'\n",
+  "layout_state": {
+    "version": 1,
+    "positions": {
+      "feed": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "tee": {
+        "x": 300,
+        "y": 0,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "valve": {
+        "x": 910,
+        "y": 0,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "elbow": {
+        "x": 1230,
+        "y": 0,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "tank": {
+        "x": 1230,
+        "y": 370,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "drain": {
+        "x": 300,
+        "y": 280,
+        "z": 0,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "return": {
+        "x": 660,
+        "y": -380,
+        "z": 92,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      },
+      "bypass": {
+        "x": 660,
+        "y": 370,
+        "z": 92,
+        "w": 162,
+        "d": 126,
+        "h": 44
+      }
+    }
+  }
+}

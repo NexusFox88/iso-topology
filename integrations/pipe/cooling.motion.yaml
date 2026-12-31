@@ -1,0 +1,17 @@
+version: 1
+scenes:
+  - id: cooling
+    title: Follow the main line
+    summary: The return crosses the main route above the valve inlet. Only the tee branches.
+    duration_ms: 6100
+    repeat: -1
+    tracks:
+      - id: main
+        effect: trace
+        color: '#ED5F15'
+        start_ms: 150
+        steps:
+          - {from: feed.port-right, to: tee.port-left, duration_ms: 950, caption: Feed the tee.}
+          - {from: tee.port-right, to: valve.port-left, duration_ms: 1800, caption: Pass below the return line.}
+          - {from: valve.port-right, to: elbow.port-left, duration_ms: 1000, caption: Leave the valve.}
+          - {from: elbow.port-front, to: tank.port-back, duration_ms: 1400, caption: Turn toward the tank.}
