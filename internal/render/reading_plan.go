@@ -33,7 +33,9 @@ func resolveReadingPlan(root *model.Node, theme *model.Theme, canvas *model.Canv
 		if dark && !style.PlanIsDark(r.Fill) {
 			r.Fill, r.TextColor = "#182537", "#ECF4FF"
 		}
-		r.Y += .14 * r.D
+		// Use the same rounding on all CPUs before routing. Even a single
+		// ULP at a clearance boundary can switch a path to the opposite face.
+		r.Y = math.FMA(.14, r.D, r.Y)
 		r.D *= .72
 		if r.W > 150 {
 			r.X += 10
