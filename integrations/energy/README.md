@@ -29,3 +29,14 @@ node --test integrations/energy/test.mjs
 ## Grafana
 
 Use the optional power build in the Grafana example. Set the TestData data source UID to `testdata` and import dashboard.json into an isolated instance. Inspect a 60-second window ending at the first or last sample. The same battery should switch from charging to discharging. The flow follows the diagram's stored path. If a static dashboard connection is enough, use Canvas and avoid installing the development panel. The unsigned build is for isolated testing only. Apache-2.0.
+
+For the standalone energy archive, open `demo/index.html`. To rebuild the optional Grafana panel from the archive root, install Node 24 and put the actual isotopo executable on PATH. The example targets Grafana 12.3.1. Only add the unsigned build to a disposable local instance.
+
+```sh
+npm install --prefix integrations --ignore-scripts --no-save esbuild@0.25.12
+ISOTOPO_BINARY="$(command -v isotopo)" node integrations/grafana/build.mjs panels \
+  integrations/energy/home.isotopo.json integrations/energy/mapping.json
+python3 integrations/energy/check.py demo chrome
+```
+
+The last command uses Python Playwright and Chrome to check the offline card. It clears old readings after changing a sensor. The host test uses sample state objects, without a Home Assistant server.

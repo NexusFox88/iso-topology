@@ -22,12 +22,14 @@ export function defineCard(drawing, tag = 'iso-energy') {
           image.setAttribute(k, v)
       }
       setConfig(config) {
-        this.config = config
         if (
-          !config.sensors ||
+          !config?.sensors ||
           drawing.lines.some((l) => !/^sensor\.[a-z0-9_]+$/.test(config.sensors[l.id] || ''))
         )
           throw Error('Assign a sensor entity for each edge.')
+        // Never show measurements from the previous entity mapping.
+        this.config = { sensors: { ...config.sensors } }
+        this.samples = []
         this.update()
       }
       set hass(h) {
