@@ -1,0 +1,15 @@
+name: Build
+on: push
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps: [{run: echo token}]
+  nx-build:
+    runs-on: ubuntu-latest
+    steps: [{run: echo build}]
+  nx-lint-test:
+    needs: nx-build
+    strategy:
+      matrix:
+        node: [20, 22]
+    uses: ./.github/workflows/check.yml

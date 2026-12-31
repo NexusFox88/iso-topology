@@ -1,0 +1,9 @@
+on: workflow_call
+jobs:
+  test:
+    uses: ./.github/workflows/inner.yml
+  note:
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps: [{run: echo status}]

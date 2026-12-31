@@ -1,0 +1,40 @@
+# Install this from a trusted base branch. Set ENTRY to a workflow present on both sides.
+name: Review job dependencies
+on:
+  pull_request:
+    paths: ['.github/workflows/**']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the two Git trees
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          NEXT: ${{ github.event.pull_request.head.sha }}
+          ENTRY: test.yml
+          DIAGRAM_SUMMARY: '1'
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/cli" @nexusfox88/iso-topology@0.32.0
+          export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"
+          tool=integrations/dependencies
+          npm ci --ignore-scripts --prefix "$tool"
+          python3 "$tool/collect.py" "$BASE" "$RUNNER_TEMP/base"
+          python3 "$tool/collect.py" "$NEXT" "$RUNNER_TEMP/next"
+          node "$tool/actions.mjs" "$RUNNER_TEMP/base" "$RUNNER_TEMP/next" "$ENTRY" dependency-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-report
+          path: dependency-report/
+          retention-days: 3

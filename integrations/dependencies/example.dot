@@ -1,0 +1,38 @@
+digraph {
+	compound = "true"
+	newrank = "true"
+	subgraph "root" {
+		"[root] module.east.module.subnet.terraform_data.gateway (expand)" [label = "module.east.module.subnet.terraform_data.gateway", shape = "box"]
+		"[root] module.east.terraform_data.service (expand)" [label = "module.east.terraform_data.service", shape = "box"]
+		"[root] module.west.module.subnet.terraform_data.gateway (expand)" [label = "module.west.module.subnet.terraform_data.gateway", shape = "box"]
+		"[root] module.west.terraform_data.service (expand)" [label = "module.west.terraform_data.service", shape = "box"]
+		"[root] provider[\"terraform.io/builtin/terraform\"]" [label = "provider[\"terraform.io/builtin/terraform\"]", shape = "diamond"]
+		"[root] terraform_data.backend (expand)" [label = "terraform_data.backend", shape = "box"]
+		"[root] terraform_data.load_balancer (expand)" [label = "terraform_data.load_balancer", shape = "box"]
+		"[root] module.east (close)" -> "[root] module.east.module.subnet (close)"
+		"[root] module.east (close)" -> "[root] module.east.output.target (expand)"
+		"[root] module.east.module.subnet (close)" -> "[root] module.east.module.subnet.output.target (expand)"
+		"[root] module.east.module.subnet (expand)" -> "[root] module.east (expand)"
+		"[root] module.east.module.subnet.output.target (expand)" -> "[root] module.east.module.subnet.terraform_data.gateway (expand)"
+		"[root] module.east.module.subnet.terraform_data.gateway (expand)" -> "[root] module.east.module.subnet (expand)"
+		"[root] module.east.module.subnet.terraform_data.gateway (expand)" -> "[root] provider[\"terraform.io/builtin/terraform\"]"
+		"[root] module.east.output.target (expand)" -> "[root] module.east.terraform_data.service (expand)"
+		"[root] module.east.terraform_data.service (expand)" -> "[root] module.east.module.subnet.output.target (expand)"
+		"[root] module.west (close)" -> "[root] module.west.module.subnet (close)"
+		"[root] module.west (close)" -> "[root] module.west.output.target (expand)"
+		"[root] module.west.module.subnet (close)" -> "[root] module.west.module.subnet.output.target (expand)"
+		"[root] module.west.module.subnet (expand)" -> "[root] module.west (expand)"
+		"[root] module.west.module.subnet.output.target (expand)" -> "[root] module.west.module.subnet.terraform_data.gateway (expand)"
+		"[root] module.west.module.subnet.terraform_data.gateway (expand)" -> "[root] module.west.module.subnet (expand)"
+		"[root] module.west.module.subnet.terraform_data.gateway (expand)" -> "[root] provider[\"terraform.io/builtin/terraform\"]"
+		"[root] module.west.output.target (expand)" -> "[root] module.west.terraform_data.service (expand)"
+		"[root] module.west.terraform_data.service (expand)" -> "[root] module.west.module.subnet.output.target (expand)"
+		"[root] provider[\"terraform.io/builtin/terraform\"] (close)" -> "[root] module.west.terraform_data.service (expand)"
+		"[root] provider[\"terraform.io/builtin/terraform\"] (close)" -> "[root] terraform_data.backend (expand)"
+		"[root] root" -> "[root] module.east (close)"
+		"[root] root" -> "[root] module.west (close)"
+		"[root] root" -> "[root] provider[\"terraform.io/builtin/terraform\"] (close)"
+		"[root] terraform_data.backend (expand)" -> "[root] terraform_data.load_balancer (expand)"
+		"[root] terraform_data.load_balancer (expand)" -> "[root] module.east.output.target (expand)"
+	}
+}
