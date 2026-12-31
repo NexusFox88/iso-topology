@@ -38,3 +38,9 @@ bash integrations/quarkus/package.sh
 ```
 
 Apache-2.0. The deployment JAR includes dependency notices in `META-INF/sdk`. The extension uses the Dev UI build-time data module and dev connection state in Quarkus 4.0.2. Retest on Quarkus upgrades.
+
+## 中文使用说明
+
+用 JDK 21 以上版本、Maven 3.9 和 Bash，解压后运行上面的三行命令。首次运行需要下载 Maven 依赖，缓存齐备后可离线使用。打开 Dev UI 的 **Component map**，从 **H2** 反查经过 ParcelStore、Dispatch 的 ParcelApi。切换平面和等距视图时，选中关系保持不变。应用补丁后再次请求，观察新增的 CheckDigit 和一条注入关系。
+
+图上展示应用 CDI 注入声明。框架内部对象及无法解析的注入不在图中。**Open snapshot** 可导入 `example/shop.json`，单独查看 Kafka 双向消息。每个快照最多 40 个组件、256 条边和 2 MiB。分享工程前检查组件名与标签。去掉 `-Pcomponent-map` 重启即可关闭，删除对应 Maven profile 即可移除。

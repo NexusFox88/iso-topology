@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Excalidraw replay · iso-topology</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      background: #fafafa;
+      color: #172939;
+      margin: 0;
+    }
+    main {
+      max-width: 1152px;
+      margin: 4vh auto;
+      padding: 0 24px;
+    }
+    h1 {
+      font-size: 27px;
+      font-weight: 640;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px;
+    }
+    p {
+      margin: 0 0 22px;
+      color: #495b65;
+    }
+    nav,
+    header,
+    footer {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+    }
+    label,
+    button,
+    a {
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 9px 14px;
+      background: #fff;
+      color: #192d46;
+      border: 1px solid #b6c2c8;
+      border-radius: 5px;
+    }
+    button[aria-pressed='true'],
+    label:first-child {
+      background: #123d40;
+      color: white;
+      border-color: #123d40;
+    }
+    label:focus-within,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #11799b;
+      outline-offset: 3px;
+    }
+    input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    img {
+      width: 100%;
+      display: block;
+      margin: 18px 0;
+      background: white;
+      border: 1px solid #d7dbde;
+      max-height: 59vh;
+    }
+    #notes {
+      font-size: 14px;
+      margin: 12px 0;
+      color: #23483c;
+      white-space: pre-wrap;
+    }
+    footer {
+      justify-content: space-between;
+    }
+    small {
+      font-size: 14px;
+    }
+    [hidden] {
+      display: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #14181d;
+        color: #e9edf2;
+      }
+      p,
+      small,
+      #notes {
+        color: #abbfca;
+      }
+      label,
+      button,
+      a {
+        background: #202834;
+        color: #edf6f5;
+        border-color: #465563;
+      }
+      button[aria-pressed='true'],
+      label:first-child {
+        background: #a0eadc;
+        color: #132835;
+      }
+      img {
+        border-color: #303a42;
+      }
+    }
+    @media (max-width: 600px) {
+      main {
+        margin: 20px auto;
+        padding: 0 14px;
+      }
+      nav,
+      header,
+      footer {
+        gap: 8px;
+      }
+      label,
+      button,
+      a {
+        font-size: 13px;
+        padding: 9px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+    }
+    #notes {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Excalidraw replay</h1>
+      <small>iso-topology</small>
+    </header>
+    <p>
+      Open a drawing, then choose the arrows to animate with a replay file. Files stay in your browser.
+    </p>
+    <header>
+      <nav>
+        <label>Open .excalidraw<input id="board" type="file" accept=".json,.excalidraw" /></label>
+        <label>Open replay JSON<input id="config" type="file" accept=".json" /></label
+        ><button id="sample">Use example</button>
+      </nav>
+      <nav id="toggle" hidden>
+        <button aria-pressed="false" id="still">Static</button
+        ><button id="animated" aria-pressed="true">Replay</button>
+      </nav>
+    </header>
+    <div id="notes" role="status"></div>
+    <img hidden alt="Local Excalidraw export" />
+    <footer hidden>
+      <small id="stats"></small>
+      <nav>
+        <a id="full" target="_blank" rel="noopener noreferrer">Full size ↗</a
+        ><a download="drawing.svg">Static SVG ↓</a><a download="replay.svg">Animated SVG ↓</a
+        ><a download="report.json">Mapping report ↓</a>
+      </nav>
+    </footer>
+  </main>
+  <!--bundle-->
+</html>

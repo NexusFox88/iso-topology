@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "flows": [
+    {"id":"submit",  "durationMs":1150, "color":"#086499"},
+    {"id":"journal", "after":"submit", "durationMs":1500, "color":"#6447cf"},
+    {"id":"notify",  "after":"submit", "durationMs":1150, "color":"#cf421f"}
+  ]
+}
