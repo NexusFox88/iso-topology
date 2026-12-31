@@ -1,6 +1,8 @@
 // Implements the service-hop rules documented by jaegertracing/jaeger
 // (internal/servicehops at 8b9e01739dd842350787c7cc7154c0d9b347751a, Apache-2.0).
 // This module works on private input. Exporters must use the sharing projection.
+import { traceChoices, selectTrace } from './input.js'
+
 const remoteKeys = [
   'server.service.name',
   'service.peer.name',
@@ -27,8 +29,12 @@ function timestamp(value) {
   if (/^\d{1,20}$/.test(value)) return BigInt(value)
 }
 
-function read(input) {
-  const resources = input?.result?.resourceSpans ?? input?.resourceSpans
+function read(input, trace) {
+  // Preserve the original low-level API for aggregate OTLP analyses. UI
+  // exports and user-facing imports always select a single request.
+  const choice =
+    trace != null || Array.isArray(input?.data) ? selectTrace(traceChoices(input), trace) : null
+  const resources = choice?.resources ?? input?.result?.resourceSpans ?? input?.resourceSpans
   if (!Array.isArray(resources))
     throw Error('Expected OTLP JSON or a Jaeger v3 result containing resourceSpans.')
   const index = new Map(),
@@ -39,6 +45,7 @@ function read(input) {
     const instance = fields.get('service.instance.id') || ''
     for (const [sc, scope] of (res.scopeSpans || []).entries()) {
       for (const [i, value] of (scope.spans || []).entries()) {
+        if (choice && value.traceId !== choice.id) continue
         const ref = `r${r}.s${sc}.p${i}`
         const { traceId, spanId, parentSpanId } = value
         if (typeof traceId !== 'string' || !traceId || typeof spanId !== 'string' || !spanId)
@@ -166,9 +173,9 @@ function exclusive(node) {
   return end - start - busy
 }
 
-export function analyze(input, { mode = 'observed' } = {}) {
+export function analyze(input, { mode = 'observed', trace } = {}) {
   if (!['jaeger', 'observed'].includes(mode)) throw Error('Use observed or jaeger mode.')
-  const { ordered, issues } = read(input)
+  const { ordered, issues } = read(input, trace)
   const jaeger = mode === 'jaeger',
     roots = []
   for (const s of ordered) {

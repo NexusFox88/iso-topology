@@ -65,6 +65,21 @@ for language in config["navigation"]["languages"]:
             route = prefix + folder + "/" + path.stem
             if route not in links or route not in tab:
                 failures.append(f"{route} missing from {entry} directory or navigation")
+            if section == "integrations":
+                # Mintlify can omit <track> at runtime. The video must carry
+                # the same two sources for home-workflow.js to restore them.
+                for clip in re.findall(r'<video\b.*?</video>', path.read_text(encoding="utf-8"), re.S):
+                    video = clip.split('>', 1)[0]
+                    tracks = re.findall(r'<track\b[^>]+>', clip)
+                    if not tracks:
+                        continue
+                    for code in ("en", "zh"):
+                        urls = [m[1] for tag in tracks if f'srcLang="{code}"' in tag
+                                if (m := re.search(r'\bsrc="([^"]+)"', tag))]
+                        if len(urls) != 1 or f'data-caption-{code}="{urls[0]}"' not in video:
+                            failures.append(f"{route} needs a matching {code} caption fallback")
+                    if f'data-caption-default="{prefix.strip("/") or "en"}"' not in video:
+                        failures.append(f"{route} needs a default caption matching the page language")
             if section == "blog":
                 alternate = other + "articles/" + path.stem
                 post = path.read_text(encoding="utf-8")

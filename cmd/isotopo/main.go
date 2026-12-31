@@ -58,6 +58,11 @@ Exit status 0 indicates success and 2 indicates failure.`)
 		}
 	case "version", "--version":
 		fmt.Println("isotopo " + versionString())
+	case "import":
+		if err := importTrace(os.Args[2:], os.Stdout, os.Stderr); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
 	case "setup":
 		if err := setupAgent(os.Args[2:], os.Stdout, os.Stderr); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)

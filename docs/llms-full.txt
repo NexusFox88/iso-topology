@@ -593,7 +593,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/iso-topology-0.34.0.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/iso-topology-0.35.0.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -605,7 +605,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.34.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/iso-topology-mcp-0.34.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/server.json)
+[v0.35.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/iso-topology-mcp-0.35.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -7464,7 +7464,7 @@ New configurations share usage statistics by default. Set `ISOTOPO_TELEMETRY=0` 
 To draw in your editor, [install the VS Code extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [make your first connection](/integrations/vscode), or [open a project in Cursor](/integrations/cursor). The extension includes its renderer. The steps below set up terminal and agent workflows.
 
 {/* distribution:start */}
-## Install the stable release — v0.34.0
+## Install the stable release — v0.35.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -7537,7 +7537,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.34.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.34.0).
+[Download v0.35.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.35.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -8489,7 +8489,7 @@ Source: https://iso-topology.beauty/guides/animate-a-path
 
 Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
 
-When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/3cb13c1c169b26d4a64b49eba5df1b3d4111ed30c8f9735c8d9cdd3a13b64df7/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
+When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/45cf85534e395f4ee913a46736923e284aa826f601aa7db545a6f0453d02ddbe/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
 
@@ -8511,12 +8511,12 @@ The project holds the source and layout. The score holds the sequence, durations
 
 | What to look for | Editable files | Watch |
 | --- | --- | --- |
-| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/56f7069a77817c1aaf4f4625517fc3b6da8295d6ae1387036dfed5d7081916a8/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
-| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/ab65134ec43eb3453b9a44941dca9f5c5fac1db6863c9f7e2e9027941791c95c/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
-| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/3cb13c1c169b26d4a64b49eba5df1b3d4111ed30c8f9735c8d9cdd3a13b64df7/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
-| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/5ea66ff0686961a7488c0a8df4a3866ebb2ba236d0db212a80d7e4adecc27199/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
-| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/c6a6d6facd0839563e66f73ad2cce7e0c41dba77db28e0e30851a4a1508a367b/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
-| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/49d102883396775094f42051385003852b6595611c522de045e3496f5e4b1253/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/cb2f8ef5216e66567742f8110dc23083e9d45cccedb291b843b13e66ff4bad35/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
+| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/6d379c39e33e6958fc02539943f9d6aac373bac64347b5631a6e3931f7f40239/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
+| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/8d75c8ac7684ab0bcbc527149943dc765d18ac12a156d0ca2d0ebd64e699cf98/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
+| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/45cf85534e395f4ee913a46736923e284aa826f601aa7db545a6f0453d02ddbe/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
+| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/ea3bc361a4cf260b0a0b5b85a6b17da972be1d61e356c0c0cde3067235e6ff57/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
+| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/de8cd5cfd40ba42dad7a0e3fd85c03d4a00172e2d09d18eaff1f05e29586c1f1/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
+| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/10ef3ba9092ac1d85f3cfeeeab2db0dfe63b77e23218886274e21197ab86fe98/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/47c8e617bd6e321b5a4bfb403e390509d5b4c1e64a3e590f95d4e0b3c0f1e632/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
 
 ## Replay a change before approving it
 
@@ -8529,7 +8529,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 In the approved change, SW-01 gives up Till 2 and SW-02 takes it over. In the wrong version the same number of cables change but Till 1 moves. Ask your agent to run `iso_motion` with `action: changes`, the two projects as `baseline` and `project`, and the trusted `expect` object. Read `review.json` before accepting a change. Successful playback alone says nothing about approval.
 
-For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/2858248af27fed675214dbc3df34d981e953d1fc4f51729a2da478cd614034dc/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
+For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/f74651b6d3c70169af73e4ff5951b11e42920e419e0a3928ab84a0326625a3e3/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
 
 ## Edit a rehearsal
 
@@ -8544,13 +8544,13 @@ Each row below describes one change you can ask an agent to make. To do it yours
 | Kubernetes | Add 300 ms to the ready step and raise `next.timeout_ms` to 4600. | The second request waits for readiness. |
 | Store | Compare the approved and rejected copies against the same policy. | Only the approved copy passes. The replay uses the saved projects directly. |
 
-[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/e1c624daa4413c5b4b778be06e39d6d8b201f9bed94ace0137202f9b533a2306/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/4c9de082b4a0545bc89fdc32b093d4253af341d049f39b232994327751b1ad3d/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
+[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/df91147e087ccd55fc61677336262687e022048d37666890a603c7ff2c14ec0f/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/8392bb4a6a6284693ebc310728c523bf9c098bd1e80a9d023e3b3ea6af0c4bdf/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
 
-[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/705accd645d02dc698b3d4858d3a5ef5fe3b48c921dc15a749835295e7e2ea53/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/2d75a3a6d4d8e1d77709dda0874da75c6c60ae8b2fe15d6ac9597885e32ef182/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/347aa91faf287cdd7f0fa2814a56929ccb8d9b93736ccbc6c0a4a311be731677/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
+[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/e73b71e6db7abed4f596c6b9b7e894da6193178efc4b0bfb7b42266dc9c32d9a/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/1088913792db158606ca03f0991f2dfa6baa5b298855f593b7f5a7cfbbf88272/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/9426c02f0ee5a90bb277931828ff6839d7cc0360656dd402343da8eb8a2d59b6/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
 
 ## Follow a connection through space
 
-In [the layer study](https://nexusfox88.github.io/iso-topology/files/64793665d1c35837f73599d552fe4acd8b056cf81b4b1a91a51f7753fbf5a0e2/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/094096e63c351b42c5f243eaada34b388f6896cb992959cc30c4e2270b98ec43/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
+In [the layer study](https://nexusfox88.github.io/iso-topology/files/abfa8a0e5583894f55d6d60ece98776df82455a5f5a96704083315d1755b0ec6/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/5fbda607622cc209718515d6bce7cdf5e004fb123ce80634adc18d1d3ded9870/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
 
 For the store, [export both views](/guides/keep-diagram-views-consistent) and open `views.html`. Choose Till 2 and press →, then ←. Simple aligned box layouts can turn continuously. Other supported files switch between the original views.
 
@@ -12411,6 +12411,8 @@ Select a connection and [animate a path](/guides/animate-a-path). You can change
 
 [Choose an editing path for D2, Mermaid, draw.io or a screenshot](/articles/edit-architecture-diagrams-with-ai#which-file-do-you-have).
 
+Have a Jaeger export? [Open a trace as a separate copy](/integrations/jaeger) and keep the original drawing intact.
+
 ---
 
 ## Style labels, icons, and themes
@@ -13087,6 +13089,7 @@ Install one drawing skill for your coding agent. Review the saved project in VS 
 <div>
 <a className="iso-text-link" href="/guides/cli-quickstart"><span><strong>Command line</strong><small>Render an SVG from a local file.</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>Catch a write sent to a read replica before merge.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/integrations/jaeger"><span><strong>Jaeger traces</strong><small>Send an offline trace report to a teammate without Jaeger access.</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/guides/website-map"><span><strong>Interactive service map</strong><small>Follow one query across plan and isometric views.</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/guides/embed"><span><strong>Embed a diagram</strong><small>Choose between Go, Node.js and a React or Vue preview.</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/reference"><span><strong>Technical reference</strong><small>Look up options, project files and tool parameters.</small></span><span aria-hidden="true">→</span></a>
@@ -13111,7 +13114,7 @@ In this design, **Alerts** consumes the output of **Risk features**. Connecting 
 
 <div className="editor-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">Original pipeline ↓</a><a href="/assets/editor/alerts.isotopo.json" download="alerts.isotopo.json">Edited project ↓</a></div>
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="Add an alert branch by hand in Cursor and compare with the original pipeline">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" data-caption-default="en" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="Add an alert branch by hand in Cursor and compare with the original pipeline">
   <source src="/assets/editor/alerts.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" srcLang="en" label="English" default />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" srcLang="zh" label="中文" />
@@ -13175,6 +13178,56 @@ Send **Plan** to the engineer implementing the branch. Export **Isometric** for 
 
 ---
 
+## Share a Jaeger trace with someone who can’t open Jaeger
+Source: https://iso-topology.beauty/integrations/jaeger
+
+Export a trace to an offline HTML report, print service dependencies and edit individual diagram projects in iso-topology Studio.
+
+Checkout timed out. Payment has a receiver span. The cart also named a cache, but did the request reach it?
+
+[Download the checkout example](https://nexusfox88.github.io/iso-topology/files/008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip) and open `checkout/index.html` in a browser. The example includes a synthetic trace, a sample alias file, two editable sheets and their SVGs. You can read the report offline.
+
+1. Turn on **Errors and timeouts only**. The call from Cart to Payment took 270 ms. Both sides recorded the call.
+2. Clear the filter and select **Cart → Cache**. The dashed link comes from a caller attribute. Without a matching receiver span, delivery is unknown.
+3. Select **Isometric** to see the same relationships in 2.5D. **Replay** steps through calls in start order. It does not simulate elapsed time.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" data-caption-default="en" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1440/900"}} poster="/assets/jaeger/checkout.png" aria-label="From a Jaeger trace to an offline report and an editable Studio project">
+  <source src="/assets/jaeger/jaeger-import.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+## Import a request in Studio
+
+In Jaeger 2.23, open the trace, click **Trace Timeline → Trace JSON** and save the JSON response. If your menu offers **Download Trace (OTLP JSON)**, use that file directly. An older Jaeger v1 export with a `processes` map needs a fresh export from the v3 API.
+
+[Install iso-topology](/getting-started/01-install) 0.35.0 or later, then run `isotopo studio`. Open the local URL and drop the JSON onto the canvas, or open the file name menu and select **Import Jaeger trace**. For a batch, pick one request. The numbers follow file order.
+
+**Download offline report** includes all sheets. **Edit a copy** opens just the selected sheet with auto-save off. Use **Export → Project** to save it. When working in D2 or an existing detached copy, download the project and [open it in Studio](/guides/studio).
+
+## Export SVGs and an offline report from the CLI
+
+The CLI also needs Node.js 22 or later. Run these commands in the extracted example folder. Choose a new directory if `review` already exists.
+
+```bash
+isotopo import jaeger incident.json --list
+isotopo import jaeger incident.json --trace 1 --aliases aliases.json --out review
+isotopo studio review/sheet-01.isotopo.json
+```
+
+For your own file, omit `--aliases aliases.json` to mask names. A sheet groups up to four directed relationships. Each pair of matching `-top.svg` and `-iso.svg` files comes from one project. Print the HTML to include all sheets in the selected view. Use `evidence.json` to locate a span in the private input.
+
+## What can I share?
+
+Send only the reviewed HTML or SVGs. Raw span IDs, attributes and status messages stay out of the report. Service aliases, timing and dependencies can still identify a system. Keep the original file and alias map private. The graph describes one request. Other routes may exist.
+
+[中文说明](/zh/integrations/jaeger)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />
+
+---
+
 ## Keep an Obsidian note and a diagram in sync
 Source: https://iso-topology.beauty/integrations/obsidian
 
@@ -13213,7 +13266,7 @@ In iso-topology 0.3.0, choose **Start a Diagram** to follow the recordings. If y
 
 Open a trusted local folder in VS Code. The extension includes a local renderer. You can do this exercise offline without writing YAML, setting up Git or signing into an AI service.
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1254",background:"#1f1f1f"}} poster="/assets/editor/orders-cache.png" aria-label="Draw an Orders API and a cache, connect them and reopen the draft in VS Code">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/ea91c57455d68fb165d2bc5c6ff93c8f316de9d20adfd1a9fd86280fdcb752aa/orders-cache-en.vtt" data-caption-default="en" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/817b9cc14442462c66ee4baf46683e7f41739a6bb81e288b8a33bf14962d66f1/orders-cache-zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1254",background:"#1f1f1f"}} poster="/assets/editor/orders-cache.png" aria-label="Draw an Orders API and a cache, connect them and reopen the draft in VS Code">
   <source src="/assets/editor/orders-cache.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/ea91c57455d68fb165d2bc5c6ff93c8f316de9d20adfd1a9fd86280fdcb752aa/orders-cache-en.vtt" srcLang="en" label="English" default />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/817b9cc14442462c66ee4baf46683e7f41739a6bb81e288b8a33bf14962d66f1/orders-cache-zh.vtt" srcLang="zh" label="中文" />
@@ -13233,7 +13286,7 @@ Choose **Save as…** and enter `orders-cache`. Reopen `orders-cache.isotopo.jso
 
 IT has renamed a build machine. Has the cable moved too? Open **Start a Diagram → Office network** to try this on a copy.
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1218",background:"#1f1f1f"}} poster="/assets/editor/office-review.png" aria-label="Rename Build 02 and check its nine connections in the office project">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/d48f136a1d300115b09ef9334e91eb2681c01b22132ed3c63b32656726735692/office-review-en.vtt" data-caption-default="en" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/3ea8fb2fda6a03d4bebd45454c5eef935b9385ad52c414dc7c5163857ab927c2/office-review-zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1218",background:"#1f1f1f"}} poster="/assets/editor/office-review.png" aria-label="Rename Build 02 and check its nine connections in the office project">
   <source src="/assets/editor/office-review.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/d48f136a1d300115b09ef9334e91eb2681c01b22132ed3c63b32656726735692/office-review-en.vtt" srcLang="en" label="English" default />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/3ea8fb2fda6a03d4bebd45454c5eef935b9385ad52c414dc7c5163857ab927c2/office-review-zh.vtt" srcLang="zh" label="中文" />
@@ -13850,6 +13903,16 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
+
+### `isotopo import jaeger` for offline trace reviews
+
+Use Node.js 22 or newer. List requests in file order, then export one to a new directory. See [Share a Jaeger trace](/integrations/jaeger) for file formats and privacy checks.
+
+```bash
+isotopo import jaeger trace.json --list
+isotopo import jaeger trace.json --trace 1 --out review
+```
+
 ### `isotopo network` for rack and cable inventories
 
 Start with [two 42U cabinets](/guides/switch-shutdown) or the [complete source](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml). Give the file a `.network.yaml` suffix to open the network editor with `isotopo studio`.
@@ -17468,6 +17531,16 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 | `--template NAME` | Insert a named template. |
 | `--label NAME` | Set the inserted component label. |
 
+## import jaeger
+
+| Option | Effect |
+|---|---|
+| `--list` | List numbered requests with span and error counts. Use alone. |
+| `--out DIR` | Write the offline report, SVGs and editable sheets to a new directory. |
+| `--trace N` | Select a request in file order, starting at 1. Required for multiple requests. |
+| `--aliases FILE` | Use approved display names from a private JSON map. The default masks service names. |
+| `--mode NAME` | Use jaeger (default) for service hops or observed for cross-service parent and child spans. |
+
 ## network render
 
 | Option | Effect |
@@ -19138,7 +19211,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 支持 MCPB 的客户端可使用对应发行版的安装包。主机需提供 Node 18 或更高版本。安装前核对校验和与平台架构。
 
 {/* distribution:start */}
-[v0.34.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/iso-topology-mcp-0.34.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/server.json)
+[v0.35.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/iso-topology-mcp-0.35.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/server.json)
 {/* distribution:end */}
 
 ## 注册其他客户端
@@ -24757,7 +24830,7 @@ Source: https://iso-topology.beauty/zh/getting-started/01-install
 只想在编辑器里画图？[安装 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[画第一条连线](/zh/integrations/vscode)，或[用 Cursor 打开工程](/zh/integrations/cursor)。扩展自带渲染器。下文介绍终端和 Agent 如何调用本地工具。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.34.0
+## 安装稳定版 — v0.35.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -24830,7 +24903,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.34.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.34.0).
+[下载 v0.35.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.35.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -25663,7 +25736,7 @@ Source: https://iso-topology.beauty/zh/guides/animate-a-path
 
 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
 
-Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/3cb13c1c169b26d4a64b49eba5df1b3d4111ed30c8f9735c8d9cdd3a13b64df7/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
+Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/45cf85534e395f4ee913a46736923e284aa826f601aa7db545a6f0453d02ddbe/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
 
@@ -25685,12 +25758,12 @@ Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https:/
 
 | 阅读任务 | 可编辑工程 | 视频 |
 | --- | --- | --- |
-| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/56f7069a77817c1aaf4f4625517fc3b6da8295d6ae1387036dfed5d7081916a8/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
-| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/ab65134ec43eb3453b9a44941dca9f5c5fac1db6863c9f7e2e9027941791c95c/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
-| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/3cb13c1c169b26d4a64b49eba5df1b3d4111ed30c8f9735c8d9cdd3a13b64df7/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
-| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/5ea66ff0686961a7488c0a8df4a3866ebb2ba236d0db212a80d7e4adecc27199/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
-| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/c6a6d6facd0839563e66f73ad2cce7e0c41dba77db28e0e30851a4a1508a367b/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
-| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/49d102883396775094f42051385003852b6595611c522de045e3496f5e4b1253/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/cb2f8ef5216e66567742f8110dc23083e9d45cccedb291b843b13e66ff4bad35/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
+| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/6d379c39e33e6958fc02539943f9d6aac373bac64347b5631a6e3931f7f40239/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
+| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/8d75c8ac7684ab0bcbc527149943dc765d18ac12a156d0ca2d0ebd64e699cf98/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
+| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/45cf85534e395f4ee913a46736923e284aa826f601aa7db545a6f0453d02ddbe/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
+| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/ea3bc361a4cf260b0a0b5b85a6b17da972be1d61e356c0c0cde3067235e6ff57/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
+| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/de8cd5cfd40ba42dad7a0e3fd85c03d4a00172e2d09d18eaff1f05e29586c1f1/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
+| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/10ef3ba9092ac1d85f3cfeeeab2db0dfe63b77e23218886274e21197ab86fe98/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/47c8e617bd6e321b5a4bfb403e390509d5b4c1e64a3e590f95d4e0b3c0f1e632/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
 
 ## 审批前先回放一次换线
 
@@ -25703,7 +25776,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 正确版本把 Till 2 从 SW-01 迁到 SW-02。错误版本增减的线数相同，改动的却是 Till 1。可以让 Agent 调用 `iso_motion` 的 `changes` 操作，传入 `baseline`、`project` 两份工程和可信的 `expect` 规则。审批时看 `review.json` 里的结论，违规版本也可以正常回放。
 
-要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/2858248af27fed675214dbc3df34d981e953d1fc4f51729a2da478cd614034dc/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
+要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/f74651b6d3c70169af73e4ff5951b11e42920e419e0a3928ab84a0326625a3e3/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
 
 ## 改一处，看看哪一步受影响
 
@@ -25718,13 +25791,13 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 | Kubernetes | 就绪步骤延长 300 毫秒，`next.timeout_ms` 同步调到 4600。 | 第二个请求会等到就绪后再出发。 |
 | 门店 | 用同一条规则分别审查两个候选版本。 | 只有正确换线通过。回放直接读取工程修订。 |
 
-试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/e1c624daa4413c5b4b778be06e39d6d8b201f9bed94ace0137202f9b533a2306/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/4c9de082b4a0545bc89fdc32b093d4253af341d049f39b232994327751b1ad3d/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
+试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/df91147e087ccd55fc61677336262687e022048d37666890a603c7ff2c14ec0f/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/8392bb4a6a6284693ebc310728c523bf9c098bd1e80a9d023e3b3ea6af0c4bdf/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
 
-[区域故障演练](https://nexusfox88.github.io/iso-topology/files/705accd645d02dc698b3d4858d3a5ef5fe3b48c921dc15a749835295e7e2ea53/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/2d75a3a6d4d8e1d77709dda0874da75c6c60ae8b2fe15d6ac9597885e32ef182/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/347aa91faf287cdd7f0fa2814a56929ccb8d9b93736ccbc6c0a4a311be731677/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
+[区域故障演练](https://nexusfox88.github.io/iso-topology/files/e73b71e6db7abed4f596c6b9b7e894da6193178efc4b0bfb7b42266dc9c32d9a/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/1088913792db158606ca03f0991f2dfa6baa5b298855f593b7f5a7cfbbf88272/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/9426c02f0ee5a90bb277931828ff6839d7cc0360656dd402343da8eb8a2d59b6/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
 
 ## 分层时盯住端口
 
-打开[分层案例](https://nexusfox88.github.io/iso-topology/files/64793665d1c35837f73599d552fe4acd8b056cf81b4b1a91a51f7753fbf5a0e2/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/094096e63c351b42c5f243eaada34b388f6896cb992959cc30c4e2270b98ec43/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
+打开[分层案例](https://nexusfox88.github.io/iso-topology/files/abfa8a0e5583894f55d6d60ece98776df82455a5f5a96704083315d1755b0ec6/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/5fbda607622cc209718515d6bce7cdf5e004fb123ce80634adc18d1d3ded9870/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
 
 在门店案例中[导出两种视图](/zh/guides/keep-diagram-views-consistent)，打开 `views.html`，选中 Till 2 后按 →，再按 ←。对齐的简单长方体布局可以连续切换，其他支持定位的工程直接切换两幅原图。
 
@@ -28691,6 +28764,8 @@ isotopo studio out/project.isotopo.json
 
 [手里只有 D2、Mermaid、draw.io 或一张图片？按文件选编辑方式。](/zh/articles/edit-architecture-diagrams-with-ai#先看看手里的文件)
 
+手里有 Jaeger 导出的文件？[把调用链作为副本打开](/zh/integrations/jaeger)，保留原来的图。
+
 ---
 
 ## 让读者先看到需要检查的路径
@@ -29243,6 +29318,7 @@ Source: https://iso-topology.beauty/zh/integrations
 <div>
 <a className="iso-text-link" href="/zh/guides/cli-quickstart"><span><strong>命令行</strong><small>从本地图源渲染 SVG。</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/zh/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>合并前拦下误写只读副本的变更。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/jaeger"><span><strong>Jaeger 调用链</strong><small>给没有 Jaeger 权限的同事分享一份离线故障报告。</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/zh/guides/website-map"><span><strong>交互式服务图</strong><small>选中一条请求路径，在平面图和等距图里跟踪它。</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/zh/guides/embed"><span><strong>嵌入架构图</strong><small>选择 Go、Node.js 或 React、Vue 预览。</small></span><span aria-hidden="true">→</span></a>
 <a className="iso-text-link" href="/zh/reference"><span><strong>技术参考</strong><small>查找参数、工程文件和工具调用。</small></span><span aria-hidden="true">→</span></a>
@@ -29267,7 +29343,7 @@ Source: https://iso-topology.beauty/zh/integrations/cursor
 
 <div className="editor-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载原工程 ↓</a><a href="/assets/editor/alerts.isotopo.json" download="alerts.isotopo.json">下载告警提案 ↓</a></div>
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="在 Cursor 画布上手动增加告警分支，对比原始数据管道">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" data-caption-default="zh" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="在 Cursor 画布上手动增加告警分支，对比原始数据管道">
   <source src="/assets/editor/alerts.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" srcLang="en" label="English" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" srcLang="zh" label="中文" default />
@@ -29331,6 +29407,56 @@ isotopo review data-pipeline.isotopo.json alerts.isotopo.json --json
 
 ---
 
+## 给没有 Jaeger 权限的同事分享一条调用链
+Source: https://iso-topology.beauty/zh/integrations/jaeger
+
+把 Jaeger 调用链导出为离线 HTML 和 SVG，打印服务依赖图，在 iso-topology Studio 中继续编辑。
+
+结账超时了。支付服务记录了接收请求的 Span，购物车还提到了缓存。怎么判断缓存有没有收到请求？
+
+[下载结账示例](https://nexusfox88.github.io/iso-topology/files/008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip)，解压后用浏览器打开 `checkout/index.html`。压缩包里有一条模拟请求、示例别名表、两张可编辑分图和对应的 SVG。断网也能看报告。
+
+1. 勾选 **Errors and timeouts only**。Cart 到 Payment 的调用耗时 270 毫秒，两端都有记录。
+2. 取消筛选，选中 **Cart → Cache**。虚线来自调用方记录的属性。没有匹配的接收端 Span，无法确认请求是否到达。
+3. 选择 **Isometric**，查看同一组依赖的等距图。**Replay** 按调用开始时间逐项回放，间隔不代表实际耗时。
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" data-caption-default="zh" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1440/900"}} poster="/assets/jaeger/checkout.png" aria-label="从 Jaeger 调用链生成离线报告和可编辑的 Studio 工程">
+  <source src="/assets/jaeger/jaeger-import.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+## 在 Studio 里打开一条请求
+
+在 Jaeger 2.23 中打开调用链，点击 **Trace Timeline → Trace JSON**，保存新页面里的 JSON 响应。如果菜单中有 **Download Trace (OTLP JSON)**，可以直接用它下载。若文件是带 `processes` 映射的旧版 Jaeger v1 数据，请从 v3 API 重新导出。
+
+[安装 iso-topology](/zh/getting-started/01-install) 0.35.0 或更新版本，运行 `isotopo studio`。打开终端显示的本地地址，把 JSON 拖到画布，也可以点文件名，选择**导入 Jaeger 追踪**。文件包含多条请求时，按文件中的顺序编号，先选一条。
+
+**下载离线报告**包含全部分图。**编辑副本**只打开选中的分图，自动保存会关闭。用**导出 → 工程**保留修改。如果当前打开的是 D2 或已有副本，先下载工程，再[用 Studio 打开](/zh/guides/studio)。
+
+## 用命令行导出 SVG 和离线报告
+
+命令行导入还需要 Node.js 22 或更新版本。进入解压后的示例目录，运行以下命令。如果已有 `review` 目录，请换一个新目录名。
+
+```bash
+isotopo import jaeger incident.json --list
+isotopo import jaeger incident.json --trace 1 --aliases aliases.json --out review
+isotopo studio review/sheet-01.isotopo.json
+```
+
+用自己的文件时，去掉 `--aliases aliases.json` 即可用代号替换服务名。每张图最多包含四组有向关系。文件名对应的 `-top.svg` 和 `-iso.svg` 来自同一份工程。打印 HTML 时会按选中的视角打印所有分图。需要回查原始 Span 时，可用 `evidence.json` 中的位置找到它。
+
+## 哪些文件可以分享？
+
+只分享检查过的 HTML 或 SVG。报告不包含原始 Span ID、属性和状态消息，服务别名、时间和依赖关系仍可能暴露系统信息。原始文件和别名表请留在本地。图中只显示这次请求涉及的路径，系统可能还有其他调用关系。
+
+[English](/integrations/jaeger)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />
+
+---
+
 ## 让 Obsidian 笔记和架构图共用一份工程
 Source: https://iso-topology.beauty/zh/integrations/obsidian
 
@@ -29369,7 +29495,7 @@ Source: https://iso-topology.beauty/zh/integrations/vscode
 
 在 VS Code 打开一个你信任的本地文件夹。扩展自带渲染器，断网也可以完成练习。第一次画图无需写 YAML、建 Git 仓库或登录 AI 服务。
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1254",background:"#1f1f1f"}} poster="/assets/editor/orders-cache.png" aria-label="在 VS Code 里画出订单服务与缓存，连线后恢复草稿">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/ea91c57455d68fb165d2bc5c6ff93c8f316de9d20adfd1a9fd86280fdcb752aa/orders-cache-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/817b9cc14442462c66ee4baf46683e7f41739a6bb81e288b8a33bf14962d66f1/orders-cache-zh.vtt" data-caption-default="zh" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1254",background:"#1f1f1f"}} poster="/assets/editor/orders-cache.png" aria-label="在 VS Code 里画出订单服务与缓存，连线后恢复草稿">
   <source src="/assets/editor/orders-cache.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/ea91c57455d68fb165d2bc5c6ff93c8f316de9d20adfd1a9fd86280fdcb752aa/orders-cache-en.vtt" srcLang="en" label="English" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/817b9cc14442462c66ee4baf46683e7f41739a6bb81e288b8a33bf14962d66f1/orders-cache-zh.vtt" srcLang="zh" label="中文" default />
@@ -29389,7 +29515,7 @@ Source: https://iso-topology.beauty/zh/integrations/vscode
 
 机房里有台构建机换了名字。怎样确认它还接在原来的端口上？打开 **Start a Diagram → Office network**，先用示例练习。
 
-<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1218",background:"#1f1f1f"}} poster="/assets/editor/office-review.png" aria-label="给 Build 02 改名并核对办公室网络的九条连接">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/d48f136a1d300115b09ef9334e91eb2681c01b22132ed3c63b32656726735692/office-review-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/3ea8fb2fda6a03d4bebd45454c5eef935b9385ad52c414dc7c5163857ab927c2/office-review-zh.vtt" data-caption-default="zh" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1218",background:"#1f1f1f"}} poster="/assets/editor/office-review.png" aria-label="给 Build 02 改名并核对办公室网络的九条连接">
   <source src="/assets/editor/office-review.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/d48f136a1d300115b09ef9334e91eb2681c01b22132ed3c63b32656726735692/office-review-en.vtt" srcLang="en" label="English" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/3ea8fb2fda6a03d4bebd45454c5eef935b9385ad52c414dc7c5163857ab927c2/office-review-zh.vtt" srcLang="zh" label="中文" default />
@@ -29871,6 +29997,15 @@ isotopo review before.isotopo.json after.isotopo.json --json > review.json
 | `before` 和 `after` | 两次回放诊断。差异为空时仍可能有旧警告。 |
 
 空的变更列表可能省略。先查 `routes.changed`，再查 `routes.unverified`。平行连接无法唯一匹配、缺少等距轨迹或用途与宽度不同，都可能导致无法核实。退出码 0 只表示比较完成，参数错误、文件不可读或版本不支持时返回 2。[复现队列变更](/zh/articles/edit-architecture-diagrams-with-ai)。
+
+### `isotopo import jaeger` 导出离线调用链报告
+
+使用 Node.js 22 或更新版本。第一条命令按文件顺序列出请求编号和 Span 统计，第二条导出选中的请求。输出目录必须是新目录。详见[导入 Jaeger 追踪](/zh/integrations/jaeger)。
+
+```bash
+isotopo import jaeger trace.json --list
+isotopo import jaeger trace.json --trace 1 --out review
+```
 
 ### `isotopo network` 机架与线缆
 
@@ -32221,6 +32356,16 @@ Source: https://iso-topology.beauty/zh/reference/options
 | `--portable` | 建立索引时请求可移植资源包。 |
 | `--template NAME` | 插入指定模板。 |
 | `--label NAME` | 指定插入组件的标签。 |
+
+## import jaeger
+
+| 选项 | 用途 |
+|---|---|
+| `--list` | 仅列出请求编号、Span 数和错误数，单独使用。 |
+| `--out DIR` | 将离线报告、SVG 和可编辑分图写入新目录。 |
+| `--trace N` | 按文件顺序选择一条请求，编号从 1 开始。多条请求时必填。 |
+| `--aliases FILE` | 使用私有 JSON 映射中的显示名。默认用代号替换服务名。 |
+| `--mode NAME` | 默认用 jaeger 识别服务跳转。observed 仅显示跨服务的父子 Span。 |
 
 ## network render
 

@@ -1,0 +1,90 @@
+#trace-reader {
+  box-sizing: border-box;
+  width: min(620px, 94vw);
+  max-height: 91vh;
+  overflow: auto;
+  margin: auto;
+  padding: 22px 24px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 44px #10182826;
+  font: 14px/1.5 var(--ui-sans);
+}
+#trace-reader::backdrop {
+  background: #0b162458;
+}
+#trace-reader .trace-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#trace-reader h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  font-weight: 640;
+  margin: 0;
+}
+#trace-reader button,
+#trace-reader select {
+  color: inherit;
+  background: var(--panel);
+  font: inherit;
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 3px;
+}
+#trace-reader button:hover {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+#trace-reader button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#trace-reader button[aria-label] {
+  border: none;
+  font-size: 23px;
+  line-height: 1;
+  padding: 5px;
+}
+#trace-reader #trace-choose {
+  margin: 17px 0 12px;
+  width: 100%;
+  border: 1px dashed #8d9a9f;
+  padding: 14px;
+  color: var(--accent-deep);
+  font-weight: 550;
+}
+#trace-reader #trace-edit {
+  background: var(--accent-deep);
+  color: var(--panel);
+  border-color: transparent;
+  font-weight: 600;
+}
+#trace-reader p {
+  margin: 10px 0 0;
+}
+#trace-reader .trace-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+#trace-reader .trace-row:last-child {
+  margin-top: 18px;
+}
+#trace-reader [hidden] {
+  display: none;
+}
+#trace-preview svg {
+  display: block;
+  margin-top: 12px;
+  background: #fbfcfd;
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+}

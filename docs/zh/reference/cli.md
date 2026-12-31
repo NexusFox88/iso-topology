@@ -76,6 +76,15 @@ isotopo review before.isotopo.json after.isotopo.json --json > review.json
 
 空的变更列表可能省略。先查 `routes.changed`，再查 `routes.unverified`。平行连接无法唯一匹配、缺少等距轨迹或用途与宽度不同，都可能导致无法核实。退出码 0 只表示比较完成，参数错误、文件不可读或版本不支持时返回 2。[复现队列变更](/zh/articles/edit-architecture-diagrams-with-ai)。
 
+### `isotopo import jaeger` 导出离线调用链报告
+
+使用 Node.js 22 或更新版本。第一条命令按文件顺序列出请求编号和 Span 统计，第二条导出选中的请求。输出目录必须是新目录。详见[导入 Jaeger 追踪](/zh/integrations/jaeger)。
+
+```bash
+isotopo import jaeger trace.json --list
+isotopo import jaeger trace.json --trace 1 --out review
+```
+
 ### `isotopo network` 机架与线缆
 
 下载[机房清单](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml)，保存为 `current.network.yaml`。用 `.network.yaml` 后缀可在 Studio 打开网络编辑器。

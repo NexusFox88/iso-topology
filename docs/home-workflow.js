@@ -271,6 +271,7 @@
       track.kind = 'captions';
       track.srclang = lang;
       track.label = lang === 'zh' ? '中文' : 'English';
+      track.default = video.getAttribute('data-caption-default') === lang;
       track.src = src;
       video.append(track);
     }

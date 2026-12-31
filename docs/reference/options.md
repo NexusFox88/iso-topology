@@ -139,6 +139,16 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 | `--template NAME` | Insert a named template. |
 | `--label NAME` | Set the inserted component label. |
 
+## import jaeger
+
+| Option | Effect |
+|---|---|
+| `--list` | List numbered requests with span and error counts. Use alone. |
+| `--out DIR` | Write the offline report, SVGs and editable sheets to a new directory. |
+| `--trace N` | Select a request in file order, starting at 1. Required for multiple requests. |
+| `--aliases FILE` | Use approved display names from a private JSON map. The default masks service names. |
+| `--mode NAME` | Use jaeger (default) for service hops or observed for cross-service parent and child spans. |
+
 ## network render
 
 | Option | Effect |

@@ -1,0 +1,48 @@
+---
+title: "给没有 Jaeger 权限的同事分享一条调用链"
+sidebarTitle: "Jaeger"
+description: "把 Jaeger 调用链导出为离线 HTML 和 SVG，打印服务依赖图，在 iso-topology Studio 中继续编辑。"
+---
+
+结账超时了。支付服务记录了接收请求的 Span，购物车还提到了缓存。怎么判断缓存有没有收到请求？
+
+[下载结账示例](https://nexusfox88.github.io/iso-topology/files/008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip)，解压后用浏览器打开 `checkout/index.html`。压缩包里有一条模拟请求、示例别名表、两张可编辑分图和对应的 SVG。断网也能看报告。
+
+1. 勾选 **Errors and timeouts only**。Cart 到 Payment 的调用耗时 270 毫秒，两端都有记录。
+2. 取消筛选，选中 **Cart → Cache**。虚线来自调用方记录的属性。没有匹配的接收端 Span，无法确认请求是否到达。
+3. 选择 **Isometric**，查看同一组依赖的等距图。**Replay** 按调用开始时间逐项回放，间隔不代表实际耗时。
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" data-caption-default="zh" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1440/900"}} poster="/assets/jaeger/checkout.png" aria-label="从 Jaeger 调用链生成离线报告和可编辑的 Studio 工程">
+  <source src="/assets/jaeger/jaeger-import.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+## 在 Studio 里打开一条请求
+
+在 Jaeger 2.23 中打开调用链，点击 **Trace Timeline → Trace JSON**，保存新页面里的 JSON 响应。如果菜单中有 **Download Trace (OTLP JSON)**，可以直接用它下载。若文件是带 `processes` 映射的旧版 Jaeger v1 数据，请从 v3 API 重新导出。
+
+[安装 iso-topology](/zh/getting-started/01-install) 0.35.0 或更新版本，运行 `isotopo studio`。打开终端显示的本地地址，把 JSON 拖到画布，也可以点文件名，选择**导入 Jaeger 追踪**。文件包含多条请求时，按文件中的顺序编号，先选一条。
+
+**下载离线报告**包含全部分图。**编辑副本**只打开选中的分图，自动保存会关闭。用**导出 → 工程**保留修改。如果当前打开的是 D2 或已有副本，先下载工程，再[用 Studio 打开](/zh/guides/studio)。
+
+## 用命令行导出 SVG 和离线报告
+
+命令行导入还需要 Node.js 22 或更新版本。进入解压后的示例目录，运行以下命令。如果已有 `review` 目录，请换一个新目录名。
+
+```bash
+isotopo import jaeger incident.json --list
+isotopo import jaeger incident.json --trace 1 --aliases aliases.json --out review
+isotopo studio review/sheet-01.isotopo.json
+```
+
+用自己的文件时，去掉 `--aliases aliases.json` 即可用代号替换服务名。每张图最多包含四组有向关系。文件名对应的 `-top.svg` 和 `-iso.svg` 来自同一份工程。打印 HTML 时会按选中的视角打印所有分图。需要回查原始 Span 时，可用 `evidence.json` 中的位置找到它。
+
+## 哪些文件可以分享？
+
+只分享检查过的 HTML 或 SVG。报告不包含原始 Span ID、属性和状态消息，服务别名、时间和依赖关系仍可能暴露系统信息。原始文件和别名表请留在本地。图中只显示这次请求涉及的路径，系统可能还有其他调用关系。
+
+[English](/integrations/jaeger)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />

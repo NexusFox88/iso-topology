@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { parseArgs } from 'node:util'
+import { traceChoices, selectTrace } from './input.js'
 import { analyze } from './hops.js'
 import { laneProject, projectEvidence } from './share.js'
 import { page } from './report.js'
@@ -16,18 +17,39 @@ async function json(file) {
     throw Error('Invalid JSON file. Use a single OTLP export or a Jaeger v3 result.')
   }
 }
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: { mode: { type: 'string', default: 'observed' }, aliases: { type: 'string' } },
-})
 async function run() {
-  if (positionals.length !== 2)
-    throw Error('node cli.mjs input.json new-directory [--mode jaeger] [--aliases names.json]')
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      out: { type: 'string' },
+      list: { type: 'boolean' },
+      trace: { type: 'string' },
+      mode: { type: 'string', default: 'observed' },
+      aliases: { type: 'string' },
+    },
+  })
+  if (Number(process.versions.node.split('.')[0]) < 22) throw Error('Install Node.js 22 or newer.')
+  if (values.list && (values.out != null || values.trace != null || values.aliases != null))
+    throw Error('Use --list alone, then select a request with --trace N.')
+  if (values.out != null) positionals.push(values.out)
+  if (positionals.length !== (values.list ? 1 : 2))
+    throw Error('Supply one trace file and --out <new-directory>, or use --list.')
   const [input, out] = positionals
+  const raw = await json(input)
+  const choices = traceChoices(raw)
+  if (values.list) {
+    console.log(JSON.stringify(choices.map(({ spans, errors }, i) => ({ trace: i + 1, spans, errors }))))
+    return
+  }
+  const selected = selectTrace(choices, values.trace)
   const data = projectEvidence(
-    analyze(await json(input), { mode: values.mode }),
+    analyze(raw, { mode: values.mode, trace: values.trace ?? 1 }),
     values.aliases ? await json(values.aliases) : {},
   )
+  if (choices.length > 1) {
+    data.trace = Number(values.trace)
+    if (Array.isArray(raw.data)) data.entry = selected.entry
+  }
   const tmp = await mkdtemp(join(tmpdir(), 'iso-trace-'))
   const files = new Map(),
     pages = []
@@ -93,9 +115,11 @@ run().catch((error) => {
   console.error(
     error.code === 'EEXIST'
       ? 'Choose a new output directory.'
-      : error instanceof TypeError
-        ? 'Malformed trace. Check resource and span fields.'
-        : error.message,
+      : error.code?.startsWith('ERR_PARSE_ARGS')
+        ? 'Check the import options. Use --list or --out <new-directory> [--trace N].'
+        : error instanceof TypeError
+          ? 'Malformed trace. Check resource and span fields.'
+          : error.message,
   )
   process.exitCode = 1
 })

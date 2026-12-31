@@ -319,6 +319,9 @@
     <loc>https://iso-topology.beauty/integrations/cursor</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/integrations/jaeger</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/integrations/obsidian</loc>
   </url>
   <url>
@@ -719,6 +722,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/integrations/cursor</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/integrations/jaeger</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/integrations/obsidian</loc>

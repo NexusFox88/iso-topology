@@ -112,6 +112,7 @@
 - [Architecture diagrams with your coding agent](https://iso-topology.beauty/index.md): Ask your agent to edit an architecture diagram. Trace connections in plan view, present the same project in 2.5D and review the changed ports in Git.
 - [Use iso-topology with your tools](https://iso-topology.beauty/integrations.md): Install one drawing skill for your coding agent. Review the saved project in VS Code or Cursor, embed it in Obsidian, or render it in CI.
 - [Edit an architecture diagram with Cursor Agent](https://iso-topology.beauty/integrations/cursor.md): Give Cursor Agent a copy of a data pipeline. Add an alert branch, check all six original routes and refine the result on the iso-topology canvas.
+- [Share a Jaeger trace with someone who can’t open Jaeger](https://iso-topology.beauty/integrations/jaeger.md): Export a trace to an offline HTML report, print service dependencies and edit individual diagram projects in iso-topology Studio.
 - [Keep an Obsidian note and a diagram in sync](https://iso-topology.beauty/integrations/obsidian.md): Open a sample vault, check the same cable in two notes and recover a conflicting draft without overwriting a colleague’s edit.
 - [Draw an architecture diagram in VS Code](https://iso-topology.beauty/integrations/vscode.md): Connect an API to a cache in VS Code, save the editable diagram, then use a real network change to check wiring in Git and export a 2.5D view.
 - [Usage statistics and privacy](https://iso-topology.beauty/privacy.md): Turn reporting off for the CLI, MCP server and local Studio, inspect the fields and change the installation ID.
@@ -246,6 +247,7 @@
 - [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 让 Agent 修改架构图，用平面拓扑图核对连线、用 2.5D 等距图展示部署，在 Git 里审查端口变更。两张图来自同一份工程。
 - [在常用工具里画架构图](https://iso-topology.beauty/zh/integrations.md): 给编程助手安装绘图 Skill，用 VS Code 或 Cursor 检查改动，在 Obsidian 引用同一份工程，或通过 CI 更新图片。
 - [在 Cursor 里用 Agent 改架构图，怎么检查改动？](https://iso-topology.beauty/zh/integrations/cursor.md): 让 Cursor Agent 给数据管道加一条告警分支。在 iso-topology 里对比改动，核对原有六条路由，再手动微调并交付。
+- [给没有 Jaeger 权限的同事分享一条调用链](https://iso-topology.beauty/zh/integrations/jaeger.md): 把 Jaeger 调用链导出为离线 HTML 和 SVG，打印服务依赖图，在 iso-topology Studio 中继续编辑。
 - [让 Obsidian 笔记和架构图共用一份工程](https://iso-topology.beauty/zh/integrations/obsidian.md): 用离线示例打开笔记库，检查两篇笔记里的同一根线，保留同事的改动并找回自己的草稿。
 - [在 VS Code 里画架构图、核对连线](https://iso-topology.beauty/zh/integrations/vscode.md): 从订单服务和缓存画起，保存一份可编辑工程。跟着机房换线案例核对 Git 里的变更，再用同一份工程导出布线图和 2.5D 架构图。
 - [使用统计与隐私](https://iso-topology.beauty/zh/privacy.md): 关闭 CLI、MCP 服务和本地 Studio 的使用统计，查看上报字段并更换安装标识。

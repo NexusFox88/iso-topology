@@ -2,7 +2,11 @@
 
 In this checkout trace the payment request times out. A concurrent fulfillment call completes. The cart also tries to contact a cache, but there is no receiver span for it. Use the report to decide which team to contact and which claim needs more instrumentation.
 
-With Node.js 22+ and `isotopo` on PATH, run the following from this directory. Alternatively set `ISOTOPO` to the executable. The destination must be new.
+Open the file name menu in local Studio and select **Import Jaeger trace**, or drop the file onto the canvas. Choose one request to download an offline report or edit a sheet on a detached copy. [Follow the checkout walkthrough](../../docs/integrations/jaeger.mdx).
+
+With the current CLI and Node.js 22+, run `isotopo import jaeger example/incident.json --out checkout --aliases example/aliases.json`. For a batch, use `--list` alone, then add `--trace N` to the export command.
+
+To run the adapter directly with Node.js 22+ and `isotopo` on PATH, run the following from this directory. Alternatively set `ISOTOPO` to the executable. The destination must be new.
 
 ```sh
 node cli.mjs example/incident.json checkout --mode jaeger --aliases example/aliases.json
@@ -16,16 +20,18 @@ Open `checkout/index.html`. Filter **Errors and timeouts only**. The payment spa
 
 ## Use a trace from Jaeger
 
-Save one OTLP JSON export or the JSON response for one trace from the [Jaeger v3 query API](https://www.jaegertracing.io/docs/2.23/architecture/apis/). Tested with Jaeger 2.23.0. Legacy v1 UI downloads and streaming responses are unsupported.
+Use **Download Trace (OTLP JSON)** if available. In Jaeger 2.23, save **Trace JSON** from the trace view menu. You can also use a raw OTLP JSON export or the response from the [Jaeger v3 query API](https://www.jaegertracing.io/docs/2.23/architecture/apis/). Tested with Jaeger 2.23.0. Legacy v1 UI downloads and streaming responses are unsupported.
 
 ```sh
 node cli.mjs trace.json direct
 node cli.mjs trace.json service-hops --mode jaeger
 ```
 
-The default view follows parent and child spans across service names. Jaeger mode also detects instance boundaries, client or producer calls into a server or consumer, and remote targets inferred from client attributes or a synthetic name. Exclusive time subtracts the union of synchronous child intervals clipped to the parent. Consumer work does not block the producer. Invalid intervals are flagged. A recorded error is marked as a timeout if its message mentions a timeout or exceeded deadline.
+Studio and `isotopo import jaeger` use Jaeger mode by default. To see only parent and child spans across service names, pass `--mode observed` to the CLI. The standalone `node cli.mjs` adapter defaults to `observed` for compatibility.
 
-Services get pseudonyms by default. Use a private JSON object mapping original names to approved unique display names of up to 16 ASCII characters. The report excludes raw trace and span IDs, endpoint names, payloads, attributes and status messages. Stable aliases can still reveal relationships across reports. Check all labels, timing and topology before sharing. Keep the source and alias file private. Input limit 16 MiB, 50,000 spans and 240 directed groups. Split larger exports by trace. Delete the output directory to discard the report. No collector or storage changes are needed.
+Jaeger mode also detects instance boundaries, client or producer calls into a server or consumer, and remote targets inferred from client attributes or a synthetic name. Exclusive time subtracts the union of synchronous child intervals clipped to the parent. Consumer work does not block the producer. Invalid intervals are flagged. A recorded error is marked as a timeout if its message mentions a timeout or exceeded deadline.
+
+Services get pseudonyms by default. Use a private JSON object mapping original names to approved unique display names of up to 16 ASCII characters. The report excludes raw trace and span IDs, endpoint names, payloads, attributes and status messages. Stable aliases can still reveal relationships across reports. Check all labels, timing and topology before sharing. Keep the source and alias file private. Input limit 16 MiB, 50,000 spans and 240 directed groups. For multiple requests, use `node cli.mjs input.json --list`, then add `--trace N` to the render command. Entries stay separate even if IDs repeat. Delete the output directory to discard the report. No collector or storage changes are needed.
 
 ## Compare with upstream
 
@@ -33,6 +39,16 @@ The implementation follows the [Jaeger service-hop model](https://github.com/jae
 
 ## 中文上手
 
-在当前目录用 Node.js 22 以上版本和已安装的 `isotopo` 执行第一条命令，打开 `checkout/index.html`。筛选错误可定位支付超时。取消筛选后选中 Cart 到 Cache 的虚线，它只能证明调用方记录了远端名称。接收方是否收到请求仍未知。时间以第一次调用为零点，回放按记录顺序逐条切换。
+从 Studio 的文件菜单选择「导入 Jaeger 追踪」，或将 JSON 拖到画布。多条请求时，先选一条，再下载报告或编辑副本。[查看结账示例](../../docs/zh/integrations/jaeger.mdx)。
 
-换成一条 OTLP JSON 或 Jaeger v3 查询结果后，默认只显示跨服务父子关系。加 `--mode jaeger` 可同时检查实例、同服务调用及远端推断。原始服务名默认替换为代号。分享前核对显示名、时间和拓扑，保留原始数据及别名文件在本地。接收人只需 HTML 文件。每页 SVG 可以打印，工程可以在 Studio 继续编辑。删除生成目录即可回退。
+准备好 Node.js 22 或更新版本和支持导入的 `isotopo`，在当前目录运行以下命令，再打开 `checkout/index.html`。
+
+```sh
+isotopo import jaeger example/incident.json --out checkout --aliases example/aliases.json
+```
+
+筛选错误可定位支付超时。取消筛选后选中 Cart 到 Cache 的虚线，它只能证明调用方记录了远端名称。接收方是否收到请求仍未知。时间以第一次调用为零点，回放按记录顺序逐条切换。
+
+Studio 和 `isotopo import jaeger` 默认使用 Jaeger 模式，会检查实例、同服务调用及远端推断。只想看跨服务父子关系时，用 `--mode observed`。直接运行 `node cli.mjs` 时保留原有的 `observed` 默认值，需显式加 `--mode jaeger` 才能得到与 Studio 一致的结果。
+
+原始服务名默认替换为代号。分享前核对显示名、时间和拓扑，保留原始数据及别名文件在本地。接收人只需 HTML 文件。每页 SVG 可以打印，工程可以在 Studio 继续编辑。删除生成目录即可回退。

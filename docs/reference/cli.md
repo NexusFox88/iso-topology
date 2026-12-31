@@ -134,6 +134,16 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
+
+### `isotopo import jaeger` for offline trace reviews
+
+Use Node.js 22 or newer. List requests in file order, then export one to a new directory. See [Share a Jaeger trace](/integrations/jaeger) for file formats and privacy checks.
+
+```bash
+isotopo import jaeger trace.json --list
+isotopo import jaeger trace.json --trace 1 --out review
+```
+
 ### `isotopo network` for rack and cable inventories
 
 Start with [two 42U cabinets](/guides/switch-shutdown) or the [complete source](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml). Give the file a `.network.yaml` suffix to open the network editor with `isotopo studio`.

@@ -46,6 +46,20 @@ function playback(data, sheets) {
       if (rc.y < bounds.y || rc.bottom > bounds.bottom) $('timeline').scrollTop += rc.top - bounds.top
     }
   }
+  // Keep every sheet in print, regardless of which hop is selected on screen.
+  window.addEventListener('beforeprint', () => {
+    const print = $('print-sheets')
+    print.replaceChildren()
+    for (const sheet of sheets) {
+      const figure = document.createElement('figure')
+      const caption = document.createElement('figcaption')
+      caption.textContent = sheet.name.replace('sheet-', 'Sheet ')
+      const svg = new DOMParser().parseFromString(sheet[view], 'image/svg+xml').documentElement
+      figure.append(caption, svg)
+      print.append(figure)
+    }
+  })
+  window.addEventListener('afterprint', () => $('print-sheets').replaceChildren())
   const buttons = new Map()
   function list() {
     stop()
@@ -119,14 +133,12 @@ export function page(data, sheets) {
     events.length +
     ' hops · ' +
     flags +
-    ' flagged hops'
+    (flags === 1 ? ' flagged hop' : ' flagged hops')
   const rows = links
     .map((l) =>
       l.events
         .map(
-          (
-            e,
-          ) => `<tr><td>${esc(l.from)} → ${esc(l.to)}</td><td>${e.status === 'ok' ? '—' : e.status}</td>
+          (e) => `<tr><td>${esc(l.from)} → ${esc(l.to)}</td><td>${e.status === 'ok' ? '—' : e.status}</td>
  <td>${e.startMs ?? 'unknown'}</td><td>${e.durationMs}</td><td>${l.evidence}</td><td>${e.via ? esc(e.via) + ' · ' + e.hintRef : e.caller + ' → ' + e.ref}</td></tr>`,
         )
         .join(''),
@@ -148,7 +160,8 @@ export function page(data, sheets) {
  td,th{border-bottom:1px solid #9996;padding:8px;text-align:left}details{overflow:auto;margin-top:20px}
  @media(prefers-color-scheme:dark){body{background:#141a20;color:#e7eff8}button[aria-pressed=true]{background:#b0eadc;color:#112335}}
  #chart{overflow:auto}#chart.large{display:block}#chart.large svg{min-width:780px;max-height:none}@media(max-width:760px){main{padding:14px}article{display:block}aside{margin-top:20px}#timeline{max-height:38vh}button{font-size:14px}}
- @media print{body{background:white;color:#142A3D;font-size:11px}aside,nav,#play,summary,article{display:none}details{overflow:visible}table{display:table}tr{break-inside:avoid}}
+ #print-sheets{display:none}
+ @media print{#print-sheets{display:block}#print-sheets figure{break-inside:avoid;margin:0 auto 20px}#print-sheets svg{max-height:42vh}body{background:white;color:#142A3D;font-size:11px}aside,nav,#play,summary,article{display:none}details{overflow:visible}table{display:table}tr{break-inside:avoid}}
  </style></head><body><main>
  <header><h1>Trace review</h1><span>iso-topology · ${mode === 'jaeger' ? 'Jaeger service hops' : 'Cross-service observations'}</span></header>
  <p>${counts}</p>
@@ -165,11 +178,12 @@ export function page(data, sheets) {
  </article>`
      : '<p>No service relationships were found in this mode.</p>'
  }
+ <div id="print-sheets"></div>
  <p>${missingParents} of ${spanCount} spans have a missing parent. Root spans ${data.starts.length}.</p>
  ${issues.map((i) => '<small>' + esc(i.ref) + ' · ' + esc(i.reason) + '</small>').join('')}
  <details open><summary>Evidence by relationship</summary>
  <p>Each row describes a hop. Repeated names refer to the same service. Dashed arrows show inference. Times are relative to the first timed hop. A dash in the error column means no error was recorded.</p>
- <p>To locate r0.s1.p2, open resourceSpans[0], scopeSpans[1], spans[2] in the original export. Indices start at zero.</p>
+ <p>${data.trace ? 'Trace ' + data.trace + '. ' : ''}To locate r0.s1.p2, open ${data.entry == null ? '' : 'data[' + data.entry + '].'}resourceSpans[0], scopeSpans[1], spans[2] inside the selected OTLP object. For Jaeger downloads use the selected data entry. For v3 responses open result first. Indices start at zero.</p>
  <table><thead><tr><th>From → to</th><th>Error</th><th>Start (ms)</th><th>Duration (ms)</th><th>Basis</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>
  <p>Roots</p>${data.starts.map((e) => '<small>' + esc(e.to) + ' · ' + e.ref + ' · ' + (e.status === 'ok' ? 'no recorded error' : e.status) + '</small>').join('')}
  </details></main><script>(${playback.toString()})(${payload(data)},${payload(sheets)})</script></body></html>`

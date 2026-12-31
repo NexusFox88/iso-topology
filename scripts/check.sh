@@ -41,7 +41,7 @@ studio() {
     go build -o "$work/isotopo" ./cmd/isotopo
     go build -o "$work/isotopo-mcp" ./cmd/isotopo-mcp
     python3 tools/viewer-test/motion.py "$work/isotopo" "$work/isotopo-mcp"
-    for scenario in review copy_project export_bundle network privacy; do
+    for scenario in review copy_project export_bundle network privacy trace_import; do
       python3 "tools/viewer-test/$scenario.py" "$work/isotopo"
     done
   )

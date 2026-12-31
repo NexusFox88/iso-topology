@@ -139,6 +139,16 @@ description: "按命令查找选项、参数格式和默认行为。"
 | `--template NAME` | 插入指定模板。 |
 | `--label NAME` | 指定插入组件的标签。 |
 
+## import jaeger
+
+| 选项 | 用途 |
+|---|---|
+| `--list` | 仅列出请求编号、Span 数和错误数，单独使用。 |
+| `--out DIR` | 将离线报告、SVG 和可编辑分图写入新目录。 |
+| `--trace N` | 按文件顺序选择一条请求，编号从 1 开始。多条请求时必填。 |
+| `--aliases FILE` | 使用私有 JSON 映射中的显示名。默认用代号替换服务名。 |
+| `--mode NAME` | 默认用 jaeger 识别服务跳转。observed 仅显示跨服务的父子 Span。 |
+
 ## network render
 
 | 选项 | 用途 |

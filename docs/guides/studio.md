@@ -502,3 +502,5 @@ For implementation and browser tests, see the [development guide](https://github
 Select a connection and [animate a path](/guides/animate-a-path). You can change the hold on one step, try another projection and take the editable score home with the project.
 
 [Choose an editing path for D2, Mermaid, draw.io or a screenshot](/articles/edit-architecture-diagrams-with-ai#which-file-do-you-have).
+
+Have a Jaeger export? [Open a trace as a separate copy](/integrations/jaeger) and keep the original drawing intact.

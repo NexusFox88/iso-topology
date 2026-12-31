@@ -59,7 +59,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 支持 MCPB 的客户端可使用对应发行版的安装包。主机需提供 Node 18 或更高版本。安装前核对校验和与平台架构。
 
 {/* distribution:start */}
-[v0.34.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/iso-topology-mcp-0.34.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/server.json)
+[v0.35.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/iso-topology-mcp-0.35.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.35.0/server.json)
 {/* distribution:end */}
 
 ## 注册其他客户端

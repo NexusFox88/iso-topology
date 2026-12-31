@@ -161,6 +161,7 @@ func studioHandler(in string) (http.Handler, error) {
 	}
 	mux := http.NewServeMux()
 	mux.Handle("POST /api/privacy", studioPrivacy())
+	traceModules(mux)
 	var saves sync.Mutex
 	if projectMode {
 		mux.Handle("POST /api/project-delivery", http.NewCrossOriginProtection().Handler(studioDelivery(absIn, &saves)))
@@ -753,7 +754,7 @@ func studioHandler(in string) (http.Handler, error) {
 			page = isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)
 		}
 		// Pin the tab to the exact bytes it opened, including layout and metadata.
-		io.WriteString(w, strings.Replace(page, "<head>", `<head><meta name="isotopo-file" content=`+studioFileTag(raw)+`>`, 1))
+		io.WriteString(w, strings.Replace(page, "<head>", `<head><meta name="isotopo-file" content=`+studioFileTag(raw)+`>`+traceHead, 1))
 	})
 
 	if projectMode {

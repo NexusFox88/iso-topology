@@ -1271,6 +1271,7 @@
     "read-routing/try.png": "Opening frame of the browser exercise in read-routing/try.mp4 before moving the reporting query.",
     "read-routing/handoff.png": "Studio capture after replaying the proposed read route on the saved Insights project in the cloud handoff recording.",
     "claude-code/studio.png": "Studio recording poster captured in Chrome after opening the styled label project.",
+    "jaeger/checkout.png": "Browser screenshot of the offline Jaeger report at 1440px. Open checkout/index.html from jaeger/jaeger-checkout.zip and review the first sheet with the trace import UI checks.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
     "plot-lines.svg": "Decorative line wave for the LangGraph slide, outside the topology.",
     "favicon.svg": "Brand asset; not a rendered topology example.",

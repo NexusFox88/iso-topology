@@ -386,6 +386,12 @@ license TERMS|Record the usage terms for the pack.|记录使用条款。
 portable|Request a portable pack when indexing.|建立索引时请求可移植资源包。
 template NAME|Insert a named template.|插入指定模板。
 label NAME|Set the inserted component label.|指定插入组件的标签。
+:import|import jaeger|import jaeger
+list|List numbered requests with span and error counts. Use alone.|仅列出请求编号、Span 数和错误数，单独使用。
+out DIR|Write the offline report, SVGs and editable sheets to a new directory.|将离线报告、SVG 和可编辑分图写入新目录。
+trace N|Select a request in file order, starting at 1. Required for multiple requests.|按文件顺序选择一条请求，编号从 1 开始。多条请求时必填。
+aliases FILE|Use approved display names from a private JSON map. The default masks service names.|使用私有 JSON 映射中的显示名。默认用代号替换服务名。
+mode NAME|Use jaeger (default) for service hops or observed for cross-service parent and child spans.|默认用 jaeger 识别服务跳转。observed 仅显示跨服务的父子 Span。
 :network|network render|network render
 focus ID|Focus on one inventory item.|聚焦指定清单项。
 failure KIND:ID|Simulate a failure, for example device:sw1.|模拟故障，例如 device:sw1。

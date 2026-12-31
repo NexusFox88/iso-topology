@@ -91,6 +91,7 @@ func usage() {
   isotopo cloud search [--official] [--provider NAME] [--category NAME] [query]
   isotopo cloud index --provider NAME --version VERSION --source ORIGIN --license TERMS [--portable] <directory|icons.zip> <new.zip>
   isotopo cloud check|install <directory|pack.zip>
+  isotopo import jaeger <trace.json> --list | --out <new-directory> [--trace N]
   isotopo doctor
   isotopo telemetry status|preview|enable|disable|reset  (on for new configurations, disable to opt out)
   isotopo version

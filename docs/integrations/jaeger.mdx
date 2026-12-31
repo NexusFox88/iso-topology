@@ -1,0 +1,48 @@
+---
+title: "Share a Jaeger trace with someone who can’t open Jaeger"
+sidebarTitle: "Jaeger"
+description: "Export a trace to an offline HTML report, print service dependencies and edit individual diagram projects in iso-topology Studio."
+---
+
+Checkout timed out. Payment has a receiver span. The cart also named a cache, but did the request reach it?
+
+[Download the checkout example](https://nexusfox88.github.io/iso-topology/files/008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip) and open `checkout/index.html` in a browser. The example includes a synthetic trace, a sample alias file, two editable sheets and their SVGs. You can read the report offline.
+
+1. Turn on **Errors and timeouts only**. The call from Cart to Payment took 270 ms. Both sides recorded the call.
+2. Clear the filter and select **Cart → Cache**. The dashed link comes from a caller attribute. Without a matching receiver span, delivery is unknown.
+3. Select **Isometric** to see the same relationships in 2.5D. **Replay** steps through calls in start order. It does not simulate elapsed time.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" data-caption-default="en" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1440/900"}} poster="/assets/jaeger/checkout.png" aria-label="From a Jaeger trace to an offline report and an editable Studio project">
+  <source src="/assets/jaeger/jaeger-import.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+## Import a request in Studio
+
+In Jaeger 2.23, open the trace, click **Trace Timeline → Trace JSON** and save the JSON response. If your menu offers **Download Trace (OTLP JSON)**, use that file directly. An older Jaeger v1 export with a `processes` map needs a fresh export from the v3 API.
+
+[Install iso-topology](/getting-started/01-install) 0.35.0 or later, then run `isotopo studio`. Open the local URL and drop the JSON onto the canvas, or open the file name menu and select **Import Jaeger trace**. For a batch, pick one request. The numbers follow file order.
+
+**Download offline report** includes all sheets. **Edit a copy** opens just the selected sheet with auto-save off. Use **Export → Project** to save it. When working in D2 or an existing detached copy, download the project and [open it in Studio](/guides/studio).
+
+## Export SVGs and an offline report from the CLI
+
+The CLI also needs Node.js 22 or later. Run these commands in the extracted example folder. Choose a new directory if `review` already exists.
+
+```bash
+isotopo import jaeger incident.json --list
+isotopo import jaeger incident.json --trace 1 --aliases aliases.json --out review
+isotopo studio review/sheet-01.isotopo.json
+```
+
+For your own file, omit `--aliases aliases.json` to mask names. A sheet groups up to four directed relationships. Each pair of matching `-top.svg` and `-iso.svg` files comes from one project. Print the HTML to include all sheets in the selected view. Use `evidence.json` to locate a span in the private input.
+
+## What can I share?
+
+Send only the reviewed HTML or SVGs. Raw span IDs, attributes and status messages stay out of the report. Service aliases, timing and dependencies can still identify a system. Keep the original file and alias map private. The graph describes one request. Other routes may exist.
+
+[中文说明](/zh/integrations/jaeger)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />
