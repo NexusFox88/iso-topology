@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -8,6 +9,7 @@ import (
 	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/delivery"
 	"github.com/NexusFox88/iso-topology/cmd/internal/reading"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 )
@@ -31,12 +33,17 @@ func designTool(dslProps map[string]any) map[string]any {
 			"clone":            map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "minItems": 1, "description": "Copy one group or sibling IDs in YAML. Rewrites internal edges and returns ID map and excluded external edge indices. Use previous to retain the displayed layout."},
 			"reading_views":    map[string]any{"type": "boolean", "description": "Add same-source readable detail SVGs and explicit node/edge coverage. The complete overview and editable project are retained. Inspect coverage completeness; unsupported or unreadable details remain uncovered."},
 			"output_dir":       map[string]any{"type": "string", "description": "Artifact directory; defaults to a fresh temporary directory."},
+			"deliver":          map[string]any{"type": "boolean", "description": "Check and publish an immutable revision via current.json. Returned files are revision-specific."},
+			"review_title":     map[string]any{"type": "string", "description": "With deliver, add a review sheet without changing the source."},
+			"review_summary":   map[string]any{"type": "string", "description": "Optional description under review_title."},
+			"expected_graph":   map[string]any{"type": "object", "required": []string{"nodes", "edges"}, "properties": map[string]any{"nodes": map[string]any{"type": "array", "items": map[string]any{"type": "object"}}, "edges": map[string]any{"type": "array", "items": map[string]any{"type": "object"}}}, "description": "With deliver, compare the independent node (id, parent, label, shape, icon) and edge (from, to, label, arrow) inventories."},
+			"readable":         map[string]any{"type": "boolean", "description": "Use the readability-first arrangement for automatic isometric diagrams."},
 			"purpose":          map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}, "description": "Display intent: overview 960px, explanation 1280px, deployment 1600px and more routing space. Explicit width overrides. Saved with layout state."},
 			"width":            map[string]any{"type": "number", "minimum": 160, "maximum": 10000, "description": "Intended display width in pixels."},
 			"reflow":           map[string]any{"type": "boolean", "default": false, "description": "Recompose unlocked nodes. Saved locks and explicit source placements remain constraints."},
 			"previous": map[string]any{"type": "object", "description": "Exact layout_state from the previous accepted source revision. Coordinates are parent-local.", "required": []string{"version", "positions"}, "properties": map[string]any{
 				"purpose":       map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}},
-				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words"}},
+				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words", "reading-v1", "reading-v2"}},
 				"display_width": map[string]any{"type": "number", "minimum": 160, "maximum": 10000},
 				"version":       map[string]any{"type": "integer", "enum": []int{1}},
 				"positions":     map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "object", "properties": position, "required": []string{"x", "y", "z", "w", "d", "h"}}},
@@ -55,6 +62,12 @@ func callDesign(args json.RawMessage) (string, bool) {
 		return "design arguments: " + err.Error(), true
 	}
 	var edit struct {
+		Readable  bool            `json:"readable"`
+		Title     string          `json:"review_title"`
+		Summary   string          `json:"review_summary"`
+		Deliver   bool            `json:"deliver"`
+		Expected  json.RawMessage `json:"expected_graph"`
+		Views     bool            `json:"reading_views"`
 		Reconnect []*int          `json:"reconnect"`
 		Clone     []string        `json:"clone"`
 		Export    string          `json:"export_component"`
@@ -104,6 +117,39 @@ func callDesign(args json.RawMessage) (string, bool) {
 			component = &c
 		}
 	}
+	if (edit.Title != "" || edit.Summary != "") && (!edit.Deliver || strings.TrimSpace(edit.Title) == "") {
+		return "a review sheet requires deliver and review_title", true
+	}
+	var tx *delivery.Transaction
+	if edit.Expected != nil && !edit.Deliver {
+		return "expected_graph requires deliver", true
+	}
+	if edit.Deliver {
+		if edit.Clone != nil || edit.Views || component != nil || mapping != nil {
+			return "preview edits and reading views separately before delivery", true
+		}
+		var err error
+		if parsed.OutputDir == "" {
+			parsed.OutputDir, err = os.MkdirTemp("", "isotopo-delivery-*")
+			if err != nil {
+				return err.Error(), true
+			}
+		}
+		tx, err = delivery.Begin(parsed.OutputDir)
+		if err != nil {
+			return err.Error(), true
+		}
+	}
+	if edit.Readable || edit.Deliver {
+		if e := delivery.CheckInput(doc, edit.Expected); e != nil {
+			return "blocked: " + e.Error(), true
+		}
+	}
+	if edit.Readable {
+		if e := editing.RequestReadingGrid(&options); e != nil {
+			return e.Error(), true
+		}
+	}
 	var summary editing.CloneSummary
 	var result isotopo.DesignResult
 	var err error
@@ -134,6 +180,27 @@ func callDesign(args json.RawMessage) (string, bool) {
 	}
 	if parsed.Format != "d2" {
 		result.Issues = append(result.Issues, isotopo.UnknownKeyIssues([]byte(parsed.DSL))...)
+	}
+	if tx != nil {
+		tx.Review = delivery.Review{Title: edit.Title, Summary: edit.Summary}
+		rev, err := tx.Commit(context.Background(), doc, result, parsed.Format, []byte(parsed.DSL), edit.Expected)
+		if err != nil {
+			return "blocked: " + err.Error(), true
+		}
+		var paths []string
+		for _, name := range []string{"topology.svg", "source." + parsed.Format, "layout-state.json", "report.json", "project.isotopo.json", "read.html"} {
+			paths = append(paths, filepath.Join(parsed.OutputDir, rev.Revision, name))
+		}
+		for _, n := range []string{"plan.svg", "review.svg"} {
+			if _, ok := rev.Files[n]; ok {
+				paths = append(paths, filepath.Join(parsed.OutputDir, rev.Revision, n))
+			}
+		}
+		b, err := json.Marshal(map[string]any{"delivery": rev, "files": paths, "layout_state": result.State, "issues": result.Issues, "defects": result.Report.Defects, "display": result.Report.Display, "readability": result.Report.Readability})
+		if err != nil {
+			return err.Error(), true
+		}
+		return string(b), false
 	}
 	var request struct {
 		ReadingViews bool `json:"reading_views"`

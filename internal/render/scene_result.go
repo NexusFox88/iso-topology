@@ -105,6 +105,14 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool, 
 	out.Routing = rc.Negotiation
 	if labelConflicts {
 		out.IsoRouteCrowding = routing.ObserveIsoRouteCrowding(rc.Routes, rc.Paint)
+		// A concave mask cannot be eroded as a convex polygon. For the reading
+		// grid, test the entire submitted stroke instead. Extra visible ink is
+		// conservative for separation, never an assertion about body visibility.
+		if model.UsesReadingGrid(doc.Canvas) && out.IsoRouteCrowding.Reason == "non-convex opaque body coverage" {
+			full := routing.ObserveIsoRouteCrowding(rc.Routes, make([]routing.ConnectorPaintPart, len(rc.Paint)))
+			full.Scope = "full-stroke-upper-bound," + full.Scope
+			out.IsoRouteCrowding = full
+		}
 	}
 	for _, route := range out.Routes {
 		if route.Drawing != nil && route.Drawing.Label != nil && route.Drawing.Label.Typography != nil {

@@ -111,6 +111,13 @@ export_component|ID of the group to export|要导出的分组 ID
 insert_component|Previously exported component|之前导出的组件
 insert_template|Cloud template for a manually placed YAML scene|手动布局 YAML 场景中的云模板
 purpose|Target reading context|目标阅读场景
+readable|Arrange automatic isometric parts for reading|按阅读宽度排列自动布局的等距部件
+deliver|Check a revision and update current.json on success|核验版本，成功后更新 current.json
+review_title|Add a heading to a separate review SVG|另附带标题的评审 SVG
+review_summary|Add context under the review heading|在评审标题下补充说明
+expected_graph|Independent inventory for delivery|独立核对清单
+expected_graph.nodes|Expected nodes with IDs, parent, shape, label and icon|预期节点的 ID、父级、形状、文字和图标
+expected_graph.edges|Expected edges with endpoints, label and arrow|预期连线的端点、标签和箭头
 reading_views|Include detail SVGs and coverage|附加细节图与覆盖记录
 reconnect|Zero-based external edge indexes to copy with clone|复制时重连的外部边序号，从零开始
 reflow|Recompose unlocked nodes|重排未锁定节点
@@ -319,6 +326,11 @@ section KEY|Choose quickstart or full (default).|选择 quickstart 或 full（�
 state FILE|Load a previous layout-state.json.|读取上次布局状态。
 purpose MODE|Choose overview, explanation or deployment.|选择 overview、explanation 或 deployment。
 width PX|Set the target reading width in pixels.|指定阅读宽度，单位为像素。
+readable|Use the reading layout for an automatic isometric scene.|按阅读宽度排列自动布局的等距图。
+deliver|Check the saved project and export a local revision.|核验工程并在本地导出一个版本。
+review-title TEXT|With --deliver, include a separate review.svg with a heading.|配合 --deliver 另附带标题的 review.svg。
+review-summary TEXT|Add context under --review-title.|在 --review-title 下补充说明。
+expect-graph FILE|With --deliver, compare with an independent graph JSON file.|与 --deliver 一起使用，核对独立的 JSON 清单。
 reading-views|Generate additional reading views.|生成额外阅读视图。
 reflow|Recompute layout for this run.|本次重新布局。
 clone IDS|Clone the comma-separated node IDs.|复制指定节点，多个 ID 用逗号分隔。
@@ -437,6 +449,7 @@ POST service-audit|source|Check service references in the diagram.|核查图中�
 POST service-pack|ZIP · ?install|Inspect pack metadata. Only install=1 persists the pack.|检查包元数据。只有 install=1 才会安装。
 POST component|JSON source, group, component, label|Extract a group or insert a component with an optional label.|提取分组或插入组件，可指定标签。
 :Project files only|仅限工程文件
+POST project-delivery|If-Match|Check and export the saved project to a sibling revision directory.|核验已保存的工程并将版本导出到同级目录。
 POST project-copy|JSON project, name|Create a sibling project without rebinding the editor.|在同目录创建副本，编辑器仍指向原工程。
 POST review|JSON before, after, expect · ?download|Compare inline projects. Returns result and views. Request download=changes for the change archive.|对比两个内联工程，返回 result 和 views。用 download=changes 获取变更包。
 POST bundle|JSON project, views, selection, note, approved|Download the handoff archive for the selected views.|下载所选视图的交付压缩包。

@@ -93,6 +93,10 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	ar := paths.Anchors
 	effFrom, effTo := paths.From, paths.To
 	tx, ty := ar.Tx, ar.Ty
+	var reader *routing.ReadingRouter
+	if model.UsesReadingGrid(canvas) {
+		reader = routing.NewReadingRouter(infos, tx, ty)
+	}
 	paintIndexes := map[string]int{}
 	for i, p := range infos {
 		if p.Id != "" {
@@ -178,7 +182,17 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			dashAttr = fmt.Sprintf(` stroke-dasharray="%s"`, svgdoc.EscAttr(scaleDashForWidth(dash, width)))
 		}
 
-		path, ok := paths.Resolve(ci, c, rc != nil, rc != nil && !rc.PreClipOnly)
+		var path routing.IsoPath
+		var ok bool
+		if reader != nil {
+			path, ok = reader.Resolve(c)
+			if ok {
+				effFrom[ci], effTo[ci] = c.From, c.To
+			}
+		}
+		if !ok {
+			path, ok = paths.Resolve(ci, c, rc != nil, rc != nil && !rc.PreClipOnly)
+		}
 		if !ok {
 			continue
 		}
@@ -378,7 +392,11 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		if c.Arrow == "triangle" && len(pts) >= 2 {
 			end := pts[len(pts)-1]
 			prev := pts[len(pts)-2]
-			triangle := geometry.ConnectorArrowTriangle(end, prev, width)
+			markerWidth := width
+			if reader != nil {
+				markerWidth = max(width, 3.55*width-6)
+			}
+			triangle := geometry.ConnectorArrowTriangle(end, prev, markerWidth)
 			tipX, tipY := triangle[0][0], triangle[0][1]
 			b1x, b1y := triangle[1][0], triangle[1][1]
 			b2x, b2y := triangle[2][0], triangle[2][1]
@@ -488,19 +506,26 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 				if nx, ny, ok := routing.NearbyIsoLabel(visibleRoute, textW, mx, my, bodyRegions, placedPills, otherStrokes...); ok {
 					mx, my = nx, ny
 				}
+				h := 20.0
+				if reader != nil {
+					h = max(20, math.Ceil(lfs*1.25))
+					if rx, ry, found := routing.ReadingLabel(visibleRoute, textW, max(20, lfs*1.25), bodyRegions, placedPills, otherStrokes); found {
+						mx, my = rx, ry
+					}
+				}
 				if collected != nil && !rc.PreClipOnly {
-					collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - 10), geometry.SvgCoord(textW), 20}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
+					collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - h/2), geometry.SvgCoord(textW), h}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
 				}
-				placedPills = append(placedPills, geometry.ScreenRect{X0: mx - textW/2, Y0: my - 10, X1: mx + textW/2, Y1: my + 10})
+				placedPills = append(placedPills, geometry.ScreenRect{X0: mx - textW/2, Y0: my - h/2, X1: mx + textW/2, Y1: my + h/2})
 				if measureLabels && collectLabelConflicts {
-					x, y, w := geometry.SvgCoord(mx-textW/2), geometry.SvgCoord(my-10), geometry.SvgCoord(textW)
-					labelTargets = append(labelTargets, routing.ConnectorTextRectTarget{Kind: "label", Index: ci, Rect: geometry.ScreenRect{X0: x, Y0: y, X1: x + w, Y1: y + 20}})
+					x, y, w := geometry.SvgCoord(mx-textW/2), geometry.SvgCoord(my-h/2), geometry.SvgCoord(textW)
+					labelTargets = append(labelTargets, routing.ConnectorTextRectTarget{Kind: "label", Index: ci, Rect: geometry.ScreenRect{X0: x, Y0: y, X1: x + w, Y1: y + h}})
 				}
-				trackPt(mx-textW/2, my-10)
-				trackPt(mx+textW/2, my+10)
+				trackPt(mx-textW/2, my-h/2)
+				trackPt(mx+textW/2, my+h/2)
 				fmt.Fprintf(&overlay,
-					`<rect x="%.2f" y="%.2f" width="%.2f" height="20" rx="4" ry="4" fill="%s"/>`,
-					mx-textW/2, my-10, textW, svgdoc.EscAttr(bg),
+					`<rect x="%.2f" y="%.2f" width="%.2f" height="%.0f" rx="4" ry="4" fill="%s"/>`,
+					mx-textW/2, my-h/2, textW, h, svgdoc.EscAttr(bg),
 				)
 				family, weight := routing.ConnectorFont(c)
 				fmt.Fprintf(&overlay,

@@ -591,7 +591,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/iso-topology-0.31.1.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/iso-topology-0.32.0.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -603,7 +603,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.31.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/iso-topology-mcp-0.31.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/server.json)
+[v0.32.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/iso-topology-mcp-0.32.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -7456,7 +7456,7 @@ Install the CLI, build from source, or add the Go library to your project.
 To draw in your editor, [install the VS Code extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [make your first connection](/integrations/vscode), or [open a project in Cursor](/integrations/cursor). The extension includes its renderer. The steps below set up terminal and agent workflows.
 
 {/* distribution:start */}
-## Install the stable release — v0.31.1
+## Install the stable release — v0.32.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -7529,7 +7529,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.31.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.31.1).
+[Download v0.32.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.32.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -8477,7 +8477,7 @@ Source: https://iso-topology.beauty/guides/animate-a-path
 
 Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
 
-When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/a6e5aa34d4f769b69500d80adacc775321deb2e4cb3fbee3018383d6a819ab3d/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
+When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
 
@@ -8499,12 +8499,12 @@ The project holds the source and layout. The score holds the sequence, durations
 
 | What to look for | Editable files | Watch |
 | --- | --- | --- |
-| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/febd9861f0c76fed94d53b5cdcfb44b38db73f106847bacd61e162f54ecd9b7c/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
-| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/85223bd2403ec608e9d624847131c07a02139a7290f2b7e24f848c5c787be914/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
-| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/a6e5aa34d4f769b69500d80adacc775321deb2e4cb3fbee3018383d6a819ab3d/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
-| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/1205602490ada81cb1ec0fb74ed83aeb73151ae20b3a178c90d9f476f6549603/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
-| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/587475da8b350560b7f28285f5608cd0cfac6a26ccb287e66d2bcf6bca61b1b1/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
-| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/c92afd4ea94c4228c94865ded9889545d397e4b4185000b1c1af38ba781c9442/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/987b6862bde47b7afd19f173834c1097a7f18460cf04f2534be4bc03807963c1/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
+| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/ff993e9995a7740e5f43a6d529881ec34a70c3b0918ad5a693c355274adff714/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
+| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/a3c989d88d4c79db5815f6b766b62fbccc21f621d4f840752443de773324f320/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
+| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
+| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/367e6eafc253325be9bbfe4c349b9addff1ed48020fb7ef9e77c5d616b466639/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
+| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/57f65ae76cc1f9457b51fa562787a755335f14b38dcf26bdefd579e721c3bb92/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
+| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/de1ed14011e00e9d02afb44928a82ed0581f7b4175ff95c0334928a3496acf5e/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/d7161f7b7a96e0730d4052ebd714138e514c2db694e827227bf512ddfb46f29b/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
 
 ## Replay a change before approving it
 
@@ -8517,7 +8517,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 In the approved change, SW-01 gives up Till 2 and SW-02 takes it over. In the wrong version the same number of cables change but Till 1 moves. Ask your agent to run `iso_motion` with `action: changes`, the two projects as `baseline` and `project`, and the trusted `expect` object. Read `review.json` before accepting a change. Successful playback alone says nothing about approval.
 
-For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/59f347d5d7923323dfe120ba8db660ae683e7f25beea6844dcc508b9603c8414/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
+For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/b820da81e887c138a2041ccd8dd2a8c9e1c657d299d8cf01f5c2821622da6557/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
 
 ## Edit a rehearsal
 
@@ -8532,13 +8532,13 @@ Each row below describes one change you can ask an agent to make. To do it yours
 | Kubernetes | Add 300 ms to the ready step and raise `next.timeout_ms` to 4600. | The second request waits for readiness. |
 | Store | Compare the approved and rejected copies against the same policy. | Only the approved copy passes. The replay uses the saved projects directly. |
 
-[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/3bb16f7144623041a786a2ac80585f6d7c0d0d37156ed943b514d8577bf62afa/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/99744d4d251736260293d1e9b08c8f77ec2cffdc50cf73241b8d0f5e47dae945/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
+[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/c79aaf025eb97269cf4ca1e5b15fcf43851cf245f996f1a12cd2a9b7e12a554b/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/f3abf7efa3f0f41a54d6549b3e6455bc82cbc9298c48930595e883d561a69185/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
 
-[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/51f490bd174180a7cc83a6dfb3d7c85c8bfbc07f168301a7dc1205d1c947f6c8/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/557953f497c78f41073eff2d9c8eceb5ded807f17110f38bb167ee3e04cf544a/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/57b53f0598d38878f3230d60cc26733baa32806e8ede336afa1112ee1e1c1fc7/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
+[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/75189ce66ab2c8184cf16957e1b6ff4946e62f8925de4e6d6fc56cf13b6a21f6/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/185a65af73e4e62dba963fc6fe5b7675db79459b3f86acac8c20155b2eb7c181/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/88bca05235ce5236b2071336e13de9cacd00771e3fab76f691eaca5abdee29aa/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
 
 ## Follow a connection through space
 
-In [the layer study](https://nexusfox88.github.io/iso-topology/files/5187955e96a7bc2a441849d1af226d86bdac6a7f556e617173663e3c55512f53/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/9112729e5a44986339969a88384529900ef643937be9bb73b0af4df84ea77b44/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
+In [the layer study](https://nexusfox88.github.io/iso-topology/files/0081d5afe2f257e2a410effc388d079e1d5a48613c5e0588ce274ded710758e2/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/a9b650f61aad61aafb8845f5a2ab93c34449e75ff59e6cf4e1f8125f2e0ecaff/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
 
 For the store, [export both views](/guides/keep-diagram-views-consistent) and open `views.html`. Choose Till 2 and press →, then ←. Simple aligned box layouts can turn continuously. Other supported files switch between the original views.
 
@@ -10904,6 +10904,35 @@ to invent or remove architecture. `--width` overrides the budget. Studio and the
 [locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
 
+## Hand off a diagram someone else can edit
+
+[Try the editable review examples](/guides/share-a-diagram). Trace the return from a test run and switch views without losing the selected connection.
+
+For an automatically placed isometric diagram, try a reading layout at the width your readers will see.
+
+```sh
+isotopo design --readable --width 960 architecture.yaml preview
+isotopo serve preview/project.isotopo.json
+```
+
+Check the arrows and captions in Studio. Save the project, then open the filename menu and choose **Check and export revision**. Studio writes a sibling folder ending in `.exports`. You can also publish a local revision from the command line.
+
+```sh
+isotopo design --deliver preview/project.isotopo.json releases
+```
+
+Open `releases/current.json` to find the latest successful directory. Share that directory together. `read.html` lets a reader follow a connection at full size on a phone. Copy `project.isotopo.json` to your working folder before editing so the exported revision stays intact. A blocked export leaves the previous directory and pointer in place.
+
+Choose **Recompose for reading** in Studio to try this layout on a copy. Undo restores the previous composition. For a new diagram without a specified width or purpose, `--readable` uses 960 px up to 14 parts and 1600 px above that. Explicit icons win. Set `icon: ""` on a part to leave its face clear.
+
+In `read.html`, select a connection and step from its source to its destination. When each directed link has a matching plan route, **Plan** switches views without losing your selection. Press Escape to return to the overview. Keep `plan.svg` and `topology.svg` beside the reader when sharing offline.
+
+For a design review, add `--review-title "Order processing" --review-summary "Trace the handoff to inventory."` to the delivery command. The separate `review.svg` includes a key for labeled dashed connections present in the drawing. The plain SVG stays unchanged. In MCP, use `review_title` and `review_summary`.
+
+For a review against an agreed inventory, add `--expect-graph expected.json`. Use the `graph` object in a previous manifest as the format reference. Check the intended change independently. Each node has an ID, parent if grouped, label, shape and optional resolved icon URI. Each edge keeps both endpoints including ports, its label and arrow. Duplicate links count separately. Without that file the check covers the submitted source and drawing only. Inspect the result at the target width, especially after changing fonts.
+
+In MCP use `iso_design` with `readable: true` for the preview, then send the same source and returned `previous` state with `deliver: true` and optional `expected_graph`. The reading layout supports nested groups, up to 32 parts including groups and 48 links. For a project with a previous layout, preview `--reflow` in a separate folder. Keep the original workflow for manual placements and locked layouts.
+
 ## Design a grouped Data + AI system
 
 The example below keeps all 18 components and 20 relationships: event ingestion,
@@ -11069,6 +11098,88 @@ and [structured-content example](https://github.com/NexusFox88/iso-topology/tree
 show reusable source. Their exact appearance also depends on the chosen display width.
 
 Grouped diagrams also report `group-caption-route` when a submitted polyline stroke crosses group caption ink outside known body-covered spans. Design candidates prefer to remove that conflict before optimizing movement or wire length. Curves and experimental depth clipping are outside this observation’s scope; visual review remains necessary.
+
+---
+
+## Share an architecture diagram for review
+Source: https://iso-topology.beauty/guides/share-a-diagram
+
+Follow a request and its reply, switch between two views and send an offline copy that a teammate can edit in Studio.
+
+When the agent runs tests, which way do the results travel? The two arrows at the top right connect the same pair of components. They carry different messages.
+
+![A coding agent sends run tests to the terminal. The results arrow points back to the agent.](/assets/reading/coding-agent.svg)
+
+[Editable project](/assets/reading/coding-agent.isotopo.json) · [Plan view](/assets/reading/coding-agent-plan.svg) · [Full-size diagram](/assets/reading/coding-agent.svg)
+
+## Follow both directions
+
+With [iso-topology installed](/getting-started/01-install), run these commands in an empty directory. The project already contains the source and layout.
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/coding-agent.isotopo.json -o agent.isotopo.json
+isotopo design --deliver agent.isotopo.json handoff
+```
+
+The command prints the path to the checked project. Open **read.html** beside it in a browser. No server is needed.
+
+1. Choose **run tests** under **Follow a connection**. Step along the line to Terminal.
+2. Switch to **Plan**. The same arrow stays selected. Choose **results** and follow it back to Coding Agent.
+3. Return to **Overview**. On a phone, pick a connection from the list below the diagram to read it at a larger scale.
+
+Send the whole revision folder, including both SVGs. The reader uses the files next to it. A teammate who wants to make changes can open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
+
+## Edit a copy in Studio
+
+```sh
+isotopo serve agent.isotopo.json
+```
+
+Rename Terminal to **Test runner** and save. Check that both arrows kept their direction. Open the filename menu and choose **Check and export revision**. Studio writes the result to a sibling folder ending in `.exports`.
+
+For your own YAML, start with `isotopo design --readable architecture.yaml preview`. Add `--width 960` for a README or `--width 1600` for a wide slide. If the check flags a small label, use the width your audience will actually see. Split a dense diagram into smaller views when the page is narrow.
+
+## Review an order event
+
+An order enters through the load balancer. Which service updates stock? Follow **Orders → Kafka → Inventory**. The call from Payments to Stripe takes a separate route.
+
+![Orders publishes to Kafka and Inventory consumes the event. Payments calls Stripe outside the cluster.](/assets/reading/orders.svg)
+
+[Editable project](/assets/reading/orders.isotopo.json) · [Plan view](/assets/reading/orders-plan.svg) · [Full-size diagram](/assets/reading/orders.svg)
+
+To send a review question with the drawing, save the project as `orders.isotopo.json` and run the following command.
+
+```sh
+isotopo design --deliver --review-title "Order processing" --review-summary "Which service updates stock?" orders.isotopo.json handoff
+```
+
+The extra `review.svg` carries the question and a key for the dashed monitoring link. Use `topology.svg` for a document that already has its own heading.
+
+## Check what changed between revisions
+
+In this knowledge base, the ingestion job writes vectors and the search service reads them. The second revision adds a review step between the model and the client. Compare the position of the database and the path to Analytics.
+
+![The model sends a draft through Review before an answer reaches the web client.](/assets/reading/answer-review.svg)
+
+| Revision | Editable file | Views |
+| --- | --- | --- |
+| Before | [Knowledge base](/assets/reading/knowledge-base.isotopo.json) | [Plan](/assets/reading/knowledge-base-plan.svg) · [Isometric](/assets/reading/knowledge-base.svg) |
+| After | [Answer review](/assets/reading/answer-review.isotopo.json) | [Plan](/assets/reading/answer-review-plan.svg) · [Isometric](/assets/reading/answer-review.svg) |
+
+Download both projects as `before.isotopo.json` and `after.isotopo.json`. Ask your coding agent to check the change.
+
+```text
+Run isotopo review before.isotopo.json after.isotopo.json.
+Identify the new node and the two added connections.
+Check whether any existing nodes moved or the analytics path changed.
+Report the differences before making any edits.
+```
+
+For an automated handoff, point your script at `handoff/current.json`. Its `revision` field names the last successful folder. A failed check leaves that pointer in place. By default the check compares the submitted source with the drawing. If a connection was missing from the source too, supply an independently reviewed [expected graph](/guides/scene-design#hand-off-a-diagram-someone-else-can-edit) with `--expect-graph`.
+
+### Projects with Chinese labels
+
+[Orders](/assets/reading/orders-zh.isotopo.json) · [Knowledge base](/assets/reading/knowledge-base-zh.isotopo.json) · [Answer review](/assets/reading/answer-review-zh.isotopo.json)
 
 ---
 
@@ -13522,8 +13633,11 @@ Use `isotopo doctor` to check your installation, `isotopo version` to identify t
 ### `isotopo design` — architecture-first drawing and stable edits
 
 ```bash
-isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--readable] [--reflow] <input> <output-dir>
+isotopo design --deliver [--expect-graph FILE] [--review-title TEXT [--review-summary TEXT]] <project.isotopo.json> <output-dir>
 ```
+
+Use `--readable` on an automatic isometric scene to size labels and route connections for your target width. To [share an offline review](/guides/share-a-diagram), run `--deliver` on the saved project. Open `current.json` for the checked revision. The export includes `read.html` and adds a separate `review.svg` when you supply a title.
 
 Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
 content, evaluates a bounded set of layouts after routing, and applies the
@@ -16876,6 +16990,7 @@ With a `.isotopo.json` project, wrap raw source requests in JSON with `source` a
 
 | Endpoint | Inputs | Result |
 |---|---|---|
+| `POST /api/project-delivery` | `If-Match` | Check and export the saved project to a sibling revision directory. |
 | `POST /api/project-copy` | `JSON project, name` | Create a sibling project without rebinding the editor. |
 | `POST /api/review` | `JSON before, after, expect · ?download` | Compare inline projects. Returns result and views. Request download=changes for the change archive. |
 | `POST /api/bundle` | `JSON project, views, selection, note, approved` | Download the handoff archive for the selected views. |
@@ -16934,7 +17049,11 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 |---|---|---|---|
 | `clone` | `string[]` | No | Group or sibling IDs to copy · items ≥ `1` |
 | `component_label` | `string` | No | Name for this inserted group |
+| `deliver` | `boolean` | No | Check a revision and update current.json on success |
 | `dsl` | `string` | Yes | Inline source text, never a file path |
+| `expected_graph` | `object` | No | Independent inventory for delivery |
+| `expected_graph.edges` | `object[]` | Yes | Expected edges with endpoints, label and arrow |
+| `expected_graph.nodes` | `object[]` | Yes | Expected nodes with IDs, parent, shape, label and icon |
 | `export_component` | `string` | No | ID of the group to export |
 | `format` | `string` | No | Source format, defaults to YAML for DSL input · `yaml`, `d2`, `json` |
 | `insert_component` | `object` | No | Previously exported component |
@@ -16950,13 +17069,16 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `previous.positions.*.x` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.y` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.z` | `number` | Yes | Position along this world axis |
-| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words` |
+| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
 | `previous.purpose` | `string` | No | Audience and layout defaults · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | Yes | Layout state version · `1` |
 | `purpose` | `string` | No | Target reading context · `overview`, `explanation`, `deployment` |
+| `readable` | `boolean` | No | Arrange automatic isometric parts for reading |
 | `reading_views` | `boolean` | No | Include detail SVGs and coverage |
 | `reconnect` | `integer[]` | No | Zero-based external edge indexes to copy with clone |
 | `reflow` | `boolean` | No | Recompose unlocked nodes · default `false` |
+| `review_summary` | `string` | No | Add context under the review heading |
+| `review_title` | `string` | No | Add a heading to a separate review SVG |
 | `width` | `number` | No | Display width in pixels · ≥ `160` · ≤ `10000` |
 
 ## iso_evaluate
@@ -17152,6 +17274,11 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 | `--state FILE` | Load a previous layout-state.json. |
 | `--purpose MODE` | Choose overview, explanation or deployment. |
 | `--width PX` | Set the target reading width in pixels. |
+| `--readable` | Use the reading layout for an automatic isometric scene. |
+| `--deliver` | Check the saved project and export a local revision. |
+| `--review-title TEXT` | With --deliver, include a separate review.svg with a heading. |
+| `--review-summary TEXT` | Add context under --review-title. |
+| `--expect-graph FILE` | With --deliver, compare with an independent graph JSON file. |
 | `--reading-views` | Generate additional reading views. |
 | `--reflow` | Recompute layout for this run. |
 | `--clone IDS` | Clone the comma-separated node IDs. |
@@ -18898,7 +19025,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 支持 MCPB 的客户端可使用对应发行版的安装包。主机需提供 Node 18 或更高版本。安装前核对校验和与平台架构。
 
 {/* distribution:start */}
-[v0.31.1 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/iso-topology-mcp-0.31.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.31.1/server.json)
+[v0.32.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/iso-topology-mcp-0.32.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.32.0/server.json)
 {/* distribution:end */}
 
 ## 注册其他客户端
@@ -24511,7 +24638,7 @@ Source: https://iso-topology.beauty/zh/getting-started/01-install
 只想在编辑器里画图？[安装 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[画第一条连线](/zh/integrations/vscode)，或[用 Cursor 打开工程](/zh/integrations/cursor)。扩展自带渲染器。下文介绍终端和 Agent 如何调用本地工具。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.31.1
+## 安装稳定版 — v0.32.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -24584,7 +24711,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.31.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.31.1).
+[下载 v0.32.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.32.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -25413,7 +25540,7 @@ Source: https://iso-topology.beauty/zh/guides/animate-a-path
 
 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
 
-Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/a6e5aa34d4f769b69500d80adacc775321deb2e4cb3fbee3018383d6a819ab3d/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
+Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
 
@@ -25435,12 +25562,12 @@ Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https:/
 
 | 阅读任务 | 可编辑工程 | 视频 |
 | --- | --- | --- |
-| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/febd9861f0c76fed94d53b5cdcfb44b38db73f106847bacd61e162f54ecd9b7c/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
-| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/85223bd2403ec608e9d624847131c07a02139a7290f2b7e24f848c5c787be914/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
-| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/a6e5aa34d4f769b69500d80adacc775321deb2e4cb3fbee3018383d6a819ab3d/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
-| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/1205602490ada81cb1ec0fb74ed83aeb73151ae20b3a178c90d9f476f6549603/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
-| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/587475da8b350560b7f28285f5608cd0cfac6a26ccb287e66d2bcf6bca61b1b1/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
-| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/c92afd4ea94c4228c94865ded9889545d397e4b4185000b1c1af38ba781c9442/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/987b6862bde47b7afd19f173834c1097a7f18460cf04f2534be4bc03807963c1/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
+| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/ff993e9995a7740e5f43a6d529881ec34a70c3b0918ad5a693c355274adff714/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
+| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/a3c989d88d4c79db5815f6b766b62fbccc21f621d4f840752443de773324f320/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
+| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
+| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/367e6eafc253325be9bbfe4c349b9addff1ed48020fb7ef9e77c5d616b466639/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
+| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/57f65ae76cc1f9457b51fa562787a755335f14b38dcf26bdefd579e721c3bb92/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
+| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/de1ed14011e00e9d02afb44928a82ed0581f7b4175ff95c0334928a3496acf5e/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/d7161f7b7a96e0730d4052ebd714138e514c2db694e827227bf512ddfb46f29b/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
 
 ## 审批前先回放一次换线
 
@@ -25453,7 +25580,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 正确版本把 Till 2 从 SW-01 迁到 SW-02。错误版本增减的线数相同，改动的却是 Till 1。可以让 Agent 调用 `iso_motion` 的 `changes` 操作，传入 `baseline`、`project` 两份工程和可信的 `expect` 规则。审批时看 `review.json` 里的结论，违规版本也可以正常回放。
 
-要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/59f347d5d7923323dfe120ba8db660ae683e7f25beea6844dcc508b9603c8414/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
+要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/b820da81e887c138a2041ccd8dd2a8c9e1c657d299d8cf01f5c2821622da6557/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
 
 ## 改一处，看看哪一步受影响
 
@@ -25468,13 +25595,13 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 | Kubernetes | 就绪步骤延长 300 毫秒，`next.timeout_ms` 同步调到 4600。 | 第二个请求会等到就绪后再出发。 |
 | 门店 | 用同一条规则分别审查两个候选版本。 | 只有正确换线通过。回放直接读取工程修订。 |
 
-试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/3bb16f7144623041a786a2ac80585f6d7c0d0d37156ed943b514d8577bf62afa/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/99744d4d251736260293d1e9b08c8f77ec2cffdc50cf73241b8d0f5e47dae945/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
+试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/c79aaf025eb97269cf4ca1e5b15fcf43851cf245f996f1a12cd2a9b7e12a554b/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/f3abf7efa3f0f41a54d6549b3e6455bc82cbc9298c48930595e883d561a69185/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
 
-[区域故障演练](https://nexusfox88.github.io/iso-topology/files/51f490bd174180a7cc83a6dfb3d7c85c8bfbc07f168301a7dc1205d1c947f6c8/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/557953f497c78f41073eff2d9c8eceb5ded807f17110f38bb167ee3e04cf544a/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/57b53f0598d38878f3230d60cc26733baa32806e8ede336afa1112ee1e1c1fc7/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
+[区域故障演练](https://nexusfox88.github.io/iso-topology/files/75189ce66ab2c8184cf16957e1b6ff4946e62f8925de4e6d6fc56cf13b6a21f6/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/185a65af73e4e62dba963fc6fe5b7675db79459b3f86acac8c20155b2eb7c181/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/88bca05235ce5236b2071336e13de9cacd00771e3fab76f691eaca5abdee29aa/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
 
 ## 分层时盯住端口
 
-打开[分层案例](https://nexusfox88.github.io/iso-topology/files/5187955e96a7bc2a441849d1af226d86bdac6a7f556e617173663e3c55512f53/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/9112729e5a44986339969a88384529900ef643937be9bb73b0af4df84ea77b44/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
+打开[分层案例](https://nexusfox88.github.io/iso-topology/files/0081d5afe2f257e2a410effc388d079e1d5a48613c5e0588ce274ded710758e2/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/a9b650f61aad61aafb8845f5a2ab93c34449e75ff59e6cf4e1f8125f2e0ecaff/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
 
 在门店案例中[导出两种视图](/zh/guides/keep-diagram-views-consistent)，打开 `views.html`，选中 Till 2 后按 →，再按 ←。对齐的简单长方体布局可以连续切换，其他支持定位的工程直接切换两幅原图。
 
@@ -27584,6 +27711,35 @@ Source: https://iso-topology.beauty/zh/guides/scene-design
 
 用 `--purpose overview` 生成 960 像素总览，用 `explanation` 在 1280 像素下说明路径，用 `deployment` 在 1600 像素下检查部署。`--width` 可以覆盖默认值。Studio 和[本地浏览器编辑器](/zh/guides/local-browser-build)都可以选择用途。切换用途后检查布局，不要删掉真实存在的连接来适应版面。
 
+## 把图交给下一位维护者
+
+[用可编辑工程练习一次评审](/zh/guides/share-a-diagram)。沿着测试结果找到调用者，再切到平面图核对同一条线。
+
+如果工程使用自动布局，可以按读者实际看到的宽度排一版等距图。
+
+```sh
+isotopo design --readable --width 960 architecture.yaml preview
+isotopo serve preview/project.isotopo.json
+```
+
+在 Studio 里顺着几条关键路径检查箭头和标签。保存工程，点开文件名菜单，选择「检查并导出版本」。导出目录就在工程旁边，名称以 `.exports` 结尾。也可以从命令行导出到指定目录。
+
+```sh
+isotopo design --deliver preview/project.isotopo.json releases
+```
+
+`releases/current.json` 指向最近一次成功导出的目录。把整个目录交给同事。手机上打开 `read.html`，选一条连线就能放大查看沿途节点。要接着编辑，先把 `project.isotopo.json` 复制到工作目录，保留原交付件。检查失败时，上一次成功导出的目录和指针保持不变。
+
+在 Studio 打开工程副本，选择「按阅读宽度重新构图」试排，撤销可恢复原布局。新图使用 `--readable` 时，若未指定用途和宽度，14 个部件以内按 960 px 排版，更多部件按 1600 px 排版。手选图标优先。想留空时，给部件写上 `icon: ""`。
+
+在 `read.html` 选择一条连线，可以从起点逐步看到终点。如果每条有向连线都能在平面图中对应，点「平面」就能带着当前选择切换视图。按 Esc 返回总图。离线分享时，把 `plan.svg` 和 `topology.svg` 留在阅读页旁边。
+
+做评审时，在导出命令里加上 `--review-title "订单处理" --review-summary "沿订单事件追踪库存变化。"`。单独生成的 `review.svg` 会为图中带标签的虚线列出图例，普通 SVG 保持原样。MCP 对应字段是 `review_title` 和 `review_summary`。
+
+已有评审确认的关系清单时，加上 `--expect-graph expected.json`。文件格式可参考以前交付清单中的 `graph` 对象，预期变更需独立核对。节点包含 ID、所属组、名称、形状和可选的解析后图标 URI。连线包含带端口的起点和终点、标签及箭头。平行边逐条计数。没有预期清单时，只核对输入与成图是否一致。换字体后还需要按目标宽度目视检查。
+
+使用 MCP 时，先给 `iso_design` 传 `readable: true` 预览，再用相同源文和返回的布局作为 `previous`，加上 `deliver: true` 和可选的 `expected_graph`。这种布局支持嵌套分组，含组在内最多 32 个部件、48 条连线。已有布局的工程可在新目录用 `--reflow` 预览重排。带手动定位或布局锁的工程沿用原流程。
+
 ## 设计有反馈环的 Data + AI 系统
 
 ![数据接入、Agent 服务与评估反馈](/assets/data-ai-feedback.svg)
@@ -27671,6 +27827,87 @@ nodes:
 3. 重开保存的工程，确认手工位置仍在。把图源、工程和展示图片一起交付。
 
 [布局指南](/zh/guides/layout) · [主题与文字](/zh/reference/dsl-theme) · [渲染诊断](/zh/reference/diagnostics)
+
+---
+
+## 把架构图交给同事评审
+Source: https://iso-topology.beauty/zh/guides/share-a-diagram
+
+沿着一条请求找到回传路径，切换平面图与等距图，再把离线读图页和可继续编辑的工程一起交给同事。
+
+Agent 让终端跑测试，结果回到哪里？看图的右上角。同一对节点之间有两条线，一条发起测试，另一条把结果交还给 Agent。
+
+![Coding Agent 通过 run tests 发起测试，终端通过 results 返回结果。](/assets/reading/coding-agent.svg)
+
+[可编辑工程](/assets/reading/coding-agent.isotopo.json) · [平面图](/assets/reading/coding-agent-plan.svg) · [等距大图](/assets/reading/coding-agent.svg)
+
+## 分别追踪请求和回传
+
+[安装 iso-topology](/zh/getting-started/01-install) 后，在空目录执行下面两条命令。下载的工程已包含源文和布局。
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/coding-agent.isotopo.json -o agent.isotopo.json
+isotopo design --deliver agent.isotopo.json handoff
+```
+
+终端会打印通过检查的工程路径。在同一目录用浏览器打开 **read.html**，无需启动服务。
+
+1. 在 **Follow a connection** 中选择 **run tests**，沿箭头走到 Terminal。
+2. 点击 **Plan** 切换到平面图，刚才选中的连线会保留。再选 **results**，沿反方向回到 Coding Agent。
+3. 点 **Overview** 回到全图。在手机上也可以从图下方的列表选择一条连接，放大查看沿途节点。
+
+把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
+
+## 在 Studio 里改一次
+
+```sh
+isotopo serve agent.isotopo.json
+```
+
+把 Terminal 改名为 **Test runner** 并保存。确认两条箭头仍然各走各的方向。打开文件名菜单，选择 **检查并导出版本**。Studio 会在工程旁边生成一个以 `.exports` 结尾的目录。
+
+如果你手上是自己的 YAML，先运行 `isotopo design --readable architecture.yaml preview`。给 README 配图可以加 `--width 960`，宽屏演示可以加 `--width 1600`。遇到字号告警时，先确认图片实际展示的宽度。页面很窄时，可以把复杂的图拆成几个局部视图。
+
+## 订单发出后，谁来更新库存？
+
+从负载均衡找到订单服务，再沿 **订单服务 → Kafka → 库存 Worker** 走一遍。支付服务到 Stripe 的调用走另一条线。
+
+![订单服务向 Kafka 发布订单事件，库存 Worker 消费事件，支付服务调用集群外的 Stripe。](/assets/reading/orders-zh.png)
+
+[可编辑工程](/assets/reading/orders-zh.isotopo.json) · [平面图](/assets/reading/orders-zh-plan.svg) · [等距大图](/assets/reading/orders-zh.svg) · [平面 PNG](/assets/reading/orders-zh-plan.png)
+
+把工程另存为 `orders.isotopo.json`，执行下面的命令，就能把想请同事核对的问题一并放进图里。标题和问题都可以换成中文。
+
+```sh
+isotopo design --deliver --review-title "Order processing" --review-summary "Which service updates stock?" orders.isotopo.json handoff
+```
+
+新增的 `review.svg` 带有评审问题和监控虚线的图例。正文里已经有标题时，可以直接引用 `topology.svg`。
+
+## 核对一次增量修改
+
+在这个知识库里，文档摄取任务向向量库写入数据，检索服务从中读取。第二版在大模型和用户端之间加了一道内容审核。可以对比两版中向量库的位置，以及问答服务到分析看板的日志路径。
+
+![大模型的输出先经过内容审核，回答再返回用户端。](/assets/reading/answer-review-zh.png)
+
+| 版本 | 可编辑工程 | 视图 |
+| --- | --- | --- |
+| 修改前 | [知识库问答](/assets/reading/knowledge-base-zh.isotopo.json) | [平面图](/assets/reading/knowledge-base-zh-plan.svg) · [等距图](/assets/reading/knowledge-base-zh.svg) · [平面 PNG](/assets/reading/knowledge-base-zh-plan.png) · [等距 PNG](/assets/reading/knowledge-base-zh.png) |
+| 修改后 | [增加内容审核](/assets/reading/answer-review-zh.isotopo.json) | [平面图](/assets/reading/answer-review-zh-plan.svg) · [等距图](/assets/reading/answer-review-zh.svg) · [平面 PNG](/assets/reading/answer-review-zh-plan.png) · [等距 PNG](/assets/reading/answer-review-zh.png) |
+
+把两份工程分别存成 `before.isotopo.json` 和 `after.isotopo.json`，把下面这段话交给编程 Agent。
+
+```text
+运行 isotopo review before.isotopo.json after.isotopo.json。
+找出新增的节点和两条连接。检查旧节点是否移动，
+问答服务到分析看板的日志路径是否变化。先报告差异，暂时不要改图。
+```
+
+自动化脚本可以读取 `handoff/current.json`。其中的 `revision` 指向最近一次成功导出的目录。检查失败时，原来的指向保持不变。默认检查会核对提交的源文和成图。如果还要查出源文本身漏写的连接，请通过 `--expect-graph` 提供一份[单独核对过的关系清单](/zh/guides/scene-design)。
+
+### 英文标注的工程
+
+[订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json)
 
 ---
 
@@ -29364,8 +29601,11 @@ Source: https://iso-topology.beauty/zh/reference/cli
 ### `isotopo design` 保存布局
 
 ```bash
-isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--readable] [--reflow] <input> <output-dir>
+isotopo design --deliver [--expect-graph FILE] [--review-title TEXT [--review-summary TEXT]] <project.isotopo.json> <output-dir>
 ```
+
+对自动布局的等距图使用 `--readable`，按目标宽度调整字号和布线。要[离线分享与评审](/zh/guides/share-a-diagram)，对已保存的工程执行 `--deliver`。从 `current.json` 找到通过检查的版本，打开其中的 `read.html`。指定评审标题后还会单独生成 `review.svg`。
 
 提供 YAML、JSON 或 D2 图源。引擎先测量内容，再布线并比较有限个布局候选。未指定主题时会使用 `technical-v1`。显式尺寸、位置、布局规则、端口和途经点优先。
 
@@ -31393,6 +31633,7 @@ Source: https://iso-topology.beauty/zh/reference/http
 
 | 接口 | 输入 | 返回与行为 |
 |---|---|---|
+| `POST /api/project-delivery` | `If-Match` | 核验已保存的工程并将版本导出到同级目录。 |
 | `POST /api/project-copy` | `JSON project, name` | 在同目录创建副本，编辑器仍指向原工程。 |
 | `POST /api/review` | `JSON before, after, expect · ?download` | 对比两个内联工程，返回 result 和 views。用 download=changes 获取变更包。 |
 | `POST /api/bundle` | `JSON project, views, selection, note, approved` | 下载所选视图的交付压缩包。 |
@@ -31451,7 +31692,11 @@ Source: https://iso-topology.beauty/zh/reference/mcp-tools
 |---|---|---|---|
 | `clone` | `string[]` | 否 | 要复制的分组或同级部件 ID · 项数 ≥ `1` |
 | `component_label` | `string` | 否 | 本次插入分组的名称 |
+| `deliver` | `boolean` | 否 | 核验版本，成功后更新 current.json |
 | `dsl` | `string` | 是 | 完整图源文本，不能传文件路径 |
+| `expected_graph` | `object` | 否 | 独立核对清单 |
+| `expected_graph.edges` | `object[]` | 是 | 预期连线的端点、标签和箭头 |
+| `expected_graph.nodes` | `object[]` | 是 | 预期节点的 ID、父级、形状、文字和图标 |
 | `export_component` | `string` | 否 | 要导出的分组 ID |
 | `format` | `string` | 否 | 图源格式，DSL 默认 YAML · `yaml`, `d2`, `json` |
 | `insert_component` | `object` | 否 | 之前导出的组件 |
@@ -31467,13 +31712,16 @@ Source: https://iso-topology.beauty/zh/reference/mcp-tools
 | `previous.positions.*.x` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.y` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.z` | `number` | 是 | 对应世界坐标轴上的位置 |
-| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words` |
+| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
 | `previous.purpose` | `string` | 否 | 阅读用途与默认布局 · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | 是 | 布局状态版本 · `1` |
 | `purpose` | `string` | 否 | 目标阅读场景 · `overview`, `explanation`, `deployment` |
+| `readable` | `boolean` | 否 | 按阅读宽度排列自动布局的等距部件 |
 | `reading_views` | `boolean` | 否 | 附加细节图与覆盖记录 |
 | `reconnect` | `integer[]` | 否 | 复制时重连的外部边序号，从零开始 |
 | `reflow` | `boolean` | 否 | 重排未锁定节点 · 默认 `false` |
+| `review_summary` | `string` | 否 | 在评审标题下补充说明 |
+| `review_title` | `string` | 否 | 另附带标题的评审 SVG |
 | `width` | `number` | 否 | 显示宽度，单位为像素 · ≥ `160` · ≤ `10000` |
 
 ## iso_evaluate
@@ -31669,6 +31917,11 @@ Source: https://iso-topology.beauty/zh/reference/options
 | `--state FILE` | 读取上次布局状态。 |
 | `--purpose MODE` | 选择 overview、explanation 或 deployment。 |
 | `--width PX` | 指定阅读宽度，单位为像素。 |
+| `--readable` | 按阅读宽度排列自动布局的等距图。 |
+| `--deliver` | 核验工程并在本地导出一个版本。 |
+| `--review-title TEXT` | 配合 --deliver 另附带标题的 review.svg。 |
+| `--review-summary TEXT` | 在 --review-title 下补充说明。 |
+| `--expect-graph FILE` | 与 --deliver 一起使用，核对独立的 JSON 清单。 |
 | `--reading-views` | 生成额外阅读视图。 |
 | `--reflow` | 本次重新布局。 |
 | `--clone IDS` | 复制指定节点，多个 ID 用逗号分隔。 |

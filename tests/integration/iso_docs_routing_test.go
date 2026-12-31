@@ -41,10 +41,11 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 	}
 	var manifest struct {
 		Examples []struct {
-			Source  string
-			Design  bool
-			Width   int
-			Purpose string
+			Source      string
+			Design      bool
+			SavedLayout bool `json:"savedLayout"`
+			Width       int
+			Purpose     string
 		}
 	}
 	data, err = os.ReadFile("tools/gen-doc-images/manifest.json")
@@ -76,12 +77,25 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 			saved, _ := json.Marshal(doc)
 			svg, routes := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
 			again, repeat := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
-			if manifest.Examples[i].Design {
-				first, err := iso.DesignScene(doc, iso.DesignOptions{Width: float64(manifest.Examples[i].Width), Purpose: manifest.Examples[i].Purpose})
+			example := manifest.Examples[i]
+			if example.Design || example.SavedLayout {
+				opts := iso.DesignOptions{Width: float64(example.Width), Purpose: example.Purpose}
+				if example.SavedLayout {
+					data, err := os.ReadFile(tc.Source)
+					if err != nil {
+						t.Fatal(err)
+					}
+					project, err := iso.ParseDesignProject(data)
+					if err != nil {
+						t.Fatal(err)
+					}
+					opts.Previous = &project.State
+				}
+				first, err := iso.DesignScene(doc, opts)
 				if err != nil {
 					t.Fatal(err)
 				}
-				second, err := iso.DesignScene(doc, iso.DesignOptions{Width: float64(manifest.Examples[i].Width), Purpose: manifest.Examples[i].Purpose})
+				second, err := iso.DesignScene(doc, opts)
 				if err != nil {
 					t.Fatal(err)
 				}

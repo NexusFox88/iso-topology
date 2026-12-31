@@ -49,6 +49,7 @@ func ParseKnownYAML(data []byte) *model.Document {
 
 func finishYAML(doc *model.Document, data []byte, resolve bool) (*model.Document, error) {
 	normalizeDoc(doc)
+	rememberEmptyIcons(doc, data)
 	if !resolve {
 		return doc, nil
 	}
@@ -120,6 +121,7 @@ func ParseJSON(data []byte) (*model.Document, error) {
 		return nil, fmt.Errorf("isotopo: json parse: %w", err)
 	}
 	normalizeDoc(doc)
+	rememberEmptyIcons(doc, data)
 	if strings.Contains(string(data), "cloud://") {
 		if err := ResolveServices(doc); err != nil {
 			return nil, err
@@ -207,4 +209,51 @@ func Parse(data []byte) (*model.Document, error) {
 		return ParseJSON(data)
 	}
 	return ParseYAML(data)
+}
+
+// Only the opt-in reading presentation distinguishes an explicit empty
+// icon from an omitted icon. Preserve that distinction without changing
+// the exported field type or normal decoding and error behavior.
+func rememberEmptyIcons(d *model.Document, data []byte) {
+	if !bytes.Contains(data, []byte("icon")) || !(bytes.Contains(data, []byte(`""`)) || bytes.Contains(data, []byte("''"))) {
+		return
+	}
+	type part struct {
+		ID    string  `yaml:"id"`
+		Icon  *string `yaml:"icon"`
+		Parts []part  `yaml:"parts"`
+	}
+	var src struct {
+		Nodes map[string]part `yaml:"nodes"`
+	}
+	if yaml.Unmarshal([]byte(normalizeFlowColons(string(data))), &src) != nil {
+		return
+	}
+	var visit func([]part, []*model.CompositePart)
+	visit = func(src []part, parts []*model.CompositePart) {
+		byID := make(map[string]part, len(src))
+		for _, s := range src {
+			byID[s.ID] = s
+		}
+		for _, p := range parts {
+			if p == nil {
+				continue
+			}
+			s, ok := byID[p.ID]
+			if !ok {
+				continue
+			}
+			if s.Icon != nil && *s.Icon == "" {
+				*model.NoReadingMark(p) = true
+			}
+			if len(s.Parts) > 0 {
+				visit(s.Parts, p.Parts)
+			}
+		}
+	}
+	for id, n := range d.Nodes {
+		if n != nil {
+			visit(src.Nodes[id].Parts, n.Parts)
+		}
+	}
 }

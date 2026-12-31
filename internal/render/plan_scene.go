@@ -20,6 +20,7 @@ type resolvedPlanScene struct {
 	Edges         []scene.PlanEdge
 	ox, oy        float64
 	width, height float64
+	reading       bool
 	details       bool
 	Content       *routing.PlanContentLayout
 	Crowding      *quality.PlanRouteCrowding
@@ -28,6 +29,9 @@ type resolvedPlanScene struct {
 func ResolvePlanScene(n *model.Node, theme *model.Theme, canvas *model.Canvas, optimize, details bool) *resolvedPlanScene {
 	if n == nil {
 		return &resolvedPlanScene{details: details}
+	}
+	if model.UsesReadingPlan(canvas) {
+		return resolveReadingPlan(n, theme, canvas, optimize, details)
 	}
 	n, rects := layout.ResolvedPlanGeometry(n, theme, canvas)
 	return resolvePlanSceneGeometry(n, rects, canvas, optimize, details)

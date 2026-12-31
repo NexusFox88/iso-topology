@@ -1361,5 +1361,123 @@
       "docs/assets/solutions/store-pilot-plan.svg": "29ff033ab2cdb2d1b3f0271cf8a4b85c6fe06780b75e163561462ad300c98b98"
     },
     "connectors": 5
+  },
+  {
+    "source": "docs/assets/reading/answer-review-zh.isotopo.json",
+    "source_sha256": "f25d16188e186d54b68c8f97893c20c2abb5c94a15824ab26f10abec05dcfa8d",
+    "files_sha256": {
+      "docs/assets/reading/answer-review-zh.png": "066b42dafc5d5acdd70adb6bd5bf67e3824f0999f8d555953cb2b1829a8d69c6",
+      "docs/assets/reading/answer-review-zh.svg": "68185defc63c898f0fdda9da375d6fbccbcb17dcfc79ff8f9d2900b67950190e"
+    },
+    "connectors": 11
+  },
+  {
+    "source": "docs/assets/reading/answer-review-zh.isotopo.json",
+    "source_sha256": "f25d16188e186d54b68c8f97893c20c2abb5c94a15824ab26f10abec05dcfa8d",
+    "files_sha256": {
+      "docs/assets/reading/answer-review-zh-plan.png": "440b58ac395e399687d0630cdb8bf3aa693e9279ff57b13d9f4d1d6afb19e66e",
+      "docs/assets/reading/answer-review-zh-plan.svg": "065fa12720b1971b94a84ed21ba3400eebf260f85db3872e1c8b1adfddda8f5d"
+    },
+    "connectors": 11
+  },
+  {
+    "source": "docs/assets/reading/answer-review.isotopo.json",
+    "source_sha256": "56105e9e6975252ed7857fd484f9bd3e6ab15fb093451191f33c66c65448fd33",
+    "files_sha256": {
+      "docs/assets/reading/answer-review.svg": "237f906ff484c7214bd3d44ee13ab90a6ec85b3290b3b8db7597e57a27d5b600"
+    },
+    "connectors": 11
+  },
+  {
+    "source": "docs/assets/reading/answer-review.isotopo.json",
+    "source_sha256": "56105e9e6975252ed7857fd484f9bd3e6ab15fb093451191f33c66c65448fd33",
+    "files_sha256": {
+      "docs/assets/reading/answer-review-plan.svg": "c7c5d060ea32655845eb40c713fcc9371f7775a1d075fd3f2cf8cf479e575431"
+    },
+    "connectors": 11
+  },
+  {
+    "source": "docs/assets/reading/coding-agent.isotopo.json",
+    "source_sha256": "66dc903cbfab61d478d77afbd23a555c15e33ec2f5038693b3290347e6a4f71e",
+    "files_sha256": {
+      "docs/assets/reading/coding-agent.svg": "55070ba3ce8501769bb368eaa7cbc0260faa17200685d504341b85a35db557b5"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/reading/coding-agent.isotopo.json",
+    "source_sha256": "66dc903cbfab61d478d77afbd23a555c15e33ec2f5038693b3290347e6a4f71e",
+    "files_sha256": {
+      "docs/assets/reading/coding-agent-plan.svg": "9f1b3d04574af09645490c97b707a876515d526415bd792eb47275bc729438e1"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base-zh.isotopo.json",
+    "source_sha256": "fab0f5fd1f6582298f14133d17122da6dacc6908cdb8c1cf2e38c217ff6922c1",
+    "files_sha256": {
+      "docs/assets/reading/knowledge-base-zh.png": "6908f68781a387f580a30875b8d527b458f3739ab49ea2088f9cbd292090a08a",
+      "docs/assets/reading/knowledge-base-zh.svg": "a8e6454ec3bcddd8d31e1794c7ddbe53fd2648d7f596a7dfa6f5d4763d29e210"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base-zh.isotopo.json",
+    "source_sha256": "fab0f5fd1f6582298f14133d17122da6dacc6908cdb8c1cf2e38c217ff6922c1",
+    "files_sha256": {
+      "docs/assets/reading/knowledge-base-zh-plan.png": "91bd6c816a688fd52e32e570dee73f4ef77e3fbf0024b3967293a1e82badcd0e",
+      "docs/assets/reading/knowledge-base-zh-plan.svg": "30c7af6807030c8c06d98c6ea325e6452c8860844db2c3ddbe2fe2c086704f89"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base.isotopo.json",
+    "source_sha256": "e98297406b487a7699301b2b735d4cb3c637ee090d8ebab879de87513b18693e",
+    "files_sha256": {
+      "docs/assets/reading/knowledge-base.svg": "6eb65543d4239f9d44c8fbebb9b2627c61afeb7b2b661c393cf9c435a625f491"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base.isotopo.json",
+    "source_sha256": "e98297406b487a7699301b2b735d4cb3c637ee090d8ebab879de87513b18693e",
+    "files_sha256": {
+      "docs/assets/reading/knowledge-base-plan.svg": "7641330db514ce70630a9a848723b8c8fd5d5c47be734e931c8ce486ef9b3f52"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/reading/orders-zh.isotopo.json",
+    "source_sha256": "bebcd0730cb139480bc32cdbb8971f202a73215417cd08af60cbd7c248847472",
+    "files_sha256": {
+      "docs/assets/reading/orders-zh.png": "d005d8e6d6d203e5f9639180e6bf798d599a4ae1db54acbe6c17e98fe0c7217b",
+      "docs/assets/reading/orders-zh.svg": "e1acb400f4fe44ad1be64a516279d79d392a9e4fa260a2a03f425dc12a959c71"
+    },
+    "connectors": 12
+  },
+  {
+    "source": "docs/assets/reading/orders-zh.isotopo.json",
+    "source_sha256": "bebcd0730cb139480bc32cdbb8971f202a73215417cd08af60cbd7c248847472",
+    "files_sha256": {
+      "docs/assets/reading/orders-zh-plan.png": "4368ac65fdb77f89fe0c53a095a0a90591e264e3e398f5c5a1e4cfde89ae3bf8",
+      "docs/assets/reading/orders-zh-plan.svg": "b9acec79232f68455b0083e7012f0e7bd3ef25a230126c2920a64c5343bdf4ff"
+    },
+    "connectors": 12
+  },
+  {
+    "source": "docs/assets/reading/orders.isotopo.json",
+    "source_sha256": "ab04c4437b6a6e8eb9f1b46473ab3ebabb5e2593a99f03b69105e83119d77d9e",
+    "files_sha256": {
+      "docs/assets/reading/orders.svg": "fd5e36a3282f58a23a8214a846f7d57ddcbe1d2ab4db7ee6daaa524d14ea9352"
+    },
+    "connectors": 12
+  },
+  {
+    "source": "docs/assets/reading/orders.isotopo.json",
+    "source_sha256": "ab04c4437b6a6e8eb9f1b46473ab3ebabb5e2593a99f03b69105e83119d77d9e",
+    "files_sha256": {
+      "docs/assets/reading/orders-plan.svg": "3ab0691767d6be78f77c8d113e9d984b6349ab97ba55233909e3454884dcd9c3"
+    },
+    "connectors": 12
   }
 ]

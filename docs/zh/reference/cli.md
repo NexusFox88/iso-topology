@@ -24,8 +24,11 @@ description: "按任务查找命令、输入文件、选项、退出码和输出
 ### `isotopo design` 保存布局
 
 ```bash
-isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--readable] [--reflow] <input> <output-dir>
+isotopo design --deliver [--expect-graph FILE] [--review-title TEXT [--review-summary TEXT]] <project.isotopo.json> <output-dir>
 ```
+
+对自动布局的等距图使用 `--readable`，按目标宽度调整字号和布线。要[离线分享与评审](/zh/guides/share-a-diagram)，对已保存的工程执行 `--deliver`。从 `current.json` 找到通过检查的版本，打开其中的 `read.html`。指定评审标题后还会单独生成 `review.svg`。
 
 提供 YAML、JSON 或 D2 图源。引擎先测量内容，再布线并比较有限个布局候选。未指定主题时会使用 `technical-v1`。显式尺寸、位置、布局规则、端口和途经点优先。
 

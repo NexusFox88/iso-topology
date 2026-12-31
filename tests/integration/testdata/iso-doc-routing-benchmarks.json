@@ -2216,5 +2216,40 @@
       0,
       0
     ]
+  },
+  {
+    "source": "docs/assets/reading/answer-review-zh.isotopo.json",
+    "before": [1, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0],
+    "max_bends": [1, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0]
+  },
+  {
+    "source": "docs/assets/reading/answer-review.isotopo.json",
+    "before": [1, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0],
+    "max_bends": [1, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0]
+  },
+  {
+    "source": "docs/assets/reading/coding-agent.isotopo.json",
+    "before": [0, 2, 0, 0, 0, 0],
+    "max_bends": [0, 2, 0, 0, 0, 0]
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base-zh.isotopo.json",
+    "before": [1, 0, 0, 2, 0, 0, 1, 0, 0],
+    "max_bends": [1, 0, 0, 2, 0, 0, 1, 0, 0]
+  },
+  {
+    "source": "docs/assets/reading/knowledge-base.isotopo.json",
+    "before": [1, 0, 0, 2, 0, 0, 1, 0, 0],
+    "max_bends": [1, 0, 0, 2, 0, 0, 1, 0, 0]
+  },
+  {
+    "source": "docs/assets/reading/orders-zh.isotopo.json",
+    "before": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2],
+    "max_bends": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2]
+  },
+  {
+    "source": "docs/assets/reading/orders.isotopo.json",
+    "before": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2],
+    "max_bends": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2]
   }
 ]

@@ -1,0 +1,79 @@
+---
+title: "把架构图交给同事评审"
+sidebarTitle: "分享与评审"
+description: "沿着一条请求找到回传路径，切换平面图与等距图，再把离线读图页和可继续编辑的工程一起交给同事。"
+---
+
+Agent 让终端跑测试，结果回到哪里？看图的右上角。同一对节点之间有两条线，一条发起测试，另一条把结果交还给 Agent。
+
+![Coding Agent 通过 run tests 发起测试，终端通过 results 返回结果。](/assets/reading/coding-agent.svg)
+
+[可编辑工程](/assets/reading/coding-agent.isotopo.json) · [平面图](/assets/reading/coding-agent-plan.svg) · [等距大图](/assets/reading/coding-agent.svg)
+
+## 分别追踪请求和回传
+
+[安装 iso-topology](/zh/getting-started/01-install) 后，在空目录执行下面两条命令。下载的工程已包含源文和布局。
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/coding-agent.isotopo.json -o agent.isotopo.json
+isotopo design --deliver agent.isotopo.json handoff
+```
+
+终端会打印通过检查的工程路径。在同一目录用浏览器打开 **read.html**，无需启动服务。
+
+1. 在 **Follow a connection** 中选择 **run tests**，沿箭头走到 Terminal。
+2. 点击 **Plan** 切换到平面图，刚才选中的连线会保留。再选 **results**，沿反方向回到 Coding Agent。
+3. 点 **Overview** 回到全图。在手机上也可以从图下方的列表选择一条连接，放大查看沿途节点。
+
+把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
+
+## 在 Studio 里改一次
+
+```sh
+isotopo serve agent.isotopo.json
+```
+
+把 Terminal 改名为 **Test runner** 并保存。确认两条箭头仍然各走各的方向。打开文件名菜单，选择 **检查并导出版本**。Studio 会在工程旁边生成一个以 `.exports` 结尾的目录。
+
+如果你手上是自己的 YAML，先运行 `isotopo design --readable architecture.yaml preview`。给 README 配图可以加 `--width 960`，宽屏演示可以加 `--width 1600`。遇到字号告警时，先确认图片实际展示的宽度。页面很窄时，可以把复杂的图拆成几个局部视图。
+
+## 订单发出后，谁来更新库存？
+
+从负载均衡找到订单服务，再沿 **订单服务 → Kafka → 库存 Worker** 走一遍。支付服务到 Stripe 的调用走另一条线。
+
+![订单服务向 Kafka 发布订单事件，库存 Worker 消费事件，支付服务调用集群外的 Stripe。](/assets/reading/orders-zh.png)
+
+[可编辑工程](/assets/reading/orders-zh.isotopo.json) · [平面图](/assets/reading/orders-zh-plan.svg) · [等距大图](/assets/reading/orders-zh.svg) · [平面 PNG](/assets/reading/orders-zh-plan.png)
+
+把工程另存为 `orders.isotopo.json`，执行下面的命令，就能把想请同事核对的问题一并放进图里。标题和问题都可以换成中文。
+
+```sh
+isotopo design --deliver --review-title "Order processing" --review-summary "Which service updates stock?" orders.isotopo.json handoff
+```
+
+新增的 `review.svg` 带有评审问题和监控虚线的图例。正文里已经有标题时，可以直接引用 `topology.svg`。
+
+## 核对一次增量修改
+
+在这个知识库里，文档摄取任务向向量库写入数据，检索服务从中读取。第二版在大模型和用户端之间加了一道内容审核。可以对比两版中向量库的位置，以及问答服务到分析看板的日志路径。
+
+![大模型的输出先经过内容审核，回答再返回用户端。](/assets/reading/answer-review-zh.png)
+
+| 版本 | 可编辑工程 | 视图 |
+| --- | --- | --- |
+| 修改前 | [知识库问答](/assets/reading/knowledge-base-zh.isotopo.json) | [平面图](/assets/reading/knowledge-base-zh-plan.svg) · [等距图](/assets/reading/knowledge-base-zh.svg) · [平面 PNG](/assets/reading/knowledge-base-zh-plan.png) · [等距 PNG](/assets/reading/knowledge-base-zh.png) |
+| 修改后 | [增加内容审核](/assets/reading/answer-review-zh.isotopo.json) | [平面图](/assets/reading/answer-review-zh-plan.svg) · [等距图](/assets/reading/answer-review-zh.svg) · [平面 PNG](/assets/reading/answer-review-zh-plan.png) · [等距 PNG](/assets/reading/answer-review-zh.png) |
+
+把两份工程分别存成 `before.isotopo.json` 和 `after.isotopo.json`，把下面这段话交给编程 Agent。
+
+```text
+运行 isotopo review before.isotopo.json after.isotopo.json。
+找出新增的节点和两条连接。检查旧节点是否移动，
+问答服务到分析看板的日志路径是否变化。先报告差异，暂时不要改图。
+```
+
+自动化脚本可以读取 `handoff/current.json`。其中的 `revision` 指向最近一次成功导出的目录。检查失败时，原来的指向保持不变。默认检查会核对提交的源文和成图。如果还要查出源文本身漏写的连接，请通过 `--expect-graph` 提供一份[单独核对过的关系清单](/zh/guides/scene-design)。
+
+### 英文标注的工程
+
+[订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json)

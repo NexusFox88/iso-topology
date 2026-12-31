@@ -54,6 +54,11 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 | `--state FILE` | Load a previous layout-state.json. |
 | `--purpose MODE` | Choose overview, explanation or deployment. |
 | `--width PX` | Set the target reading width in pixels. |
+| `--readable` | Use the reading layout for an automatic isometric scene. |
+| `--deliver` | Check the saved project and export a local revision. |
+| `--review-title TEXT` | With --deliver, include a separate review.svg with a heading. |
+| `--review-summary TEXT` | Add context under --review-title. |
+| `--expect-graph FILE` | With --deliver, compare with an independent graph JSON file. |
 | `--reading-views` | Generate additional reading views. |
 | `--reflow` | Recompute layout for this run. |
 | `--clone IDS` | Clone the comma-separated node IDs. |

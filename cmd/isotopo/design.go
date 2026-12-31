@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/delivery"
 	"github.com/NexusFox88/iso-topology/cmd/internal/reading"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 )
@@ -24,6 +25,11 @@ func designCommand(args []string) error {
 	statePath := fs.String("state", "", "previous layout-state.json; saved separately from source")
 	width := fs.Float64("width", 0, "intended display width in pixels (160–10000)")
 	purpose := fs.String("purpose", "", "overview, explanation or deployment; retained in saved projects")
+	deliver := fs.Bool("deliver", false, "publish a checked revision via current.json")
+	expectedPath := fs.String("expect-graph", "", "independent graph JSON to match before delivery")
+	title := fs.String("review-title", "", "add a titled review sheet to a delivery")
+	summaryText := fs.String("review-summary", "", "optional review sheet description")
+	readable := fs.Bool("readable", false, "compose a readability-first diagram and retain this mode on reopen")
 	readingViews := fs.Bool("reading-views", false, "include measured same-source detail views and complete coverage report")
 	reflow := fs.Bool("reflow", false, "recompose unlocked nodes")
 	if err := fs.Parse(args); err != nil {
@@ -36,6 +42,32 @@ func designCommand(args []string) error {
 		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>")
 	}
 	in, out := fs.Arg(0), fs.Arg(1)
+	var tx *delivery.Transaction
+	var expected []byte
+	var prep error
+	if *title != "" || *summaryText != "" {
+		if !*deliver || strings.TrimSpace(*title) == "" {
+			return fmt.Errorf("a review sheet requires --deliver and --review-title")
+		}
+	}
+	if *expectedPath != "" {
+		if !*deliver {
+			return fmt.Errorf("--expect-graph requires --deliver")
+		}
+		expected, prep = os.ReadFile(*expectedPath)
+		if prep != nil {
+			return prep
+		}
+	}
+	if *deliver {
+		if *readingViews || *clone != "" {
+			return fmt.Errorf("preview edits and reading views separately before delivery")
+		}
+		tx, prep = delivery.Begin(out)
+		if prep != nil {
+			return prep
+		}
+	}
 	var data []byte
 	var err error
 	if in == "-" {
@@ -63,6 +95,16 @@ func designCommand(args []string) error {
 		opts.Previous = &isotopo.LayoutState{}
 		if err := json.Unmarshal(encoded, opts.Previous); err != nil {
 			return fmt.Errorf("parse layout state: %w", err)
+		}
+	}
+	if *readable || *deliver {
+		if err := delivery.CheckInput(doc, expected); err != nil {
+			return fmt.Errorf("blocked: %w", err)
+		}
+	}
+	if *readable {
+		if e := editing.RequestReadingGrid(&opts); e != nil {
+			return e
 		}
 	}
 	var result isotopo.DesignResult
@@ -101,6 +143,17 @@ func designCommand(args []string) error {
 	}
 	for _, issue := range issues {
 		fmt.Fprintf(os.Stderr, "%s: %s: %s\n", issue.Severity, issue.Path, issue.Message)
+	}
+	if tx != nil {
+		result.Issues = issues
+		tx.Review = delivery.Review{Title: *title, Summary: *summaryText}
+		fmt.Fprintln(os.Stderr, "Checking the saved project and its connections…")
+		rev, err := tx.Commit(context.Background(), doc, result, lang, data, expected)
+		if err != nil {
+			return fmt.Errorf("blocked: %w", err)
+		}
+		fmt.Fprintf(os.Stderr, "checked %s · %s · %d parts, %d links · %s\n", rev.Checked, rev.Revision, len(rev.Graph.Nodes), len(rev.Graph.Edges), filepath.Join(out, rev.Revision, "project.isotopo.json"))
+		return nil
 	}
 	state, err := json.MarshalIndent(result.State, "", "  ")
 	if err != nil {

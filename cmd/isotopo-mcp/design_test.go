@@ -183,3 +183,20 @@ func TestCloudTemplateAgentHandoff(t *testing.T) {
 		delete(request, key)
 	}
 }
+
+func TestDesignDeliverWithIndependentGraph(t *testing.T) {
+	dir := t.TempDir()
+	const source = "nodes:\n  scene:\n    shape: composite\n    parts: [{id: web, shape: rectangle, label: Web}, {id: data, shape: cylinder, label: Store}]\n    connectors: [{from: web, to: data, arrow: triangle}]\n"
+	want := json.RawMessage(`{"nodes":[{"id":"web","label":"Web","shape":"rectangle"},{"id":"data","shape":"cylinder","label":"Store"}],"edges":[{"from":"web","to":"data","arrow":"triangle"}]}`)
+	call := func(s string) (string, bool) {
+		args, _ := json.Marshal(map[string]any{"dsl": s, "output_dir": dir, "readable": true, "deliver": true, "expected_graph": want})
+		return callDesign(args)
+	}
+	text, bad := call(source)
+	if bad || !strings.Contains(text, "expected-to-source-to-scene") || !strings.Contains(text, "read.html") {
+		t.Fatal(text)
+	}
+	if text, bad = call(strings.Replace(source, "from: web, to: data", "from: data, to: web", 1)); !bad || !strings.Contains(text, "missing expected edge") {
+		t.Fatal(text)
+	}
+}

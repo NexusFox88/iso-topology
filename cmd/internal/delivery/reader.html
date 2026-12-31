@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>{{if .Review.Title}}{{.Review.Title}}{{else}}iso-topology · Diagram{{end}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#fff;color:#161b23}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(12px,3vw);border-bottom:1px solid #dadddf}
+button,select{font:inherit;color:inherit;border:1px solid #bdc3cc;background:transparent;min-height:44px;padding:7px 12px;border-radius:0}
+button{cursor:pointer}button:disabled{opacity:.35;cursor:auto}
+button:focus-visible,select:focus-visible,main:focus-visible{outline:2px solid #3172d8;outline-offset:-2px}
+select{max-width:100%;min-width:0;flex:1 0 240px;text-overflow:ellipsis}
+output{font:14px ui-monospace,monospace;min-width:5em;text-align:center}
+main{overflow:auto;height:calc(100dvh - var(--nav,128px));overscroll-behavior:contain;display:grid}
+img{width:100%;display:block;align-self:center;margin:auto;max-height:100%;object-fit:contain}
+main[data-detail] img{max-height:none;width:var(--width)}
+main[data-detail]{display:block;position:relative}
+figure{margin:0;min-width:0;display:grid;position:relative}
+main[data-detail] figure{width:var(--width);margin:auto}
+figure svg{display:none}
+main[data-detail] svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{padding:16px max(14px,3vw);overflow-wrap:anywhere}
+header strong{font-size:20px}
+header p{margin:3px 0;color:inherit}
+header small{display:inline-block;margin-right:18px}
+header small:before{content:"";display:inline-block;vertical-align:middle;width:2em;border-top:2px dashed currentColor;margin-right:8px}
+button{min-width:44px}button:hover:enabled{background:#829ab322}
+button#switch{color:#1647a1}
+button:focus-visible{outline:3px solid #357cec;outline-offset:-3px}
+body:has(main[data-detail]) header{display:none}
+#status{display:none}
+@media(max-width:720px){main[data-detail] #status{display:block;position:fixed;bottom:0;left:0;max-width:100vw;overflow-wrap:anywhere;background:#142238;color:#fff;font-size:14px;padding:8px 14px}}
+@media(max-width:720px){main[data-detail]{padding-bottom:64px}}
+@media(max-width:430px){nav{gap:4px;padding:8px}nav button{padding:6px 8px}output{min-width:3em;font-size:12px}}
+
+@media(max-width:620px){select{order:-1;flex-basis:100%}nav{justify-content:space-between}}
+#links{display:none}
+@media(max-width:720px){
+ main:not([data-detail]){height:auto;display:block}
+ main:not([data-detail])~section#links{display:block;padding:0 18px}
+ #links h1{font-size:13px;font-weight:500;opacity:.76;margin:22px 0 10px}
+ #links button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #8498aa44;padding:14px 0}
+ #links button span{font:12px ui-monospace,monospace;opacity:.72}
+ #links button:after{content:'↗';margin-left:auto;font-size:14px}
+ nav:not([data-detail])>*:not(select):not(#switch){display:none}nav:not([data-detail]) select{flex-basis:0}
+#links button{overflow-wrap:anywhere}
+}
+{{if .Dark}}
+body{background:#070b12;color:#e4f0ff;color-scheme:dark}
+button,select,nav{border-color:#38475d}
+#links button span,button#switch{color:#9fcbff}
+{{end}}
+</style>
+{{if .Review.Title}}<header><strong>{{.Review.Title}}</strong>{{if .Review.Summary}}<p>{{.Review.Summary}}</p>{{end}}{{range .Legend}}<small>{{.}}</small>{{end}}</header>{{end}}
+<nav>
+{{if .HasPlan}}<button id="switch" type="button" aria-pressed="false">Plan</button>{{end}}
+<button id="fit">Overview</button>
+<select aria-label="Follow a connection"><option value="">Follow a connection</option>{{range $i,$t:=.Traces}}<option value="{{$i}}">{{$t.Name}}</option>{{end}}</select>
+<button id="back" aria-label="Previous point" disabled>←</button>
+<output aria-live="polite">—</output>
+<button id="next" aria-label="Next point" disabled>→</button>
+</nav>
+<main tabindex="0"><figure><img src="topology.svg" alt="{{.Summary}}">
+<svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><defs>{{range $n,$holes:=.Masks}}<mask id="captions{{$n}}" x="0" y="0" width="1" height="1" maskUnits="userSpaceOnUse"><rect width="1" height="1" fill="white"/>{{range $holes}}<rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" fill="black"/>{{end}}</mask>{{end}}</defs><polyline vector-effect="non-scaling-stroke" fill="none" stroke="{{if .Dark}}#ffda7a{{else}}#0053cf{{end}}" opacity=".45" stroke-width="6" stroke-linejoin="round"/></svg>
+</figure><div id="status" role="status"></div></main>
+<noscript><style>nav,#links{display:none!important}main{height:auto}</style><ol>{{range .Traces}}<li>{{.Name}}</li>{{end}}</ol></noscript>
+<section id="links"><h1>{{len .Traces}} connections</h1>
+{{range $i,$t:=.Traces}}<button value="{{$i}}"><span></span>{{$t.Name}}</button>{{end}}</section>
+<script>
+const routes={{.Traces}},frame=document.querySelector("main"),image=document.querySelector("img"),select=document.querySelector("select"),back=document.querySelector("#back"),next=document.querySelector("#next"),fit=document.querySelector("#fit"),step=document.querySelector("output");
+const toggle=document.querySelector("#switch"),line=document.querySelector("polyline"),statusText=document.querySelector("#status"),zh=navigator.language.startsWith("zh");
+let index=0,plan=false,returnTo=null,scrollYBefore=0;
+function current(){const r=routes?.[select.value];return plan?r?.Plan:r?.Points}
+function remember(){
+ const query=new URLSearchParams();
+ if(select.value!==""){query.set("edge",select.value);query.set("step",index)}
+ if(plan)query.set("view","plan");
+ const hash=query.size?"#"+query:"";
+ if(hash!==location.hash)try{history.replaceState(null,"",location.pathname+location.search+hash)}catch{}
+}
+function view(){
+ if(!toggle)return;
+ toggle.textContent=plan?"2.5D":zh?"平面":"Plan";
+ toggle.setAttribute("aria-pressed",String(plan));
+ const src=plan?"plan.svg":"topology.svg";
+ if(image.getAttribute("src")!==src)image.src=src;
+}
+if(toggle)toggle.onclick=()=>{
+ const pts=current(),progress=pts?.length>1?index/(pts.length-1):0;
+ plan=!plan;view();
+ index=Math.round(progress*Math.max(0,(current()?.length||1)-1));
+ display();remember()
+};
+if(navigator.language.startsWith("zh")){
+ document.documentElement.lang="zh";fit.textContent="总图";select.options[0].textContent="沿连线阅读";
+ document.querySelector("#links h1").textContent={{len .Traces}}+" 条连线";select.setAttribute("aria-label","沿连线阅读");back.setAttribute("aria-label","上一步");next.setAttribute("aria-label","下一步");
+}
+function display(){
+ const route=routes?.[select.value],pts=current();
+ line.setAttribute("mask",plan?"url(#captions1)":"url(#captions0)");
+ line.setAttribute("points",pts?pts.map(p=>p.join(",")).join(" "):"");
+ statusText.textContent=route?.Name||"";
+ frame.toggleAttribute("data-detail",!!route);
+ document.querySelector("nav").toggleAttribute("data-detail",!!route);
+ frame.style.setProperty("--nav",(document.querySelector("nav").offsetHeight+(document.querySelector("header")?.offsetHeight||0))+"px");
+ frame.style.setProperty("--width",Math.max(frame.clientWidth,{{.Width}})+"px");
+ back.disabled=!route||index===0; next.disabled=!route||index>=pts.length-1;
+ step.textContent=route?(index+1)+" / "+pts.length:"—";
+ if(!route){frame.scrollTo(0,0);return}
+ const point=pts[index];
+ frame.scrollTo(point[0]*image.offsetWidth-frame.clientWidth/2,point[1]*image.offsetHeight-frame.clientHeight/2);
+}
+select.onchange=()=>{
+ if(select.value===""){overview();return}
+ if(!frame.hasAttribute("data-detail"))scrollYBefore=window.scrollY;
+ index=0;display();window.scrollTo(0,0);remember()
+};
+document.querySelectorAll("#links button").forEach((btn,i)=>{
+ btn.querySelector("span").textContent=String(i+1).padStart(2,"0");
+ btn.onclick=()=>{returnTo=btn;select.value=btn.value;select.onchange();select.focus({preventScroll:true})};
+});
+function overview(){
+ select.value="";index=0;display();remember();
+ (returnTo||select).focus({preventScroll:true});returnTo=null;
+ window.scrollTo(0,scrollYBefore)
+}
+fit.onclick=overview;
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&select.value!=="")overview()
+});
+function restore(){
+ const q=new URLSearchParams(location.hash.slice(1));
+ plan=!!toggle&&q.get("view")==="plan";view();
+ const edge=q.get("edge");
+ select.value=edge!==null&&routes?.[edge]?.Points?edge:"";
+ index=Math.max(0,Math.min((current()?.length||1)-1,Number(q.get("step"))|0));
+ display()
+}
+window.addEventListener("hashchange",restore);
+back.onclick=()=>{--index;display();remember()};next.onclick=()=>{++index;display();remember()};
+image.onload=display;
+const resize=new ResizeObserver(display);
+resize.observe(document.querySelector("nav"));
+if(document.querySelector("header"))resize.observe(document.querySelector("header"));
+restore()
+</script>
+</html>

@@ -155,6 +155,21 @@ def run(browser, url):
     view.evaluate("""v=>{for(let i=0;i<20;i++)v.setAttribute('projection',i%2?'top':'iso')}""")
     assert len(page.workers) == 2
     assert view.evaluate("v=>v.selected==='build' && v.view==='top'")
+    # Opt-in path tracing should survive projection changes, including
+    # the direction, and relinquish the viewport when the reader exits.
+    view.evaluate("v=>v.setAttribute('follow','')")
+    view.get_by_text("Isometric", exact=True).click()
+    routes = view.get_by_role("combobox", name="Follow a connection")
+    expect(routes).to_be_visible(timeout=15000)
+    view.evaluate("v=>v.viewport={x:.12,y:0,scale:1.2}")
+    routes.select_option(index=1)
+    active = routes.input_value()
+    view.get_by_text("Plan", exact=True).click()
+    page.wait_for_function("document.querySelector('iso-diagram').view==='top'")
+    expect(routes).to_have_value(active)
+    expect(view.locator(".wire-hit.active")).to_have_attribute("data-wire",active)
+    routes.select_option("")
+    assert view.evaluate("v=>Math.abs(v.viewport.x-.12)<.001 && v.viewport.scale===1.2")
     other.evaluate("v=>v.remove()")
     view.evaluate("v=>v.setAttribute('assets','/broken/')")
     expect(view.get_by_text("Retry")).to_be_visible(timeout=12000)

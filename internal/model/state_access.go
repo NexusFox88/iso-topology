@@ -3,6 +3,9 @@ package isotopo
 // Internal accessors preserve private bookkeeping on public structures.
 // Returned pointers retain the existing read/write and aliasing semantics.
 
+func ReadingMark(p *CompositePart) *bool                     { return &p.readingMark }
+func NoReadingMark(p *CompositePart) *bool                   { return &p.iconOmitted }
+func CompositePartInferredCard(value *CompositePart) *bool   { return &value.inferredCard }
 func CompositePartStyleGenerated(value *CompositePart) *bool { return &value.styleGenerated }
 
 func ConnectorStrokeGenerated(value *Connector) *bool { return &value.strokeGenerated }

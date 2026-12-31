@@ -210,6 +210,7 @@ func ApplyRoleDefaults(doc *model.Document) {
 			// count as unstyled and are displaced, so `--theme` restyles a
 			// plain d2 graph completely; any authored style still wins.
 			if canInfer && p.Role == "" && p.Preset == "" && (p.Style == nil || (*model.CompositePartStyleGenerated(p))) {
+				*model.CompositePartInferredCard(p) = p.Geom == nil
 				p.Style = nil
 				(*model.CompositePartStyleGenerated(p)) = false
 				if model.IsContainerShape(p.Shape) {

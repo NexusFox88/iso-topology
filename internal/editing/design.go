@@ -1,6 +1,7 @@
 package editing
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"strings"
@@ -59,6 +60,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 // submitted edit introduces no new visual defect. It still renders and checks
 // the full result; insertion repair remains available for regressions.
 func DesignSceneForEdit(doc *model.Document, opts DesignOptions, renderAt func(*model.Document, float64) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
+	return DesignSceneContext(context.Background(), doc, opts, renderAt, accepted)
+}
+func DesignSceneContext(ctx context.Context, doc *model.Document, opts DesignOptions, renderAt func(*model.Document, float64) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
+	if err := ctx.Err(); err != nil {
+		return DesignResult{}, err
+	}
 	if doc == nil || doc.Scene() == nil {
 		return DesignResult{}, fmt.Errorf("design requires one scene")
 	}
@@ -68,6 +75,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, renderAt func(*
 	purpose := opts.Purpose
 	if purpose == "" && opts.Previous != nil {
 		purpose = opts.Previous.Purpose
+	}
+	if purpose == "" && opts.Width == 0 && opts.Previous != nil && opts.Previous.Presentation == layout.ReadingPresentation && opts.Previous.DisplayWidth == 0 && len(opts.Previous.Positions) == 0 && layout.ReadingPartCount(doc.Scene()) > 14 {
+		purpose = "deployment"
 	}
 	if purpose == "" {
 		purpose = "overview"
@@ -92,6 +102,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, renderAt func(*
 	}
 	evaluate := func(d *model.Document) (render.SceneResult, diagnostics.RenderReport) {
 		return renderAt(d, width)
+	}
+	if opts.Previous != nil && layout.IsReadingPresentation(opts.Previous.Presentation) {
+		return designReadingGrid(ctx, doc, opts, purpose, width, evaluate)
 	}
 	preserveWords := opts.Previous != nil && !opts.Reflow && opts.Previous.Presentation == "whole-words"
 	base := designDefaults(doc, preserveWords)
@@ -640,6 +653,9 @@ func DesignViewDocument(r DesignResult, projection string) *model.Document {
 	}
 	if projection != "" {
 		cv.Projection = projection
+	}
+	if cv.Projection == "top" && r.State.Presentation == layout.ReadingPresentation {
+		model.UseReadingPlan(&cv)
 	}
 	doc.Canvas = &cv
 	return doc

@@ -47,6 +47,35 @@ to invent or remove architecture. `--width` overrides the budget. Studio and the
 [locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
 
+## Hand off a diagram someone else can edit
+
+[Try the editable review examples](/guides/share-a-diagram). Trace the return from a test run and switch views without losing the selected connection.
+
+For an automatically placed isometric diagram, try a reading layout at the width your readers will see.
+
+```sh
+isotopo design --readable --width 960 architecture.yaml preview
+isotopo serve preview/project.isotopo.json
+```
+
+Check the arrows and captions in Studio. Save the project, then open the filename menu and choose **Check and export revision**. Studio writes a sibling folder ending in `.exports`. You can also publish a local revision from the command line.
+
+```sh
+isotopo design --deliver preview/project.isotopo.json releases
+```
+
+Open `releases/current.json` to find the latest successful directory. Share that directory together. `read.html` lets a reader follow a connection at full size on a phone. Copy `project.isotopo.json` to your working folder before editing so the exported revision stays intact. A blocked export leaves the previous directory and pointer in place.
+
+Choose **Recompose for reading** in Studio to try this layout on a copy. Undo restores the previous composition. For a new diagram without a specified width or purpose, `--readable` uses 960 px up to 14 parts and 1600 px above that. Explicit icons win. Set `icon: ""` on a part to leave its face clear.
+
+In `read.html`, select a connection and step from its source to its destination. When each directed link has a matching plan route, **Plan** switches views without losing your selection. Press Escape to return to the overview. Keep `plan.svg` and `topology.svg` beside the reader when sharing offline.
+
+For a design review, add `--review-title "Order processing" --review-summary "Trace the handoff to inventory."` to the delivery command. The separate `review.svg` includes a key for labeled dashed connections present in the drawing. The plain SVG stays unchanged. In MCP, use `review_title` and `review_summary`.
+
+For a review against an agreed inventory, add `--expect-graph expected.json`. Use the `graph` object in a previous manifest as the format reference. Check the intended change independently. Each node has an ID, parent if grouped, label, shape and optional resolved icon URI. Each edge keeps both endpoints including ports, its label and arrow. Duplicate links count separately. Without that file the check covers the submitted source and drawing only. Inspect the result at the target width, especially after changing fonts.
+
+In MCP use `iso_design` with `readable: true` for the preview, then send the same source and returned `previous` state with `deliver: true` and optional `expected_graph`. The reading layout supports nested groups, up to 32 parts including groups and 48 links. For a project with a previous layout, preview `--reflow` in a separate folder. Keep the original workflow for manual placements and locked layouts.
+
 ## Design a grouped Data + AI system
 
 The example below keeps all 18 components and 20 relationships: event ingestion,

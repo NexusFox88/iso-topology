@@ -1123,6 +1123,88 @@
           "docs/assets/solutions/store-pilot-plan.png"
         ]
       }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/answer-review-zh.isotopo.json",
+      "svg": "docs/assets/reading/answer-review-zh.svg",
+      "png": [
+        "docs/assets/reading/answer-review-zh.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/reading/answer-review-zh-plan.svg",
+        "png": [
+          "docs/assets/reading/answer-review-zh-plan.png"
+        ]
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/answer-review.isotopo.json",
+      "svg": "docs/assets/reading/answer-review.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/answer-review-plan.svg",
+        "png": []
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/coding-agent.isotopo.json",
+      "svg": "docs/assets/reading/coding-agent.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/coding-agent-plan.svg",
+        "png": []
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/knowledge-base-zh.isotopo.json",
+      "svg": "docs/assets/reading/knowledge-base-zh.svg",
+      "png": [
+        "docs/assets/reading/knowledge-base-zh.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/reading/knowledge-base-zh-plan.svg",
+        "png": [
+          "docs/assets/reading/knowledge-base-zh-plan.png"
+        ]
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/knowledge-base.isotopo.json",
+      "svg": "docs/assets/reading/knowledge-base.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/knowledge-base-plan.svg",
+        "png": []
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/orders-zh.isotopo.json",
+      "svg": "docs/assets/reading/orders-zh.svg",
+      "png": [
+        "docs/assets/reading/orders-zh.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/reading/orders-zh-plan.svg",
+        "png": [
+          "docs/assets/reading/orders-zh-plan.png"
+        ]
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/orders.isotopo.json",
+      "svg": "docs/assets/reading/orders.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/orders-plan.svg",
+        "png": []
+      }
     }
   ],
   "excluded": {

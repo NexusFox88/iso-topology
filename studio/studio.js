@@ -28,7 +28,7 @@ async function studioFetch(url,init={}){
  if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return studioRequest(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
  const current=()=>revision===designRevision&&srcEl.value===source&&stateKey()===state;
- const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{...init.headers,'Content-Type':'application/json'}};
+ const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,readable:!!init.readable,purpose:init.purpose}),headers:{...init.headers,'Content-Type':'application/json'}};
  delete options.appearance;
  const response=await studioRequest(url,options),decode=response.json.bind(response);
  if(!response.ok&&current()){
@@ -115,7 +115,7 @@ const I18N={
     nodes:"Nodes", issues:"Issues", no_issues:"No issues in the current render.", properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
     canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
     guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
-    try_copy:"Try edits on a copy", save_copy:"Save a new project…", compare_project:"Compare versions…", exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
+    readable_project:"Recompose for reading", deliver_project:"Check and export revision", delivery_wait:"Checking saved project…", delivery_stale:"Save your changes before exporting.", delivery_error:"Export blocked", try_copy:"Try edits on a copy", save_copy:"Save a new project…", compare_project:"Compare versions…", exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
     brand_sub:"isometric diagrams as code", save_policy:"Auto-saved to file", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
@@ -161,7 +161,7 @@ const I18N={
     nodes:"节点", issues:"问题", no_issues:"当前图形未发现问题。", properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
     canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
     guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
-    try_copy:"从副本试改", save_copy:"另存为新工程…", compare_project:"比较两个版本…", exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
+    readable_project:"按阅读宽度重新构图", deliver_project:"检查并导出版本", delivery_wait:"正在核对已保存的工程…", delivery_stale:"请先保存当前改动，再导出。", delivery_error:"无法导出", try_copy:"从副本试改", save_copy:"另存为新工程…", compare_project:"比较两个版本…", exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
     brand_sub:"代码即等距架构图", save_policy:"已自动保存到文件", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
@@ -2667,7 +2667,7 @@ async function setView(mode){
   updateViewControls();
   if(serverOK)await rerender();
 }
-async function rerender(reflow=false,purpose=""){
+async function rerender(reflow=false,purpose="",readable=false){
   reflow=reflow===true;
   if(!serverOK) return;
   cancelSegmentDrag();
@@ -2675,7 +2675,7 @@ async function rerender(reflow=false,purpose=""){
   renderBtn.textContent=L('rendering');
   setStatus('',L('rendering'),'');
   try{
-    const r=await studioFetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source,reflow,purpose});
+    const r=await studioFetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source,reflow,purpose,readable});
     const data=await r.json();
     if(version!==renderVersion||source!==srcEl.value||projection!==VIEWMODE)return;
     showIssues(data.issues||[]);
@@ -2728,6 +2728,12 @@ function showIssues(list){
     row.append(actions);el.append(row);
   }
 }
+// A full source replacement is one project edit. The browser only
+// remembers the text, whereas Studio history also restores the layout.
+srcEl.addEventListener('beforeinput',e=>{
+  if(DESIGN_MODE && designIsCurrent() && srcEl.selectionStart===0 && srcEl.selectionEnd===srcEl.value.length &&
+     ['insertFromPaste','insertReplacementText','insertText'].includes(e.inputType)) pushUndo();
+});
 srcEl.addEventListener('input',()=>{
   designRevision++;
   cancelSegmentDrag();
@@ -2751,6 +2757,40 @@ document.getElementById('keep-draft').onclick=async()=>{
 let syncing = false, lastTypeTime = 0;
 function fileDetached() {
   return copySession || document.querySelector('#revision-review[open],#bundle-preview[open],#motion-editor[open]');
+}
+// Bind the action to the saved project, never to an outdated preview.
+const deliveryButton=document.getElementById("deliver-project");
+if (DESIGN_MODE && /^https?:$/.test(location.protocol) && document.querySelector('meta[name="isotopo-file"]') && deliveryButton) {
+ const status=document.getElementById("delivery-status");
+ const compose=document.getElementById("readable-project");
+ if(compose){
+  compose.hidden=false;
+  compose.addEventListener("click",async()=>{
+   compose.disabled=true;
+   try{await rerender(true,"",true)}finally{compose.disabled=false}
+  });
+ }
+ deliveryButton.hidden=false;
+ deliveryButton.addEventListener("click",async()=>{
+  const snapshot=designRevision, tag=fileBinding.baseline.tag;
+  const current=()=>snapshot===designRevision && tag===fileBinding.baseline.tag && !fileDetached() && !fileBinding.dirty && !fileBinding.conflict && designIsCurrent() && !selectionSession?.pending();
+  status.hidden=false;
+  if(!tag||!current()){status.textContent=L('delivery_stale');return;}
+  deliveryButton.disabled=true;
+  status.textContent=L('delivery_wait');
+  try {
+   const response=await studioRequest('/api/project-delivery',{method:'POST',headers:{'If-Match':tag}});
+   if(!response.ok)throw new Error(await response.text());
+   const data=await response.json();
+   if(current())status.textContent=(UILANG==='zh'?`已导出 · ${data.parts} 个部件 · ${data.edges} 条连线`:`Exported · ${data.parts} parts · ${data.edges} links`)+'\n'+data.directory;
+  } catch (e) {
+   if(current())status.textContent=L('delivery_error')+' · '+e.message;
+  } finally {
+   if(!current())status.textContent=L('delivery_stale');
+   deliveryButton.disabled=false;
+  }
+ });
+ document.getElementById('file-menu').addEventListener('toggle',e=>{if(!e.target.open)status.hidden=true;});
 }
 function syncTick() { return syncFile(false); }
 function overwriteFile() { return syncFile(true); }

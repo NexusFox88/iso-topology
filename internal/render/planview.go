@@ -168,6 +168,14 @@ func drawPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport
 			emitPlanLabel(&sb, texts[i], r.TextColor, fonts)
 			return
 		}
+		if p.reading {
+			if r.Container {
+				fmt.Fprintf(&sb, `<text x="%.2f" y="%.2f" font-size="18" font-weight="600" fill="%s">%s</text>`, tx(routing.ReadingTitleX(r, edges)), py+25, svgdoc.PlanEsc(r.TextColor), svgdoc.PlanEsc(r.Label))
+			} else {
+				fmt.Fprintf(&sb, `<text x="%.2f" y="%.2f" font-size="%.2f" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="%s">%s</text>`, readingCoordinate(px+r.W/2), readingCoordinate(py+(r.D+reserve)/2), texts[i].Record.FontSize, svgdoc.PlanEsc(r.TextColor), svgdoc.PlanEsc(r.Label))
+			}
+			return
+		}
 		if r.Container {
 			// lane label hugs the top-left, inside the child-free padding strip.
 			fmt.Fprintf(&sb,
@@ -235,8 +243,16 @@ func drawPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport
 	if failed {
 		return ""
 	}
-	for _, p := range content.Pills {
-		emitPlanLegacyPill(&sb, p)
+	for _, pill := range content.Pills {
+		// Expose the owning edge just as measured captions do. Readers and
+		// visibility checks can then distinguish its own backing from an obstruction.
+		if p.reading {
+			fmt.Fprintf(&sb, `<g data-connector-label="%d">`, pill.Index)
+		}
+		emitPlanLegacyPill(&sb, pill)
+		if p.reading {
+			sb.WriteString("</g>")
+		}
 	}
 	measuredBounds := content.Bounds
 	var measuredRecords []routing.ConnectorLabelRecord

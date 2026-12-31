@@ -37,6 +37,10 @@ main:active{cursor:grabbing}section,section svg,img{position:absolute;inset:0;wi
 :host([wires]) footer{display:none}.wire-hit{fill:none;stroke:transparent;stroke-linecap:round;stroke-width:16px;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
 .wire-hit:hover,.wire-hit.active{stroke:#1068c626;stroke-width:11px}
 .wire-hit.active{stroke:#155fa931}@media(pointer:coarse){.wire-hit{stroke-width:24px}}
+:host([follow]) :is(button,select){min-width:44px;min-height:44px}
+:host([follow]) select{flex:1 1 160px;max-width:none}
+:host([follow]) .wire-hit.active{stroke:var(--iso-trace,#388cff80);stroke-width:6px}
+@container(max-width:540px){:host([follow]) select{flex-basis:100%}}
 polygon:hover{fill:#0b78cd17}
 polygon{fill:transparent;pointer-events:all;cursor:pointer}
 svg rect{fill:#216aa609;stroke:var(--iso-focus,#075dab);vector-effect:non-scaling-stroke;stroke-width:1.5;pointer-events:none}
@@ -160,6 +164,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
             new CustomEvent('nodemove', { detail: { id: d.node, dwx: d.move[0], dwy: d.move[1] } }),
           )
         } else if (!d.moved && d.wire !== undefined) {
+          if (this.hasAttribute('follow')) this.followConnection(Number(d.wire))
           this.dispatchEvent(new CustomEvent('wireselect', { detail: { index: Number(d.wire) } }))
         } else if (!d.moved) {
           this.select(d.node ?? '')
@@ -227,7 +232,37 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       } else this.scale = Math.min(8, Math.max(0.4, this.scale * (n > 0 ? 1.3 : 1 / 1.3)))
       this.transform()
     }
+    followConnection(index) {
+      const list = this.el('.connections')
+      if (!list) return
+      const path = [...this.shadowRoot.querySelectorAll('.wire-hit')].find(
+        (p) => p.dataset.wire === String(index),
+      )
+      const link = this.result?.connections?.find((e) => e.index === index)
+      const original = this.savedViewport ?? this.viewport
+      this.select('')
+      if (!path || !link) {
+        this.viewport = original
+        return
+      }
+      this.savedViewport = original
+      this.traced = link
+      path.classList.add('active')
+      list.value = String(index)
+      this.el('[role=status]').textContent = list.selectedOptions[0]?.textContent ?? ''
+      this.zoom(0)
+      const r = path.getBoundingClientRect(), a = this.el('main').getBoundingClientRect()
+      this.scale = Math.max(1, Math.min(3, a.width / (r.width + 90), a.height / (r.height + 90)))
+      this.x = (a.left + a.width / 2 - r.left - r.width / 2) * this.scale
+      this.y = (a.top + a.height / 2 - r.top - r.height / 2) * this.scale
+      this.transform()
+    }
     select(id, focus = false) {
+      if (this.traced) {
+        this.traced = this.savedViewport = null
+        this.el('.wire-hit.active')?.classList.remove('active')
+        if (this.el('.connections')) this.el('.connections').value = ''
+      }
       const model = this.result?.model ?? []
       if (!this.result) return
       const node = model.find((n) => n.id === id)
@@ -301,7 +336,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       svg.replaceChildren()
       // Hit test the actual routed centerline behind device faces. Only copy
       // path coordinates, never source markup or arbitrary SVG attributes.
-      if (this.hasAttribute('wires')) {
+      if (this.hasAttribute('wires') || this.hasAttribute('follow')) {
         for (const [tag, index] of result.svg.matchAll(
           /<path [^>]*data-connector="(\d+)"[^>]*>/g,
         )) {
@@ -335,8 +370,33 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           (id) => new Option(result.labels?.[id] ? result.labels[id] + ' · ' + id : id, id),
         ),
       )
+      const previous = this.traced
+      const saved = this.savedViewport
+      if (this.hasAttribute('follow')) {
+        const list = this.el('.connections') ?? document.createElement('select')
+        list.className = 'connections'
+        list.setAttribute('aria-label', 'Follow a connection')
+        list.onchange = () => this.followConnection(list.value === '' ? null : Number(list.value))
+        const options = [new Option('Follow a connection', '')]
+        const visible = new Set([...svg.querySelectorAll('.wire-hit')].map((p) => Number(p.dataset.wire)))
+        const label = (id) => result.labels?.[id] ?? id
+        for (const e of result.connections ?? []) {
+          if (!visible.has(e.index)) continue
+          const pair = label(e.from) + ' → ' + label(e.to)
+          options.push(new Option(pair + (e.label ? ' · ' + e.label : ''), e.index))
+        }
+        list.replaceChildren(...options)
+        list.hidden = options.length === 1
+        if (!list.parentNode) this.el('select').after(list)
+      } else this.el('.connections')?.remove()
       this.zoom(0)
       this.select(this.selected, !!this.selected && !this.hasAttribute('wires'))
+      if (previous && result.connections?.some((e) =>
+        ['index', 'from', 'to', 'fromRef', 'toRef', 'label'].every((k) => e[k] === previous[k])
+      )) {
+        this.savedViewport = saved
+        this.followConnection(previous.index)
+      }
       this.dispatchEvent(new CustomEvent('rendered', { detail: { view, nodes: result.nodes } }))
     }
     idle(message, button = 'Retry') {
@@ -379,6 +439,8 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       if (reset) {
         this.cache = new Map()
         this.input = null
+        this.traced = this.savedViewport = null
+        this.el('.connections')?.remove()
         this.result = undefined
         this.release()
         this.el('select').replaceChildren(new Option('Find a device', ''))

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "theme:\n  use: clean-light\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: client\n      shape: rectangle\n      label: 用户端（Web / 小程序）\n    - id: online\n      shape: group\n      label: 在线问答\n      parts:\n      - id: gateway\n        shape: rectangle\n        label: API 网关\n      - id: qa\n        shape: rectangle\n        label: 问答服务\n      - id: llm\n        shape: rectangle\n        label: 大模型\n      - id: retrieval\n        shape: rectangle\n        label: 向量检索\n      layout:\n        mode: row\n    - id: data\n      shape: group\n      label: 数据层\n      parts:\n      - id: vectordb\n        shape: cylinder\n        label: 向量库\n      - id: dashboard\n        shape: rectangle\n        label: 分析看板\n      layout:\n        mode: row\n    - id: ingest\n      shape: group\n      label: 文档摄取\n      parts:\n      - id: upload\n        shape: rectangle\n        label: 文档上传\n      - id: parse\n        shape: rectangle\n        label: 解析分块\n      - id: embed\n        shape: rectangle\n        label: 向量化\n      layout:\n        mode: row\n    connectors:\n    - from: client\n      to: gateway\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: HTTPS\n    - from: gateway\n      to: qa\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: qa\n      to: retrieval\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: 检索\n    - from: qa\n      to: llm\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: 生成（附引用）\n    - from: upload\n      to: parse\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: parse\n      to: embed\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: embed\n      to: vectordb\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: 写入\n    - from: retrieval\n      to: vectordb\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: 读取\n    - from: qa\n      to: dashboard\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: 日志\n    layout:\n      mode: auto\n      padding: 0.8\n",
+  "layout_state": {
+    "presentation": "reading-v2",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "client": {
+        "x": 693,
+        "y": 70,
+        "z": 0,
+        "w": 224,
+        "d": 182,
+        "h": 24
+      },
+      "data": {
+        "x": 337,
+        "y": 648,
+        "z": 0,
+        "w": 614,
+        "d": 300,
+        "h": 12
+      },
+      "data/dashboard": {
+        "x": 58,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "data/vectordb": {
+        "x": 353,
+        "y": 22,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "ingest": {
+        "x": 337,
+        "y": 970,
+        "z": 0,
+        "w": 936,
+        "d": 300,
+        "h": 12
+      },
+      "ingest/embed": {
+        "x": 702,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "ingest/parse": {
+        "x": 380,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "ingest/upload": {
+        "x": 58,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "online": {
+        "x": 15,
+        "y": 326,
+        "z": 0,
+        "w": 1258,
+        "d": 300,
+        "h": 12
+      },
+      "online/gateway": {
+        "x": 58,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "online/llm": {
+        "x": 1024,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "online/qa": {
+        "x": 373,
+        "y": 59,
+        "z": 0,
+        "w": 190,
+        "d": 156,
+        "h": 24
+      },
+      "online/retrieval": {
+        "x": 702,
+        "y": 59,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      }
+    }
+  }
+}
