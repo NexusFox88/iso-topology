@@ -1,7 +1,7 @@
 {
   "version": 1,
   "format": "yaml",
-  "source": "theme: {use: clean-light}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: upload, shape: rectangle, label: 图片上传}\n      - {id: gateway, shape: rectangle, label: API 网关}\n      - {id: review, shape: rectangle, label: 内容审核}\n      - {id: store, shape: cylinder, label: 对象存储}\n      - {id: audit, shape: cylinder, label: 审核日志}\n      - {id: cdn, shape: rectangle, label: CDN}\n    connectors:\n      - {from: upload, to: gateway}\n      - {from: gateway, to: review}\n      - {from: review, to: audit}\n      - {from: cdn, to: store}\n      - { from: review, to: store, routing: orthogonal }\n",
+  "source": "theme: {use: clean-light}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: upload, shape: rectangle, label: 图片上传}\n      - {id: gateway, shape: rectangle, label: API 网关}\n      - {id: review, shape: rectangle, label: 内容审核}\n      - {id: store, shape: cylinder, label: 对象存储}\n      - {id: audit, shape: cylinder, label: 审核日志}\n      - {id: cdn, shape: rectangle, label: CDN}\n    connectors:\n      - {from: upload, to: gateway, arrow: triangle}\n      - {from: gateway, to: review, arrow: triangle}\n      - {from: review, to: audit, arrow: triangle}\n      - {from: cdn, to: store, arrow: triangle}\n      - { from: review, to: store, routing: orthogonal, arrow: triangle }\n",
   "layout_state": {
     "routes": {
       "28c8c52a1211b568899931f327af62dcaab93d6cbb21cefd369ba33c27f388c2-0": {

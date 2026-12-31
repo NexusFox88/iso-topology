@@ -49,7 +49,10 @@ func TestBriefRestoresWithoutEditingOriginal(t *testing.T) {
 	if e != nil || len(check.Repaired) != 1 || !bytes.HasPrefix(out, []byte(chain)) || len(doc.Scene().Connectors) != 1 {
 		t.Fatal(string(out), e)
 	}
-	next, _ := iso.ParseYAML(out)
+	next, err := iso.ParseYAML(out)
+	if err != nil || len(next.Scene().Connectors) != 2 || next.Scene().Connectors[1].Arrow != "triangle" {
+		t.Fatalf("restored link lost its direction: %s (%v)", out, err)
+	}
 	again, twice, e := c.Candidate("yaml", out, next, nil, true)
 	if e != nil || !bytes.Equal(out, again) || len(twice.Repaired) != 0 {
 		t.Fatal(e)

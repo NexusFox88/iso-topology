@@ -46,7 +46,9 @@ func RestoreRequiredEdges(src []byte, q diagnostics.Requirements, allowed map[in
 		if !allowed[i] || locked[model.EdgeEndpointBase(a)] || locked[model.EdgeEndpointBase(b)] {
 			return src, nil, fmt.Errorf("missing_edge edges[%d] %s → %s: no unique repair authority or endpoint locked", i, a, b)
 		}
-		out, err = ApplyOpText("yaml", out, EditOp{Kind: "add-edge", Fields: map[string]string{"from": a, "to": b}})
+		// A required direct link has a direction. Keep it explicit so both
+		// projections show the target even when the theme omits arrows.
+		out, err = ApplyOpText("yaml", out, EditOp{Kind: "add-edge", Fields: map[string]string{"from": a, "to": b, "arrow": "triangle"}})
 		if err != nil {
 			return src, nil, err
 		}

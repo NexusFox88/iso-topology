@@ -1513,5 +1513,39 @@
       "docs/assets/reading/telemetry-zh-plan.svg": "e25c202e03bd24a11556963b07966b7c5dd313d079902d1ad7c33a505865fcc8"
     },
     "connectors": 9
+  },
+  {
+    "source": "docs/assets/reading/uploads.isotopo.json",
+    "source_sha256": "8776dc72a5720bdac7bc83b7dd3a263a94a5cdc61d8c9ee23047858e3c026eba",
+    "files_sha256": {
+      "docs/assets/reading/uploads.svg": "4b05d93ee4d4171961f9f31179f9be9483e27c8e688d65001c16b2eecea206f7"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/reading/uploads.isotopo.json",
+    "source_sha256": "8776dc72a5720bdac7bc83b7dd3a263a94a5cdc61d8c9ee23047858e3c026eba",
+    "files_sha256": {
+      "docs/assets/reading/uploads-plan.svg": "4647695c784e3e24027bb60f1d0379bd7f27513980403d75ce4a3df2757096ae"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/reading/uploads-zh.isotopo.json",
+    "source_sha256": "08ff837a79280da8dbb88cdfbb92b632054d33fe8a3825a498cb84c01b3ea5f9",
+    "files_sha256": {
+      "docs/assets/reading/uploads-zh.png": "abe43382a20967f514428a6218bf4d6688226fac5848f927cf1c2a03cce48518",
+      "docs/assets/reading/uploads-zh.svg": "27a7d9b11f8a91fc0a4fae539377f651cfe21d56353603f9907e16511c434684"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/reading/uploads-zh.isotopo.json",
+    "source_sha256": "08ff837a79280da8dbb88cdfbb92b632054d33fe8a3825a498cb84c01b3ea5f9",
+    "files_sha256": {
+      "docs/assets/reading/uploads-zh-plan.png": "30ee9898a83961347fdd191d064550296695667607d4a3695717d73f7f45675e",
+      "docs/assets/reading/uploads-zh-plan.svg": "10bc9d0464ffe1aece4b5e3b0546237022827de22d0a87072b499a9193153886"
+    },
+    "connectors": 5
   }
 ]

@@ -8,7 +8,7 @@ New configurations share usage statistics by default. Set `ISOTOPO_TELEMETRY=0` 
 To draw in your editor, [install the VS Code extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [make your first connection](/integrations/vscode), or [open a project in Cursor](/integrations/cursor). The extension includes its renderer. The steps below set up terminal and agent workflows.
 
 {/* distribution:start */}
-## Install the stable release — v0.35.0
+## Install the stable release — v0.36.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -81,7 +81,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.35.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.35.0).
+[Download v0.36.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.36.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}

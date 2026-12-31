@@ -10,7 +10,7 @@ nodes:
       - {id: audit, shape: cylinder, label: Audit log}
       - {id: cdn, shape: rectangle, label: CDN}
     connectors:
-      - {from: upload, to: gateway}
-      - {from: gateway, to: review}
-      - {from: review, to: audit}
-      - {from: cdn, to: store}
+      - {from: upload, to: gateway, arrow: triangle}
+      - {from: gateway, to: review, arrow: triangle}
+      - {from: review, to: audit, arrow: triangle}
+      - {from: cdn, to: store, arrow: triangle}
