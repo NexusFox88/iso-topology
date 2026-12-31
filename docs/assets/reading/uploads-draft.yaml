@@ -1,0 +1,16 @@
+theme: {use: clean-light}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: upload, shape: rectangle, label: Upload}
+      - {id: gateway, shape: rectangle, label: API gateway}
+      - {id: review, shape: rectangle, label: Image review}
+      - {id: store, shape: cylinder, label: Object store}
+      - {id: audit, shape: cylinder, label: Audit log}
+      - {id: cdn, shape: rectangle, label: CDN}
+    connectors:
+      - {from: upload, to: gateway}
+      - {from: gateway, to: review}
+      - {from: review, to: audit}
+      - {from: cdn, to: store}

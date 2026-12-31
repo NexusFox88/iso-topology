@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "theme: {use: clean-light}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: upload, shape: rectangle, label: Upload}\n      - {id: gateway, shape: rectangle, label: API gateway}\n      - {id: review, shape: rectangle, label: Image review}\n      - {id: store, shape: cylinder, label: Object store}\n      - {id: audit, shape: cylinder, label: Audit log}\n      - {id: cdn, shape: rectangle, label: CDN}\n    connectors:\n      - {from: upload, to: gateway}\n      - {from: gateway, to: review}\n      - {from: review, to: audit}\n      - {from: cdn, to: store}\n      - { from: review, to: store, routing: orthogonal }\n",
+  "layout_state": {
+    "routes": {
+      "28c8c52a1211b568899931f327af62dcaab93d6cbb21cefd369ba33c27f388c2-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "cdn",
+        "to": "store",
+        "projection": "iso",
+        "source_anchor": "cdn",
+        "target_anchor": "store",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            151,
+            486,
+            0
+          ],
+          [
+            151,
+            812,
+            0
+          ]
+        ]
+      },
+      "3ee7cebf30549dfcdf2e97454851f7840f516f35577c335954a1e8ce7bd9c024-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "gateway",
+        "to": "review",
+        "projection": "iso",
+        "source_anchor": "gateway",
+        "target_anchor": "review",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            486,
+            0
+          ],
+          [
+            486,
+            773,
+            0
+          ]
+        ]
+      },
+      "7efa151301e3edd51ec6fb02d56606441fd28767f540062fd0392cfbdc90bff2-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "review",
+        "to": "audit",
+        "projection": "iso",
+        "source_anchor": "review",
+        "target_anchor": "audit",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            815,
+            0
+          ],
+          [
+            812,
+            815,
+            0
+          ]
+        ]
+      },
+      "96aa26842a168fb1296a219b25bf607b916da01ff756f0f33e68b29974cbaabe-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "upload",
+        "to": "gateway",
+        "projection": "iso",
+        "source_anchor": "upload",
+        "target_anchor": "gateway",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            154,
+            0
+          ],
+          [
+            486,
+            441,
+            0
+          ]
+        ]
+      },
+      "c706990448a29c4947d7937fd2be8ae9e4ecf4bd9d0ca16fb47fb7a9600a666d-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "review",
+        "to": "store",
+        "projection": "iso",
+        "source_anchor": "review",
+        "target_anchor": "store",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            845,
+            0
+          ],
+          [
+            148,
+            845,
+            0
+          ]
+        ]
+      }
+    },
+    "presentation": "reading-v3",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "audit": {
+        "x": 715,
+        "y": 715,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "cdn": {
+        "x": 78,
+        "y": 420,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "gateway": {
+        "x": 373,
+        "y": 389,
+        "z": 0,
+        "w": 250,
+        "d": 218,
+        "h": 24
+      },
+      "review": {
+        "x": 370,
+        "y": 721,
+        "z": 0,
+        "w": 256,
+        "d": 218,
+        "h": 24
+      },
+      "store": {
+        "x": 51,
+        "y": 715,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "upload": {
+        "x": 410,
+        "y": 88,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      }
+    }
+  },
+  "requirements": {
+    "version": 1,
+    "graph": {
+      "nodes": [
+        {
+          "id": "upload",
+          "label": "Upload"
+        },
+        {
+          "id": "gateway",
+          "label": "API gateway"
+        },
+        {
+          "id": "review",
+          "label": "Image review"
+        },
+        {
+          "id": "store",
+          "label": "Object store"
+        },
+        {
+          "id": "audit",
+          "label": "Audit log"
+        },
+        {
+          "id": "cdn",
+          "label": "CDN"
+        }
+      ],
+      "edges": [
+        {
+          "from": "upload",
+          "to": "gateway"
+        },
+        {
+          "from": "gateway",
+          "to": "review"
+        },
+        {
+          "from": "review",
+          "to": "store"
+        },
+        {
+          "from": "review",
+          "to": "audit"
+        },
+        {
+          "from": "cdn",
+          "to": "store"
+        }
+      ]
+    },
+    "history": "new",
+    "inherited": 0,
+    "evidence": {
+      "bytes": 106,
+      "inventory_before_sha256": "88414ceff349d55987c17a6f95b06005929ac7a4ec4ae1d8dbdf62ea817ba2a8",
+      "clauses": [
+        {
+          "start": 0,
+          "end": 56,
+          "sha256": "aefc039ed0925e5bfda644b3f0e525060d00e56e7179c441722829aa98e45204",
+          "roles": [
+            "upload",
+            "gateway",
+            "review",
+            "store"
+          ]
+        },
+        {
+          "start": 57,
+          "end": 84,
+          "sha256": "a91c4acd27bfc116665ec7b14f9ac03521dbc65a715dcea7a6462cad56c18b1c",
+          "roles": [
+            "review",
+            "audit"
+          ]
+        },
+        {
+          "start": 85,
+          "end": 106,
+          "sha256": "bc20db9ddbe7f3595f970f0b25d8bec94b2e52b604c58759eae0426d9829208c",
+          "roles": [
+            "cdn",
+            "store"
+          ]
+        }
+      ],
+      "sha256": "c9658d9d99b9a2e7bf085bea56906b354a40c5c5e7e6acb51de89a538cfec809",
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "sha256": "29a973bfe7978538da667ed671043a8f1fd1a6411aad30c5c24ee8597ce233e7",
+          "from": "upload",
+          "to": "gateway",
+          "edge": 0
+        },
+        {
+          "start": 11,
+          "end": 39,
+          "sha256": "229721013c16fa76f24685deeffb8ee5dd49b66d23abbc395340e358270ade5d",
+          "from": "gateway",
+          "to": "review",
+          "edge": 1
+        },
+        {
+          "start": 27,
+          "end": 56,
+          "sha256": "345095624a1a29bc3e0fc549b303b384d1ff80f85a942afff9e9a43357fb0cca",
+          "from": "review",
+          "to": "store",
+          "edge": 2
+        },
+        {
+          "start": 58,
+          "end": 84,
+          "sha256": "ca21b1479c457303f597c4936d2fc21b430c9da3733bc81f7aafb8defb09764f",
+          "from": "review",
+          "to": "audit",
+          "edge": 3
+        },
+        {
+          "start": 86,
+          "end": 106,
+          "sha256": "4f489e1076bfec8db9f7efe04abadad0cf8b8a10a0076ad0335d4e28defe21af",
+          "from": "cdn",
+          "to": "store",
+          "edge": 4
+        }
+      ]
+    },
+    "digest": "0e08b93bad9c0e418f93fe2763e8fac68caee1e22df7e9d06d45b85e69cc8178"
+  }
+}

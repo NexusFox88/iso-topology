@@ -29,6 +29,49 @@ Use the **1×** button to cycle between 1×, 1.5× and 2×. With focus on the di
 
 Send the whole revision folder so the reader can load both SVGs. To make a change, open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
 
+## Find a missing connection before sharing
+
+An upload reaches image review and leaves an audit record. Why can’t the CDN retrieve the image? In the [draft](/assets/reading/uploads-draft.yaml), the review service never writes to the object store. Rendering the draft faithfully would still leave that step out.
+
+![The repaired diagram shows two outputs from Image review, one to the audit log and one to the object store. The CDN reads from the store.](/assets/reading/uploads.svg)
+
+[Edit the corrected project](/assets/reading/uploads.isotopo.json) · [Plan view](/assets/reading/uploads-plan.svg) · [Original request and inventory](/assets/reading/uploads-requirements.yaml)
+
+Choose one language and download its two files to an empty folder. Freeze the inventory separately so you can check a drawing against the request that prompted it.
+
+**English labels**
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-requirements.yaml -o requirements.yaml
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-draft.yaml -o draft.yaml
+```
+
+**Chinese labels**
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-zh-requirements.yaml -o requirements.yaml
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-zh-draft.yaml -o draft.yaml
+```
+
+After downloading one pair, run both commands in that folder.
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json draft.yaml handoff
+```
+
+The last command should stop with `missing_edge` for `review → store`. Check that hop in `requirements.yaml`. The brief explicitly puts the object store after image review, so you can authorize the repair.
+
+```sh
+isotopo design --deliver --requirements contract.json --repair-missing draft.yaml handoff
+```
+
+Look for **5/5 direct links** and **1 restored**. Open `read.html` in the printed revision folder and select **Image review → Object store**. Switch to **Plan** and check that the audit link still has its own destination. The original `draft.yaml` stays unchanged.
+
+For a teammate who wants to edit, copy `project.isotopo.json` out of the revision and open it with `isotopo serve project.isotopo.json`. In Studio, open the **5/5** check to see the required links. To share a static copy, keep `details.md` together with its `detail-*.svg` files.
+
+The count covers the links in the frozen inventory. If a request only says “sync with storage”, ask which component writes the data before adding an arrow. [Checking a later edit](/reference/options#check-every-hop) uses the saved project as the starting point.
+
 ## How do I tell two connections apart on a phone?
 
 Open `read.html`. The first connection shows its endpoints and direction above the diagram. Tap it for a close look or pick another connection from the list. Two calls between the same endpoints have different numbers. Numbers follow source order and carry no timing information.
@@ -109,4 +152,4 @@ For an automated handoff, point your script at `handoff/current.json`. Its `revi
 
 ### Projects with Chinese labels
 
-[Orders](/assets/reading/orders-zh.isotopo.json) · [Knowledge base](/assets/reading/knowledge-base-zh.isotopo.json) · [Answer review](/assets/reading/answer-review-zh.isotopo.json) · [Service monitoring](/assets/reading/telemetry-zh.isotopo.json)
+[Image uploads](/assets/reading/uploads-zh.isotopo.json) · [Orders](/assets/reading/orders-zh.isotopo.json) · [Knowledge base](/assets/reading/knowledge-base-zh.isotopo.json) · [Answer review](/assets/reading/answer-review-zh.isotopo.json) · [Service monitoring](/assets/reading/telemetry-zh.isotopo.json)

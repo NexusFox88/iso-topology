@@ -1229,6 +1229,30 @@
           "docs/assets/reading/telemetry-zh-plan.png"
         ]
       }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/uploads.isotopo.json",
+      "svg": "docs/assets/reading/uploads.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/uploads-plan.svg",
+        "png": []
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/uploads-zh.isotopo.json",
+      "svg": "docs/assets/reading/uploads-zh.svg",
+      "png": [
+        "docs/assets/reading/uploads-zh.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/reading/uploads-zh-plan.svg",
+        "png": [
+          "docs/assets/reading/uploads-zh-plan.png"
+        ]
+      }
     }
   ],
   "excluded": {

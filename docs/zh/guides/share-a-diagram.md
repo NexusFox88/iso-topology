@@ -29,6 +29,49 @@ isotopo design --deliver agent.isotopo.json handoff
 
 把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
 
+## 分享前查出一条漏线
+
+图片上传后有审核记录，为什么 CDN 还是读不到图片？打开[这份草稿](/assets/reading/uploads-zh-draft.yaml)，从「内容审核」沿线走，只能走到审核日志。草稿漏掉了写入对象存储这一步，按原样渲染也会漏掉它。
+
+![修复后，内容审核分别写入审核日志和对象存储，CDN 从对象存储读取图片。](/assets/reading/uploads-zh.svg)
+
+[下载修复后的可编辑工程](/assets/reading/uploads-zh.isotopo.json) · [平面图](/assets/reading/uploads-zh-plan.svg) · [原始需求和核对清单](/assets/reading/uploads-zh-requirements.yaml)
+
+在空目录里任选一种语言，下载对应的两份输入。先单独固定需求清单，再用它检查画好的图。
+
+**中文标注**
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-zh-requirements.yaml -o requirements.yaml
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-zh-draft.yaml -o draft.yaml
+```
+
+**英文标注**
+
+```sh
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-requirements.yaml -o requirements.yaml
+curl -fsSL https://iso-topology.beauty/assets/reading/uploads-draft.yaml -o draft.yaml
+```
+
+选一组下载完成后，在同一目录执行下面两条命令。
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json draft.yaml handoff
+```
+
+最后一条命令应当停下来，报 `missing_edge`，指出缺少 `review → store`。查看 `requirements.yaml`，原文明确写了「内容审核 → 对象存储」，可以授权补上这条连接。
+
+```sh
+isotopo design --deliver --requirements contract.json --repair-missing draft.yaml handoff
+```
+
+终端应显示 **5/5 direct links** 和 **1 restored**。在终端打印的版本目录打开 `read.html`，选中「内容审核 → 对象存储」，切到平面图，确认审核日志仍有独立的连线。原来的 `draft.yaml` 保持不变。
+
+同事要改图时，把 `project.isotopo.json` 复制到版本目录外，在副本旁运行 `isotopo serve project.isotopo.json`。在 Studio 点开 **5/5** 查看必需连接。只想发静态图时，把 `details.md` 和所有 `detail-*.svg` 一起发给同事。
+
+5/5 表示清单里的五条直连都能在图上找到。假如需求只写「与存储同步」，先确认谁写入数据，再决定箭头方向。后续可以[用已保存的工程核对增量修改](/zh/reference/options)。
+
 ## 手机里怎样区分同一对节点的两条线？
 
 打开 `read.html`，首屏会显示第一条连接的起点、方向和终点。点它进入详情，也可以从列表直接选另一条线。两条连接即使起终点相同，也各有编号。编号只对应源文件里的顺序，不代表执行顺序。
@@ -108,4 +151,4 @@ isotopo design --deliver --review-title "Order processing" --review-summary "Whi
 
 ### 英文标注的工程
 
-[订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json) · [服务监控](/assets/reading/telemetry.isotopo.json)
+[图片上传](/assets/reading/uploads.isotopo.json) · [订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json) · [服务监控](/assets/reading/telemetry.isotopo.json)

@@ -1,0 +1,14 @@
+brief: Upload → API gateway → Image review → Object store. Image review → Audit log. CDN → Object store
+nodes:
+  - {id: upload, label: Upload}
+  - {id: gateway, label: API gateway}
+  - {id: review, label: Image review}
+  - {id: store, label: Object store}
+  - {id: audit, label: Audit log}
+  - {id: cdn, label: CDN}
+edges:
+  - {from: upload, to: gateway}
+  - {from: gateway, to: review}
+  - {from: review, to: store}
+  - {from: review, to: audit}
+  - {from: cdn, to: store}

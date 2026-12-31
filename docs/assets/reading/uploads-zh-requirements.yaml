@@ -1,0 +1,14 @@
+brief: 图片上传 → API 网关 → 内容审核 → 对象存储。内容审核 → 审核日志。CDN → 对象存储
+nodes:
+  - {id: upload, label: 图片上传}
+  - {id: gateway, label: API 网关}
+  - {id: review, label: 内容审核}
+  - {id: store, label: 对象存储}
+  - {id: audit, label: 审核日志}
+  - {id: cdn, label: CDN}
+edges:
+  - {from: upload, to: gateway}
+  - {from: gateway, to: review}
+  - {from: review, to: store}
+  - {from: review, to: audit}
+  - {from: cdn, to: store}

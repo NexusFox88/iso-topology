@@ -1,0 +1,16 @@
+theme: {use: clean-light}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: upload, shape: rectangle, label: 图片上传}
+      - {id: gateway, shape: rectangle, label: API 网关}
+      - {id: review, shape: rectangle, label: 内容审核}
+      - {id: store, shape: cylinder, label: 对象存储}
+      - {id: audit, shape: cylinder, label: 审核日志}
+      - {id: cdn, shape: rectangle, label: CDN}
+    connectors:
+      - {from: upload, to: gateway}
+      - {from: gateway, to: review}
+      - {from: review, to: audit}
+      - {from: cdn, to: store}
