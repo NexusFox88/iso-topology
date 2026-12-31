@@ -1,0 +1,1 @@
+{"filter":"Region B","nodes":[{"id":"web","label":"Store","x":30,"y":100,"width":120,"height":48},{"id":"db","label":"Warehouse","x":1100,"y":330,"width":120,"height":48}],"edges":[{"id":"order","from":"web","to":"db","label":"","d":"M90 124 L360 124 L360 354 L1160 354"}]}

@@ -1,0 +1,4 @@
+[
+  {"edge":"charge","direction":"forward","seconds":0},
+  {"edge":"receipt","direction":"forward","seconds":0.9}
+]
