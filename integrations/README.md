@@ -16,6 +16,7 @@ Take the [office network](../docs/assets/office-network/office-network.isotopo.j
 | Review changed keys and model inputs | [Drizzle, dbt and SQLite](relations/) | Trace a composite key, follow a test to its fields or inspect a DBeaver export. |
 | Check a shared workflow before deletion | [n8n](n8n/) | Find direct and indirect callers and review unresolved references. |
 | Publish a Mermaid architecture | [Static cloud views](mermaid/) | Keep the original source and verify the sides of each rendered connection. |
+| Check both sides of a cabinet | [Rackula](rackula/) and [NetBox](netbox/) | Review U numbers, a cable move and the two recorded interface IDs. |
 | Follow one connection on a phone | [Offline diagram studies](design/) | Expand any route. Download the original project for Studio. |
 | Present a revision | [Offline handoff](export/) | Editable source, vector artwork, native shapes, slides, video and PDFs. |
 | Compare two snapshots in a notebook | [Jupyter](notebook/) | Saves a separate copy. Static PNGs travel with the notebook. |

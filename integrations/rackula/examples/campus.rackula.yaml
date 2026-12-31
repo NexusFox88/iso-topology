@@ -1,0 +1,38 @@
+version: 26.7.0
+name: Print shop
+settings: {display_mode: label, show_labels_on_images: false}
+device_types:
+  - {slug: leaf, model: Leaf, u_height: 1, colour: '#46C9AC', category: network, is_full_depth: true, interfaces: [{name: Uplink, type: 1000base-t}]}
+  - {slug: batch, model: Render, u_height: 2, colour: '#648AE7', category: server, is_full_depth: true, interfaces: [{name: NIC, type: 1000base-t}]}
+  - {slug: patch, model: Panel, u_height: 1, colour: '#FFBD64', category: patch-panel, is_full_depth: false}
+  - {slug: pdu, model: Feed, u_height: 1, colour: '#D285C7', category: power, is_full_depth: false}
+racks:
+  - id: A
+    name: Studio
+    height: 10
+    width: 19
+    depth_mm: 700
+    desc_units: false
+    form_factor: 4-post-cabinet
+    starting_unit: 1
+    position: 0
+    devices:
+      - {id: front, device_type: patch, name: Stage patch, position: 54, face: front}
+      - {id: feed, device_type: pdu, name: Stage feed, position: 54, face: rear}
+      - {id: source, device_type: leaf, name: Ingest, position: 42, face: both, ports: [{id: uplink, template_index: 0, template_name: Uplink, type: 1000base-t}]}
+      - {id: preview, device_type: batch, name: Preview, position: 12, face: both}
+  - id: B
+    name: Production
+    height: 10
+    width: 19
+    depth_mm: 1000
+    desc_units: true
+    form_factor: 4-post-cabinet
+    starting_unit: 11
+    position: 1
+    devices:
+      - {id: top, device_type: leaf, name: Data, position: 60, face: both}
+      - {id: jobs, device_type: batch, name: Render farm, position: 36, face: both, ports: [{id: jobsIn, template_index: 0, template_name: NIC, type: 1000base-t}]}
+      - {id: spare, device_type: pdu, name: Spare feed, position: 6, face: rear}
+connections:
+  - {id: line, label: Media feed, a_port_id: uplink, b_port_id: jobsIn}
