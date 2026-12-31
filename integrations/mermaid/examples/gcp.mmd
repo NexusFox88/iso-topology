@@ -1,0 +1,14 @@
+architecture-beta
+    group stream(cloud)[Event delivery]
+    group sink(cloud)[Analytics]
+    service publisher(gcp:run)[Cloud Run]
+    service topic(gcp:pubsub)[PubSub] in stream
+    junction split in stream
+    service job(gcp:dataflow)[Dataflow] in sink
+    service warehouse(gcp:bigquery)[BigQuery] in sink
+    service archive(gcp:storage)[Archive]
+    publisher:R --> L:topic
+    topic:R --> L:split
+    split:R --> L:job
+    job:B --> T:warehouse
+    split:B --> T:archive

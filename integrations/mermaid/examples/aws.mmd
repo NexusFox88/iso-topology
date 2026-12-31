@@ -1,0 +1,10 @@
+architecture-beta
+    group publicZone(cloud)[Public subnet]
+    group privateZone(cloud)[Private subnet]
+    service ingress(aws:alb)[ALB] in publicZone
+    service api(aws:ecs)[ECS service] in privateZone
+    service db(aws:rds)[RDS] in privateZone
+    service client(internet)[Client]
+    client:R --> L:ingress
+    ingress:R --> L:api
+    api:B --> T:db

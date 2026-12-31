@@ -1,0 +1,6 @@
+{
+ "aws:alb":"cloud://aws@1/alb","aws:ecs":"cloud://aws@1/ecs","aws:rds":"cloud://aws@1/rds",
+ "azure:vpn":"cloud://azure@1/vpn","azure:firewall":"cloud://azure@1/firewall","azure:web-app":"cloud://azure@1/web-app","azure:sql":"cloud://azure@1/sql",
+ "gcp:run":"cloud://gcp@1/run","gcp:pubsub":"cloud://gcp@1/pubsub","gcp:dataflow":"cloud://gcp@1/dataflow","gcp:bigquery":"cloud://gcp@1/bigquery","gcp:storage":"cloud://gcp@1/storage",
+ "internet":"iso://glyph/globe/274563","cloud":"iso://glyph/cloud/274563","database":"iso://glyph/database/274563","disk":"iso://glyph/layers/274563","server":"iso://glyph/cpu/274563"
+}

@@ -1,0 +1,13 @@
+architecture-beta
+    group hub(cloud)[Network hub]
+    group app(cloud)[App spoke]
+    group data(cloud)[Data spoke]
+    service office(internet)[Office]
+    service vpn(azure:vpn)[VPN] in hub
+    service fw(azure:firewall)[Firewall] in hub
+    service web(azure:web-app)[Web App] in app
+    service sql(azure:sql)[SQL] in data
+    office:B --> T:vpn
+    vpn:B --> T:fw
+    fw:L --> R:web
+    fw:R --> L:sql

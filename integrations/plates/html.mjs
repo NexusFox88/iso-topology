@@ -37,7 +37,7 @@ export function page({ title, intro, summary = [], pages, warnings = [], more = 
      }) => `<section id="${key}"><h2>${esc(title)}</h2><p>${esc(hint)}</p>
  <article><div><a href="${key}-${projection}.svg"><img src="${key}-${projection}.svg" alt="Enlarge ${esc(title)}. Full labels follow."></a>
  <nav><a href="${key}-top.svg">Plan SVG</a><a href="${key}-iso.svg">Isometric SVG</a><a href="${key}.isotopo.json" download>Studio project</a></nav></div>
- <ol>${rows.map((r) => `<li id="${r.id}"><b>${esc(r.tag)}</b><br><strong>${esc(r.fullFrom ?? r.from)} → ${esc(r.fullTo ?? r.to)}</strong><small>${esc(r.note)}</small></li>`).join('')}</ol></article>
+ <ol>${rows.map((r) => `<li id="${r.id}"><b>${esc(r.tag)}</b><br><strong>${esc(r.fullFrom ?? r.from)} ${r.undirected ? '—' : '→'} ${esc(r.fullTo ?? r.to)}</strong><small>${esc(r.note)}</small></li>`).join('')}</ol></article>
  <nav><a href="#start">Back to index</a></nav></section>`,
    )
    .join('')}${more}</html>`
