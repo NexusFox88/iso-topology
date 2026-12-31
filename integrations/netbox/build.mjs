@@ -17,3 +17,5 @@ await build({
 await copyFile(join(root, 'README.md'), join(out, 'README.md'))
 await copyFile(join(root, '../../LICENSE'), join(out, 'LICENSE'))
 await cp(join(root, 'example'), join(out, 'example'), { recursive: true })
+
+await cp(join(root, 'topology-views'),join(out,'topology-views'),{recursive:true})

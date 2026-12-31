@@ -4,7 +4,7 @@ const text = (value) =>
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
-export function reportPage(data, changes, views) {
+export function reportPage(data, changes, views, ticket) {
   const names = new Map([...data.devices, ...data.vlans].map((node) => [node.key, node.label]))
   const ports = new Map(data.devices.flatMap((d) => d.interfaces.map((i) => [i.id, i.name])))
   function endpoint(key, id) {
@@ -49,7 +49,11 @@ export function reportPage(data, changes, views) {
  a:hover{color:#0c3d43}figure a:first-child{display:block;cursor:zoom-in}p{margin:8px 0 16px}section{border-top:1px solid #cad4da;margin-top:28px;padding-top:22px}figure{flex:1;margin:0;min-width:0}img{width:100%;height:auto;aspect-ratio:1.68;object-fit:contain;display:block;background:#f4f6f5}section+section img{background:#f6f5fb}
  summary{cursor:pointer;font-weight:600}figcaption,details{margin-top:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #d5dce1}
  @media(max-width:720px){.views{display:block}figure{margin:20px 0}body{padding:24px 16px}table{font-size:12px;table-layout:fixed}td,th{padding:6px 3px}}
+ body{overflow-wrap:anywhere}
+ @media(prefers-color-scheme:dark){body{color:#f2f6fc;background:#131c29}a{color:#8be6d8}p,figcaption,summary{color:#c4d3e3}th,td{border-color:#34465b}}
+ @media print{body{color:#172b3a;background:white;padding:0}section{break-before:page}tr{break-inside:avoid}a{color:inherit}p,summary,figcaption{color:inherit}}
  </style><main><header><h1>${text(sites.join(', ') || 'Network')} / ${data.devices.length} devices</h1><a href="./inventory.json" download>Inventory ↓</a></header>
+ <p>${ticket ? text(ticket.label) + ' matches the requested inventory change. ' : ''}Site verification pending. <a href="./cables.drawio" download>Open the port list in draw.io ↓</a></p>
  ${changesList.length ? '<p>' + changesList.join('<br>') + '</p>' : ''}
  ${data.warnings.length ? '<details open><summary>Check source records</summary>' + data.warnings.map((n) => '<p>' + text(n) + '</p>').join('') + '</details>' : ''}
  ${section('physical', 'Physical cabling', 'Solid lines connect two recorded interface IDs. Check the port names below before moving a cable.')}

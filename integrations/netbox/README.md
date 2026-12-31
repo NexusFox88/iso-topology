@@ -56,3 +56,22 @@ only brief references. Supported role slugs are router, switch, access-switch,
 server, storage and appliance. Unresolved terminations stop this export.
 Review VLAN assignments separately in `index.html`. The physical reachability
 check cannot tell you whether the switch port is configured for the right VLAN.
+
+## Verify a physical move
+
+Use the packaged command in an empty directory with the example folder. The example creates three local copies and names the two switch ports A08 and B08.
+
+```sh
+node example/prepare.mjs work
+node import.mjs --file work/base.json before
+node import.mjs --file work/wrong.json --previous before --ticket example/c17.json wrong
+node import.mjs --file work/requested.json --previous before --ticket example/c17.json after
+```
+
+The third command should stop at B07. The last one checks both device IDs, both interface IDs, and both port names before accepting a single physical change. An unresolved record or changed VLAN blocks verification. In `after/cables.drawio` locate C17 between Leaf B / B08 (#38) and Build / eth1 (#41). Each row is one cable. Use the separate physical view for device connectivity. Print `after/index.html` and confirm the installation on site. `ticket.json` only verifies the inventory.
+
+To add port labels to the upstream XML exporter separately, see the [Topology Views patch and isolated test](topology-views/). Skip that step to use the standalone importer. Remove the output directories and importer to roll back. These examples use Apache-2.0.
+
+## 中文快速上手
+
+用 Node 22 和 iso-topology 0.32.0 运行上面的命令。第三条会拒绝 B07，第四条核对 C17 从 A08 到 B08 的变更，确认另一端和 VLAN 未变。用 draw.io 打开 `after/cables.drawio`，按设备和接口编号逐条核对。打印 `after/index.html` 后到现场确认，登记变更不代表施工已完成。删除导入器和输出目录即可回退。上游 XML 补丁单独使用。

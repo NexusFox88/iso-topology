@@ -1,0 +1,43 @@
+--- a/netbox_topology_views/views.py
++++ b/netbox_topology_views/views.py
+@@ -384,2 +384,3 @@
+     if cable is not None:
++        edge["cable_id"] = cable.pk
+         edge["href"] = cable.get_absolute_url()
+@@ -394,2 +395,5 @@
+         edge["cable_a_name"] = cable_a_name
++        for side, end in (("a", termination_a), ("b", termination_b)):
++            if end.get("interface_id") is not None:
++                edge[f"interface_{side}_id"] = end["interface_id"]
+         edge["cable_b_name"] = cable_b_name
+@@ -704,3 +708,5 @@
+                             ] = cable_ids[link.cable_id]["B"].termination.device
++                        endpoint = cable_ids[link.cable_id]["B"].termination
+                         termination_b = {
++                            "interface_id": endpoint.pk if isinstance(endpoint, Interface) else None,
+                             "termination_name": cable_ids[link.cable_id][
+@@ -723,3 +729,5 @@
+                             ] = cable_ids[link.cable_id]["A"].termination.device
++                        endpoint = cable_ids[link.cable_id]["A"].termination
+                         termination_a = {
++                            "interface_id": endpoint.pk if isinstance(endpoint, Interface) else None,
+                             "termination_name": cable_ids[link.cable_id][
+--- a/netbox_topology_views/utils.py
++++ b/netbox_topology_views/utils.py
+@@ -213,2 +213,16 @@
+         mxcell.setAttribute('style', 'rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=' + edge['color'] + ';' + dashes)
++        if edge.get('label') or edge.get('drawTerminationLabel'):
++            labels = [str(edge['label'])] if edge.get('label') else []
++            if edge.get('drawTerminationLabel'):
++                a, b = edge.get('cable_a_name'), edge.get('cable_b_name')
++                if a and b:
++                    labels.append(f"{a} — {b}")
++                for side in ('a', 'b'):
++                    key = f'interface_{side}_id'
++                    if edge.get(key) is not None:
++                        mxcell.setAttribute(key, str(edge[key]))
++            if edge.get('cable_id') is not None:
++                mxcell.setAttribute('cable_id', str(edge['cable_id']))
++            mxcell.setAttribute('style', mxcell.getAttribute('style') + 'html=0;labelBackgroundColor=#FFFFFF;')
++            mxcell.setAttribute('value', '  '.join(labels))
+         mxcell.setAttribute('edge', '1')

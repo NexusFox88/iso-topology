@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cable": 17,
+  "label": "C17",
+  "before": [{"device":2,"interface":28,"name":"A08"},{"device":4,"interface":41,"name":"eth1"}],
+  "after": [{"device":3,"interface":38,"name":"B08"},{"device":4,"interface":41,"name":"eth1"}]
+}
