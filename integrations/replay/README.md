@@ -22,3 +22,7 @@ node --test test.mjs
 - **SigNoz** — map disjoint request batches from a single time interval to service, external alias, batch ID, count and errors. Use inferredAlias for an unconfirmed peer and omit both aliases when unknown. Replace raw hostnames with approved labels before export. ISO start/end and unit `requests` are required to combine rates. The sample combines 1/10 and 0/90 into 1/100. Use your local batch IDs to return to the corresponding trace query. No console credentials are needed.
 
 Use only approved short labels and identifiers. Output retains names, IDs and timestamps, including in print. Review before sharing. Choose up to 256 records per slice. Each sheet shows the two sides of an observed relationship. A join lists its participants together. The playback interval is illustrative. No wall-clock latency is inferred. Apache-2.0.
+
+## 从记录找出哪一步出了问题
+
+使用 Node 24 和 isotopo 0.32.0。选上面一条命令执行，打开新目录里的 index.html。按时间筛选后暂停，回到原始记录核对。Hubble 丢包只画到最后一个有记录的位置。LangGraph 可以对比两次重试，Langfuse 可以追溯父观察，ADK 同名工具需要服务别名。SigNoz 示例按请求数计算错误率，100 次里有 1 次错误。先在本地脱敏，单次最多 256 条。删除结果目录即可，不需要保持服务运行。

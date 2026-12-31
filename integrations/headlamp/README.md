@@ -23,3 +23,7 @@ python3 integrations/headlamp/check.py new-demo chrome
 ```
 
 The route and check script are next to this guide. The build emits the two local modules and index.html. Apache-2.0.
+
+## 同名服务会选错集群吗？
+
+解压后在当前目录运行上面的本地服务器命令，打开 http://127.0.0.1:8888。切换北区视角，展开 Deployment 并选中 checkout，南区的视角和选中状态应保持不变。这个例子用本地快照，接入真实集群前由宿主先完成权限过滤。按 Ctrl+C 关闭示例，集成到插件后可移除路由导入并重新构建。

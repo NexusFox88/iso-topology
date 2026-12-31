@@ -39,3 +39,7 @@ node --test test.mjs
 The lint matrix requires nx-build. Its old dependency on token disappears. The full graph is available in the Mermaid source. Only literal local reuse under .github/workflows is expanded. External uses remain unresolved. Matrix axes are counted without evaluating expressions. An optional fifth argument supplies reviewed run data with run, attempt and jobs. Map each job ID explicitly to its nested path in evidence.json. Rows must match run_id, run_attempt and conclusion. See test.mjs for skipped jobs and reruns.
 
 To run in your own repo, put this folder and plates under integrations/ on the trusted base branch. Copy review.yml into .github/workflows and change ENTRY to an existing workflow basename. The example reads regular blobs from each tree with Git. It never installs packages from the proposed tree. Keep write permissions and secrets disabled. Remove DIAGRAM_SUMMARY to suppress the numeric job summary. Delete the workflow to uninstall.
+
+## 审查资源引用和作业依赖
+
+使用 Node 24 和 isotopo 0.32.0。在发布包的当前目录运行 `node cli.mjs plan examples/east.json examples/west.json change`，打开 `change/index.html`。精简样本由上面的本地 Terraform 工程生成。60 个资源里，负载均衡引用从 east 移到 west。OpenTofu 示例会保留原始 DOT，并生成可嵌入的 Mermaid。运行工作流示例后核对 nx-lint-test 只依赖 nx-build。依赖图不能证明有流量经过。只用脱敏数据，删除新建的目录即可回退。

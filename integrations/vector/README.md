@@ -25,3 +25,7 @@ python3 -B test_vector.py
 ```
 
 The checked-in original was generated from architecture.py using Python Diagrams 0.24.4 and Graphviz 16.1.3. To rebuild, pipe the trusted example's stdout to `dot -Tsvg`. Declare a unique ID on each Edge. Here charge and hold both go from Orders to Gateway. Receipt returns from Gateway. Only charge and receipt move. Each step names an exact SVG edge group, start delay in seconds and forward or reverse direction relative to the path. No name matching or script execution. Reduced motion leaves the original visible. Unknown or duplicate IDs, multiple paths per edge, active SVG and external assets are rejected.
+
+## 打印完整拓扑，或在原曲线上标记流向
+
+使用 Python 3.12、Playwright 和 Chromium。运行第一组命令，打开 wide/sheets.pdf，用附页核对跨页线路与两端的编号。输入必须包含屏幕外的对象。Hubble 只处理上面列出的扁平 SVG，不能恢复未导出的数据。第二组命令给 Python Diagrams 导出的原图加动效，核对同一对端点的 hold 保持静止。只读取明确的边 ID。保留原图，删除生成的文件即可撤销。

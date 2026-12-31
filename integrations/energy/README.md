@@ -40,3 +40,7 @@ python3 integrations/energy/check.py demo chrome
 ```
 
 The last command uses Python Playwright and Chrome to check the offline card. It clears old readings after changing a sensor. The host test uses sample state objects, without a Home Assistant server.
+
+## 看清电池在充电还是放电
+
+打开发布包中的 `demo/index.html`，选 Night 看电池向家庭放电，再选 Offline 确认三条线都停止。Home Assistant 仪表盘只需要加载 demo 里的 iso-energy.js，按上面的配置替换三个实体 ID。核对 W 或 kW 以及正负方向。卡片只读。移除卡片和资源即可卸载。Grafana 示例使用单独的时间序列回放，仅在隔离环境用源码构建，测试完恢复原面板与配置。
