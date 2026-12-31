@@ -25,8 +25,11 @@ Use `isotopo doctor` to check your installation, `isotopo version` to identify t
 ### `isotopo design` — architecture-first drawing and stable edits
 
 ```bash
-isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--readable] [--reflow] <input> <output-dir>
+isotopo design --deliver [--expect-graph FILE] [--review-title TEXT [--review-summary TEXT]] <project.isotopo.json> <output-dir>
 ```
+
+Use `--readable` on an automatic isometric scene to size labels and route connections for your target width. To [share an offline review](/guides/share-a-diagram), run `--deliver` on the saved project. Open `current.json` for the checked revision. The export includes `read.html` and adds a separate `review.svg` when you supply a title.
 
 Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
 content, evaluates a bounded set of layouts after routing, and applies the

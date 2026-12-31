@@ -36,7 +36,7 @@ func ValidateLayoutState(source *model.Node, state *LayoutState) error {
 	if state == nil {
 		return nil
 	}
-	if state.Presentation != "" && state.Presentation != "compact" && state.Presentation != "whole-words" {
+	if state.Presentation != "" && state.Presentation != "compact" && state.Presentation != "whole-words" && !IsReadingPresentation(state.Presentation) {
 		return fmt.Errorf("invalid design presentation %q", state.Presentation)
 	}
 	if state.Purpose != "" && state.Purpose != "overview" && state.Purpose != "explanation" && state.Purpose != "deployment" {

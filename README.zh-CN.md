@@ -147,7 +147,7 @@ isotopo studio jobs.isotopo.json
 - [看 Codex、Studio 和 Claude Code 怎么接力改图](https://iso-topology.beauty/zh/agent/skill-handoff)。在 Studio 里把节点改名为 **Trace store** 并拖到新位置，下一位 Agent 继续编辑时保留了名称和位置。
 - [用自己的 Logo 画物流架构图](https://iso-topology.beauty/zh/examples/custom-logos)。在 Studio 里替换调度中心的标志。[Kite 项目](docs/assets/kite/kite.isotopo.json)内嵌了七个 SVG，同事离线打开时只需要项目文件。
 
-[Studio 操作指南](https://iso-topology.beauty/zh/guides/studio) · [保留手动布局](https://iso-topology.beauty/zh/guides/preserve-diagram-layout) · [Codex 操作记录](https://iso-topology.beauty/zh/agent/skill-session)
+[Studio 操作指南](https://iso-topology.beauty/zh/guides/studio) · [离线分享与评审](https://iso-topology.beauty/zh/guides/share-a-diagram) · [保留手动布局](https://iso-topology.beauty/zh/guides/preserve-diagram-layout) · [Codex 操作记录](https://iso-topology.beauty/zh/agent/skill-session)
 
 <a id="让视觉结构解释系统结构"></a>
 

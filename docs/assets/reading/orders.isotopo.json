@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "theme:\n  use: navy-glass\n  text:\n    size: 22\n    weight: '600'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: edge\n      shape: group\n      label: Ingress\n      parts:\n      - id: cdn\n        shape: cloud\n        label: CDN\n        icon: iso://glyph/globe\n      - id: lb\n        shape: rectangle\n        label: Load balancer\n        icon: iso://glyph/gear\n    - id: k8s\n      shape: group\n      label: Kubernetes\n      parts:\n      - id: product\n        shape: rectangle\n        label: Catalog\n      - id: order\n        shape: rectangle\n        label: Orders\n      - id: payment\n        shape: rectangle\n        label: Payments\n      - id: user\n        shape: rectangle\n        label: Accounts\n      - id: inventory\n        shape: rectangle\n        label: Inventory\n    - id: data\n      shape: group\n      label: Data services\n      parts:\n      - id: kafka\n        shape: cylinder\n        label: Kafka\n        icon: iso://si/apachekafka\n      - id: mysql\n        shape: cylinder\n        label: MySQL\n        icon: iso://si/mysql\n      - id: redis\n        shape: cylinder\n        label: Redis\n        icon: iso://si/redis\n      - id: oss\n        shape: cylinder\n        label: Object store\n        icon: iso://glyph/layers\n    - id: monitor\n      shape: rectangle\n      label: Prometheus + Grafana\n      icon: iso://si/grafana\n    - id: stripe\n      shape: rectangle\n      label: Stripe\n      icon: iso://si/stripe\n    connectors:\n    - from: cdn\n      to: lb\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: HTTPS\n    - from: cdn\n      to: oss\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: fetch\n    - from: lb\n      to: product\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: lb\n      to: order\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: lb\n      to: payment\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: lb\n      to: user\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n    - from: order\n      to: kafka\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: order event\n    - from: kafka\n      to: inventory\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: consume\n    - from: k8s\n      to: mysql\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: read/write\n    - from: k8s\n      to: redis\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: cache\n    - from: payment\n      to: stripe\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: charge\n    - from: monitor\n      to: k8s\n      routing: orthogonal\n      arrow: triangle\n      labelFontSize: 13\n      label: metrics\n      stroke:\n        dash: 8 6\n",
+  "layout_state": {
+    "presentation": "reading-v2",
+    "purpose": "deployment",
+    "display_width": 1600,
+    "version": 1,
+    "positions": {
+      "data": {
+        "x": 15,
+        "y": 692,
+        "z": 0,
+        "w": 1106,
+        "d": 262,
+        "h": 12
+      },
+      "data/kafka": {
+        "x": 580,
+        "y": 3,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "data/mysql": {
+        "x": 296,
+        "y": 3,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "data/oss": {
+        "x": 864,
+        "y": 3,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "data/redis": {
+        "x": 12,
+        "y": 3,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "edge": {
+        "x": 583,
+        "y": 4,
+        "z": 0,
+        "w": 538,
+        "d": 262,
+        "h": 12
+      },
+      "edge/cdn": {
+        "x": 323,
+        "y": 40,
+        "z": 0,
+        "w": 200,
+        "d": 156,
+        "h": 24
+      },
+      "edge/lb": {
+        "x": 15,
+        "y": 27,
+        "z": 0,
+        "w": 224,
+        "d": 182,
+        "h": 24
+      },
+      "k8s": {
+        "x": 15,
+        "y": 348,
+        "z": 0,
+        "w": 1390,
+        "d": 262,
+        "h": 12
+      },
+      "k8s/inventory": {
+        "x": 868,
+        "y": 30,
+        "z": 0,
+        "w": 222,
+        "d": 176,
+        "h": 24
+      },
+      "k8s/order": {
+        "x": 607,
+        "y": 40,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "k8s/payment": {
+        "x": 1152,
+        "y": 30,
+        "z": 0,
+        "w": 222,
+        "d": 176,
+        "h": 24
+      },
+      "k8s/product": {
+        "x": 16,
+        "y": 30,
+        "z": 0,
+        "w": 222,
+        "d": 176,
+        "h": 24
+      },
+      "k8s/user": {
+        "x": 300,
+        "y": 30,
+        "z": 0,
+        "w": 222,
+        "d": 176,
+        "h": 24
+      },
+      "monitor": {
+        "x": 30,
+        "y": 51,
+        "z": 0,
+        "w": 224,
+        "d": 182,
+        "h": 24
+      },
+      "stripe": {
+        "x": 1190,
+        "y": 752,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      }
+    }
+  }
+}

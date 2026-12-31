@@ -81,6 +81,8 @@ The browser engine supports rendering and editing. The native engine additionall
 
 Add `defer` to the HTML element to keep the static image and postpone both project and engine requests until the reader selects **Explore diagram**. Keep a download link outside the element.
 
+Add `follow` to `<iso-diagram>` to trace a directed connection. Select a route, switch between Plan and Isometric, then choose the first entry to restore the previous viewport. This control appears when the renderer provides both connection records and matching SVG paths. A source change clears the trace.
+
 The viewer shows what it is loading. If the first preview takes longer than eight seconds, including the project download, it stops and restores the static image. **Cancel** also stops the request. **Retry** reads the project again. Hosts can listen for `diagramerror` to report failures. Cancelling by hand does not raise an error.
 
 If the first preview is slow, expand **Render locally with the CLI**.

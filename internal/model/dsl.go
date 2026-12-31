@@ -118,6 +118,10 @@ type CompositePart struct {
 	Appearance *Appearance `yaml:"appearance,omitempty" json:"appearance,omitempty"`
 	ID         string      `yaml:"id,omitempty" json:"id,omitempty"` // v1.4 — referenced by Connectors
 	Shape      string      `yaml:"shape" json:"shape"`
+	// inferredCard identifies dimensions supplied by the active theme.
+	inferredCard bool
+	readingMark  bool
+	iconOmitted  bool
 	// groupLabel marks the iso_text the lowering pass emits for a group's name
 	// (internal; never parsed). The occlusion pass repaints these last so an
 	// upper-layer node can't cover a lane label. Unexported → not serialised.
@@ -595,6 +599,8 @@ type Canvas struct {
 	Routing             string `yaml:"routing,omitempty" json:"routing,omitempty"`
 	routePreferences    map[string]RoutePreference
 	routingDisplayWidth float64
+	readingGrid         bool
+	readingPlan         bool
 
 	Background string  `yaml:"background,omitempty" json:"background,omitempty"`
 	Grid       string  `yaml:"grid,omitempty" json:"grid,omitempty"`

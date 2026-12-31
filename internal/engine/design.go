@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
@@ -21,7 +22,7 @@ func PreviewDesignWithReport(d DesignResult, projection string) (render.SceneRes
 	if doc == nil || (doc.Canvas.Projection == "top") == (projection == "top") {
 		return d.Scene, d.Report
 	}
-	doc.Canvas.Projection = projection
+	doc = editing.DesignViewDocument(d, projection)
 	return renderViewWithReport(doc, true, d.State.DisplayWidth)
 }
 
@@ -34,6 +35,9 @@ func DesignScene(doc *model.Document, options DesignOptions) (DesignResult, erro
 // DesignSceneForEdit reuses the last accepted scene while laying out a parsed edit.
 // Pass the state returned by ApplyDesignEdit in options.Previous.
 func DesignSceneForEdit(doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
+	return DesignSceneContext(context.Background(), doc, options, accepted)
+}
+func DesignSceneContext(ctx context.Context, doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
 	if doc != nil {
 		for _, issue := range diagnostics.Validate(doc) {
 			if issue.Severity == "error" {
@@ -49,7 +53,7 @@ func DesignSceneForEdit(doc *model.Document, options DesignOptions, accepted *De
 		}
 		return RenderProjectWithReport(d, width)
 	}
-	return editing.DesignSceneForEdit(doc, options, candidate, accepted)
+	return editing.DesignSceneContext(ctx, doc, options, candidate, accepted)
 }
 
 // BuildReadingBundle coordinates transient detail views with the same final

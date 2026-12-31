@@ -69,13 +69,13 @@ func studioHandler(in string) (http.Handler, error) {
 		scene, report := engine.PreviewDesignWithReport(design, projection)
 		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &report}
 	}
-	render := func(lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
+	render := func(ctx context.Context, lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
 		doc, err := loadDocument(lang, data)
 		if err != nil {
 			return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: err.Error()}}}, nil
 		}
 		if options != nil {
-			design, e := isotopo.DesignScene(doc, *options)
+			design, e := engine.DesignSceneContext(ctx, doc, *options, nil)
 			if e != nil {
 				return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: e.Error()}}}, nil
 			}
@@ -155,11 +155,13 @@ func studioHandler(in string) (http.Handler, error) {
 		if e != nil {
 			return body, renderResult{}, e
 		}
-		res, e := render(lang, out, r.URL.Query().Get("projection"), nil)
+		res, e := render(r.Context(), lang, out, r.URL.Query().Get("projection"), nil)
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	var saves sync.Mutex
 	if projectMode {
+		mux.Handle("POST /api/project-delivery", http.NewCrossOriginProtection().Handler(studioDelivery(absIn, &saves)))
 		mux.Handle("POST /api/project-copy", http.NewCrossOriginProtection().Handler(studioCopy(absIn)))
 		mux.Handle("POST /api/motion", http.NewCrossOriginProtection().Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			studioMotion(w, r, absIn)
@@ -275,7 +277,7 @@ func studioHandler(in string) (http.Handler, error) {
 		if lang == "" {
 			lang = sourceLang
 		}
-		res, err := render(lang, body, r.URL.Query().Get("projection"), studioDesignOptions(r))
+		res, err := render(r.Context(), lang, body, r.URL.Query().Get("projection"), studioDesignOptions(r))
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
@@ -290,7 +292,6 @@ func studioHandler(in string) (http.Handler, error) {
 	// fine — only a hard load error blocks the write).
 	// Serialize saves from tabs sharing this server. Requests from older clients
 	// without an If-Match header retain the original unconditional save contract.
-	var saves sync.Mutex
 	persist := func(w http.ResponseWriter, r *http.Request, data []byte, project bool) bool {
 		saves.Lock()
 		defer saves.Unlock()
@@ -701,7 +702,7 @@ func studioHandler(in string) (http.Handler, error) {
 			http.Error(w, err.Error(), 500)
 			return
 		}
-		res, _ := render(sourceLang, data, "", options)
+		res, _ := render(context.Background(), sourceLang, data, "", options)
 		svg := res.svg
 		if strings.Contains(svg, `data-empty-scene="1"`) {
 			http.Error(w, "Add a service before exporting", http.StatusUnprocessableEntity)
@@ -729,7 +730,7 @@ func studioHandler(in string) (http.Handler, error) {
 			http.Error(w, err.Error(), 500)
 			return
 		}
-		res, _ := render(sourceLang, data, "", options)
+		res, _ := render(context.Background(), sourceLang, data, "", options)
 		svg := res.svg
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		// Never let the browser serve a stale Studio page — the template

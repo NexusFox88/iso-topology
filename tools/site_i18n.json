@@ -224,8 +224,8 @@
     "zh": "c6d4ef13e96c724e2ea37b869ba9ec11afa11eae6ca7d76c6b298336f319722f"
   },
   "getting-started/01-install": {
-    "en": "468e598a591105ccf1ba7ab8977dedf1ae5833132a9bccde137217f2da9cf802",
-    "zh": "bc25ff3d0c448bdddb3a9dea4d2aec59f75cddfb3550e60f4e30bdf35d74a3f6"
+    "en": "662cbaf5f95ddd5ec091b21cd84348b4b6edbd29e0f1cf97015108eb72254a6b",
+    "zh": "9c28af67f05c4da6da7a65f77d601f230776785d0d8cd68b274ce7d2abc12f8b"
   },
   "getting-started/02-first-scene": {
     "en": "c96d9c9056439df7c6675588ac64dc6180e02fa721e1b4a256a53ee7be1dd31f",
@@ -256,8 +256,8 @@
     "zh": "ee6a91405ff982109e984b25a0c26f7f141a25dfd0d6f57e819a887de8682742"
   },
   "guides/animate-a-path": {
-    "en": "294bf94eaf85dacf570aa5bd14c1208f70d6950c336bc8173a9f9b4d30a7e2f9",
-    "zh": "7c44504bef2d2f2a7d217c36049402e9cbbdd732cddaf4c918fa5d8b51acab1a"
+    "en": "4a5742dd5dc2782c28b813e9b2cbaa9480a9c057d1548e5ead16acd997987408",
+    "zh": "64ad1182b4d2b6d57e0bf262145fb1c951970e07ce5591cf3564df0cd08e14b8"
   },
   "guides/architecture-diagrams-from-code": {
     "en": "bc63ac1bbf6a1595b21a2fbbee3b195435968ef6541bdc33a59c9ffc14eede7f",
@@ -352,8 +352,12 @@
     "zh": "e752d7f1150908442c9641c3a1f0c0ea26c1d2e527f365556f23a1e3e7dddb96"
   },
   "guides/scene-design": {
-    "en": "4fc4dd831b5f2bf07a22dbb2685ae68cf76764e32b4a61acde533728a9dbda0b",
-    "zh": "8b215549d29537859728fc1a6716c42474b998495b88a007a99d4ba126fa553e"
+    "en": "d24968d8765a923bf0fd363492523dbe6638762d22fa280bfbdc811c351e6bd0",
+    "zh": "2c5a5e0cc8a3960db14e9c34a8fdb1bfa4b7883381fcca4b2e6c9d98f8749cd5"
+  },
+  "guides/share-a-diagram": {
+    "en": "212f551172a31bd5626c71575dc6df81f81a9ac2115cc720ab8bd231457bd685",
+    "zh": "4d7b40c9d7e9d3c6418282dddb8917c0c16b570bc60e28d0c22021e74d96f4a3"
   },
   "guides/start-from-gallery": {
     "en": "47e12ee670fc429ecfc2cac1b086224196472fafdc56ff0df7f6c32716174c8b",

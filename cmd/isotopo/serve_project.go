@@ -30,7 +30,7 @@ func isStudioProject(path string) bool {
 // one another. Field reads may reuse an exact source/state snapshot of a drawing.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost || r.URL.Path == "/api/project-copy" || r.URL.Path == "/api/motion" || r.URL.Path == "/api/bundle" || r.URL.Path == "/api/review" || r.URL.Path == "/api/appearance" || r.URL.Path == "/api/service-pack" || r.URL.Path == "/api/component" {
+		if r.Method != http.MethodPost || r.URL.Path == "/api/project-copy" || r.URL.Path == "/api/project-delivery" || r.URL.Path == "/api/motion" || r.URL.Path == "/api/bundle" || r.URL.Path == "/api/review" || r.URL.Path == "/api/appearance" || r.URL.Path == "/api/service-pack" || r.URL.Path == "/api/component" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -42,6 +42,7 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			Purpose  string           `json:"purpose"`
 			Source   string           `json:"source"`
 			Previous *iso.LayoutState `json:"previous"`
+			Readable bool             `json:"readable"`
 			Reflow   bool             `json:"reflow"`
 			Width    float64          `json:"width"`
 		}
@@ -60,6 +61,12 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			return
 		}
 		options := &iso.DesignOptions{Previous: request.Previous, Reflow: request.Reflow, Width: request.Width, Purpose: request.Purpose}
+		if request.Readable {
+			if err := editing.RequestReadingGrid(options); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+		}
 		r = r.WithContext(context.WithValue(r.Context(), studioDesignKey{}, options))
 		r.Body = io.NopCloser(bytes.NewBufferString(request.Source))
 		next.ServeHTTP(w, r)

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# AI coding assistant — one work loop (blog figure)\ntheme: {use: handdrawn-paper}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: dev, shape: person, label: Developer}\n      - {id: agent, shape: rectangle, label: Coding Agent, icon: \"iso://glyph/agent\"}\n      - {id: repo, shape: cylinder, label: Code Repo, icon: \"iso://glyph/code\"}\n      - {id: llm, shape: rectangle, label: LLM, icon: \"iso://glyph/sparkles\"}\n      - {id: term, shape: rectangle, label: Terminal, icon: \"iso://glyph/terminal\"}\n      - {id: pr, shape: rectangle, label: Pull Request, icon: \"iso://si/github\"}\n    connectors:\n      - {from: dev, to: agent, label: task, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n      - {from: agent, to: repo, label: read code, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n      - {from: agent, to: llm, label: prompt, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n      - {from: agent, to: term, label: run tests, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n      - {from: term, to: agent, label: results, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n      - {from: agent, to: pr, label: open PR, routing: orthogonal, arrow: triangle, labelFontSize: 11}\n",
+  "layout_state": {
+    "presentation": "reading-v2",
+    "purpose": "deployment",
+    "display_width": 900,
+    "version": 1,
+    "positions": {
+      "agent": {
+        "x": 386,
+        "y": 407,
+        "z": 0,
+        "w": 224,
+        "d": 182,
+        "h": 24
+      },
+      "dev": {
+        "x": 78,
+        "y": 420,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "llm": {
+        "x": 742,
+        "y": 420,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      },
+      "pr": {
+        "x": 386,
+        "y": 739,
+        "z": 0,
+        "w": 224,
+        "d": 182,
+        "h": 24
+      },
+      "repo": {
+        "x": 704,
+        "y": 704,
+        "z": 0,
+        "w": 252,
+        "d": 252,
+        "h": 36
+      },
+      "term": {
+        "x": 410,
+        "y": 88,
+        "z": 0,
+        "w": 176,
+        "d": 156,
+        "h": 24
+      }
+    }
+  }
+}

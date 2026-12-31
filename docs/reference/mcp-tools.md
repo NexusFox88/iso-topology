@@ -25,7 +25,11 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 |---|---|---|---|
 | `clone` | `string[]` | No | Group or sibling IDs to copy · items ≥ `1` |
 | `component_label` | `string` | No | Name for this inserted group |
+| `deliver` | `boolean` | No | Check a revision and update current.json on success |
 | `dsl` | `string` | Yes | Inline source text, never a file path |
+| `expected_graph` | `object` | No | Independent inventory for delivery |
+| `expected_graph.edges` | `object[]` | Yes | Expected edges with endpoints, label and arrow |
+| `expected_graph.nodes` | `object[]` | Yes | Expected nodes with IDs, parent, shape, label and icon |
 | `export_component` | `string` | No | ID of the group to export |
 | `format` | `string` | No | Source format, defaults to YAML for DSL input · `yaml`, `d2`, `json` |
 | `insert_component` | `object` | No | Previously exported component |
@@ -41,13 +45,16 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `previous.positions.*.x` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.y` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.z` | `number` | Yes | Position along this world axis |
-| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words` |
+| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
 | `previous.purpose` | `string` | No | Audience and layout defaults · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | Yes | Layout state version · `1` |
 | `purpose` | `string` | No | Target reading context · `overview`, `explanation`, `deployment` |
+| `readable` | `boolean` | No | Arrange automatic isometric parts for reading |
 | `reading_views` | `boolean` | No | Include detail SVGs and coverage |
 | `reconnect` | `integer[]` | No | Zero-based external edge indexes to copy with clone |
 | `reflow` | `boolean` | No | Recompose unlocked nodes · default `false` |
+| `review_summary` | `string` | No | Add context under the review heading |
+| `review_title` | `string` | No | Add a heading to a separate review SVG |
 | `width` | `number` | No | Display width in pixels · ≥ `160` · ≤ `10000` |
 
 ## iso_evaluate

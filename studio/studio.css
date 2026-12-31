@@ -534,3 +534,13 @@ html[lang=zh] #viewport:has([data-empty-scene])::after{content:"将服务拖到�
   #template-library .template-body{grid-template-columns:1fr;grid-template-rows:35% 1fr;height:64vh}
   .template-nav{border:none;border-bottom:1px solid var(--border);padding:6px}
 }
+#delivery-status:not([hidden]) {
+  display:block;
+  max-width:32ch;
+  padding:8px 10px;
+  font-size:12px;
+  line-height:1.55;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  user-select:text;
+}

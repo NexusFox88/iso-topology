@@ -298,7 +298,7 @@ func (session *Session) renderProject(r Request, project string, design iso.Desi
 	doc := editing.DesignViewDocument(design, "")
 	scene := design.Scene
 	if r.Projection != "" && doc.Canvas.Projection != r.Projection && !(doc.Canvas.Projection == "" && r.Projection == "iso") {
-		doc.Canvas.Projection = r.Projection
+		doc = editing.DesignViewDocument(design, r.Projection)
 		scene = iso.RenderSceneWithInteraction(doc)
 	}
 	out = checked(out, doc, scene)

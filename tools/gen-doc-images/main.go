@@ -5,6 +5,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	_ "embed"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -180,6 +181,10 @@ func auditRoutes(routes []iso.ConnectorRoute) error {
 	}
 	return nil
 }
+
+//go:embed noto-sans-sc-600-subset.ttf
+var reviewCJK []byte
+
 func fontArgs(dir string) []string {
 	args := []string{"--skip-system-fonts", "--font-family", "Source Sans Pro", "--sans-serif-family", "Source Sans Pro", "--monospace-family", "Source Sans Pro"}
 	for _, weight := range []string{"400", "600", "700"} {
@@ -187,7 +192,11 @@ func fontArgs(dir string) []string {
 		write(path, textmetrics.ResolveBuiltin("Source Sans Pro", weight).Bytes())
 		args = append(args, "--use-font-file", path)
 	}
-	return args
+	// Reviews run with system fonts disabled. Include the Noto Sans SC 600
+	// subset for the Chinese examples (see LICENSES/NotoSansSC-OFL.txt).
+	fallback := filepath.Join(dir, "noto-sans-sc.ttf")
+	write(fallback, reviewCJK)
+	return append(args, "--use-font-file", fallback)
 }
 func raster(svg, path string, width int, args []string) error {
 	cmd := exec.Command("resvg", append(append([]string{}, args...), "--width", fmt.Sprint(width), "-", path)...)

@@ -329,3 +329,34 @@ func TestWorkerEditPreview(t *testing.T) {
 		parity(&s, render(string(b), "top"))
 	})
 }
+
+func TestReadingProjectKeepsPlanPorts(t *testing.T) {
+	const src = `nodes:
+  scene:
+    shape: composite
+    parts:
+    - {id: ui, shape: rectangle, label: Editor}
+    - {id: env, shape: rectangle, label: Runtime}
+    connectors:
+    - {from: ui, to: env, label: submit, arrow: triangle}
+    - {from: env, to: ui, label: receive, arrow: triangle}
+`
+	doc, e := iso.ParseYAML([]byte(src))
+	if e != nil {
+		t.Fatal(e)
+	}
+	d, e := iso.DesignScene(doc, iso.DesignOptions{Previous: &iso.LayoutState{Version: 1, Presentation: "reading-v2"}})
+	if e != nil {
+		t.Fatal(e)
+	}
+	project, e := json.Marshal(iso.DesignProject{Version: 1, Format: "yaml", Source: src, State: d.State})
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, v := range []string{"top", "iso"} {
+		x := run(t, Request{Protocol: 1, Operation: "render", Format: "project", Source: string(project), Projection: v})
+		if x.Error != nil || len(x.Connections) != 2 || x.SVG != d.Preview(v).SVG || strings.Count(x.SVG, `data-connector="`) != 2 {
+			t.Fatalf("reading view %s: %v", v, x.Error)
+		}
+	}
+}

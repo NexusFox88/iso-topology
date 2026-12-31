@@ -54,6 +54,11 @@ description: "按命令查找选项、参数格式和默认行为。"
 | `--state FILE` | 读取上次布局状态。 |
 | `--purpose MODE` | 选择 overview、explanation 或 deployment。 |
 | `--width PX` | 指定阅读宽度，单位为像素。 |
+| `--readable` | 按阅读宽度排列自动布局的等距图。 |
+| `--deliver` | 核验工程并在本地导出一个版本。 |
+| `--review-title TEXT` | 配合 --deliver 另附带标题的 review.svg。 |
+| `--review-summary TEXT` | 在 --review-title 下补充说明。 |
+| `--expect-graph FILE` | 与 --deliver 一起使用，核对独立的 JSON 清单。 |
 | `--reading-views` | 生成额外阅读视图。 |
 | `--reflow` | 本次重新布局。 |
 | `--clone IDS` | 复制指定节点，多个 ID 用逗号分隔。 |

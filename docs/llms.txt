@@ -102,6 +102,7 @@
 - [Open, edit and recover a project](https://iso-topology.beauty/guides/projects.md): Reopen an editable project, try a change safely and recover an earlier layout without overwriting your current work.
 - [Validate, repair, and inspect a diagram](https://iso-topology.beauty/guides/quality.md): Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
 - [Design a scene](https://iso-topology.beauty/guides/scene-design.md): Design architecture diagrams through content, shape families, measured layout and repeatable edits.
+- [Share an architecture diagram for review](https://iso-topology.beauty/guides/share-a-diagram.md): Follow a request and its reply, switch between two views and send an offline copy that a teammate can edit in Studio.
 - [Make a gallery template your own](https://iso-topology.beauty/guides/start-from-gallery.md): Pick a complete architecture template, paste a task-specific request into your coding agent, and get an edited diagram plus a saved project. Includes a local Studio path.
 - [Edit a diagram in Studio](https://iso-topology.beauty/guides/studio.md): Open a local project, change a label, drag a node and check what Studio saves to disk.
 - [Style labels, icons, and themes](https://iso-topology.beauty/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
@@ -234,6 +235,7 @@
 - [打开、修改和恢复架构图工程](https://iso-topology.beauty/zh/guides/projects.md): 找出该保存的文件，试改一份副本，从 Git 恢复旧布局，再把工程交给同事。
 - [如何判断一张架构图可以交付](https://iso-topology.beauty/zh/guides/quality.md): 先排除引用错误，再检查路径、文字与实际导出文件。
 - [怎样让一张架构图在下一次修改后仍然清楚](https://iso-topology.beauty/zh/guides/scene-design.md): 从读者的任务出发，选择投影、比例、信息面板和节点家族，用一次真实改动检验布局。
+- [把架构图交给同事评审](https://iso-topology.beauty/zh/guides/share-a-diagram.md): 沿着一条请求找到回传路径，切换平面图与等距图，再把离线读图页和可继续编辑的工程一起交给同事。
 - [把图库里的模板改成自己的架构图](https://iso-topology.beauty/zh/guides/start-from-gallery.md): 选择一份完整图源，下载到本地或复制修改要求交给 Agent，在 Studio 里检查保存的工程。
 - [在 Studio 里编辑架构图](https://iso-topology.beauty/zh/guides/studio.md): 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 - [让读者先看到需要检查的路径](https://iso-topology.beauty/zh/guides/styling.md): 用一个报表查询示例练习选色、节点材质和品牌图标，检查缩小时的可读性。

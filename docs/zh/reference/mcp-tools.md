@@ -25,7 +25,11 @@ description: "逐项查看本地 stdio 服务的工具输入类型、约束与�
 |---|---|---|---|
 | `clone` | `string[]` | 否 | 要复制的分组或同级部件 ID · 项数 ≥ `1` |
 | `component_label` | `string` | 否 | 本次插入分组的名称 |
+| `deliver` | `boolean` | 否 | 核验版本，成功后更新 current.json |
 | `dsl` | `string` | 是 | 完整图源文本，不能传文件路径 |
+| `expected_graph` | `object` | 否 | 独立核对清单 |
+| `expected_graph.edges` | `object[]` | 是 | 预期连线的端点、标签和箭头 |
+| `expected_graph.nodes` | `object[]` | 是 | 预期节点的 ID、父级、形状、文字和图标 |
 | `export_component` | `string` | 否 | 要导出的分组 ID |
 | `format` | `string` | 否 | 图源格式，DSL 默认 YAML · `yaml`, `d2`, `json` |
 | `insert_component` | `object` | 否 | 之前导出的组件 |
@@ -41,13 +45,16 @@ description: "逐项查看本地 stdio 服务的工具输入类型、约束与�
 | `previous.positions.*.x` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.y` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.z` | `number` | 是 | 对应世界坐标轴上的位置 |
-| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words` |
+| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
 | `previous.purpose` | `string` | 否 | 阅读用途与默认布局 · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | 是 | 布局状态版本 · `1` |
 | `purpose` | `string` | 否 | 目标阅读场景 · `overview`, `explanation`, `deployment` |
+| `readable` | `boolean` | 否 | 按阅读宽度排列自动布局的等距部件 |
 | `reading_views` | `boolean` | 否 | 附加细节图与覆盖记录 |
 | `reconnect` | `integer[]` | 否 | 复制时重连的外部边序号，从零开始 |
 | `reflow` | `boolean` | 否 | 重排未锁定节点 · 默认 `false` |
+| `review_summary` | `string` | 否 | 在评审标题下补充说明 |
+| `review_title` | `string` | 否 | 另附带标题的评审 SVG |
 | `width` | `number` | 否 | 显示宽度，单位为像素 · ≥ `160` · ≤ `10000` |
 
 ## iso_evaluate

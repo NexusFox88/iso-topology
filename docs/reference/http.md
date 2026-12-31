@@ -45,6 +45,7 @@ With a `.isotopo.json` project, wrap raw source requests in JSON with `source` a
 
 | Endpoint | Inputs | Result |
 |---|---|---|
+| `POST /api/project-delivery` | `If-Match` | Check and export the saved project to a sibling revision directory. |
 | `POST /api/project-copy` | `JSON project, name` | Create a sibling project without rebinding the editor. |
 | `POST /api/review` | `JSON before, after, expect · ?download` | Compare inline projects. Returns result and views. Request download=changes for the change archive. |
 | `POST /api/bundle` | `JSON project, views, selection, note, approved` | Download the handoff archive for the selected views. |

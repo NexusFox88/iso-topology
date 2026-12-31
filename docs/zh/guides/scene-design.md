@@ -22,6 +22,35 @@ description: "从读者的任务出发，选择投影、比例、信息面板和
 
 用 `--purpose overview` 生成 960 像素总览，用 `explanation` 在 1280 像素下说明路径，用 `deployment` 在 1600 像素下检查部署。`--width` 可以覆盖默认值。Studio 和[本地浏览器编辑器](/zh/guides/local-browser-build)都可以选择用途。切换用途后检查布局，不要删掉真实存在的连接来适应版面。
 
+## 把图交给下一位维护者
+
+[用可编辑工程练习一次评审](/zh/guides/share-a-diagram)。沿着测试结果找到调用者，再切到平面图核对同一条线。
+
+如果工程使用自动布局，可以按读者实际看到的宽度排一版等距图。
+
+```sh
+isotopo design --readable --width 960 architecture.yaml preview
+isotopo serve preview/project.isotopo.json
+```
+
+在 Studio 里顺着几条关键路径检查箭头和标签。保存工程，点开文件名菜单，选择「检查并导出版本」。导出目录就在工程旁边，名称以 `.exports` 结尾。也可以从命令行导出到指定目录。
+
+```sh
+isotopo design --deliver preview/project.isotopo.json releases
+```
+
+`releases/current.json` 指向最近一次成功导出的目录。把整个目录交给同事。手机上打开 `read.html`，选一条连线就能放大查看沿途节点。要接着编辑，先把 `project.isotopo.json` 复制到工作目录，保留原交付件。检查失败时，上一次成功导出的目录和指针保持不变。
+
+在 Studio 打开工程副本，选择「按阅读宽度重新构图」试排，撤销可恢复原布局。新图使用 `--readable` 时，若未指定用途和宽度，14 个部件以内按 960 px 排版，更多部件按 1600 px 排版。手选图标优先。想留空时，给部件写上 `icon: ""`。
+
+在 `read.html` 选择一条连线，可以从起点逐步看到终点。如果每条有向连线都能在平面图中对应，点「平面」就能带着当前选择切换视图。按 Esc 返回总图。离线分享时，把 `plan.svg` 和 `topology.svg` 留在阅读页旁边。
+
+做评审时，在导出命令里加上 `--review-title "订单处理" --review-summary "沿订单事件追踪库存变化。"`。单独生成的 `review.svg` 会为图中带标签的虚线列出图例，普通 SVG 保持原样。MCP 对应字段是 `review_title` 和 `review_summary`。
+
+已有评审确认的关系清单时，加上 `--expect-graph expected.json`。文件格式可参考以前交付清单中的 `graph` 对象，预期变更需独立核对。节点包含 ID、所属组、名称、形状和可选的解析后图标 URI。连线包含带端口的起点和终点、标签及箭头。平行边逐条计数。没有预期清单时，只核对输入与成图是否一致。换字体后还需要按目标宽度目视检查。
+
+使用 MCP 时，先给 `iso_design` 传 `readable: true` 预览，再用相同源文和返回的布局作为 `previous`，加上 `deliver: true` 和可选的 `expected_graph`。这种布局支持嵌套分组，含组在内最多 32 个部件、48 条连线。已有布局的工程可在新目录用 `--reflow` 预览重排。带手动定位或布局锁的工程沿用原流程。
+
 ## 设计有反馈环的 Data + AI 系统
 
 ![数据接入、Agent 服务与评估反馈](/assets/data-ai-feedback.svg)

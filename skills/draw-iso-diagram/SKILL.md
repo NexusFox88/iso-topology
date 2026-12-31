@@ -65,6 +65,22 @@ For deliberately authored compositions, lower-level `render` remains supported.
 It does not replay design state. Do not silently replace a user's authored
 composition with a new design candidate.
 
+### Check the handoff
+
+Use `group` or `boundary` for nested services. Connect a child by its ID.
+A dot selects an anchor. For example, `api.left` selects the left anchor of
+`api`. Use `rectangle` for a service, `cylinder` for a store and only icon
+URIs confirmed by the current catalog. Keep a text label when no icon fits.
+Fix the reported fields together. Stop after two unsuccessful corrections
+and keep the last accepted project. Ask about ambiguous relationships.
+
+If `iso_design` advertises `readable`, try it on automatically placed
+isometric scenes. Confirm each service edge, including parallel requests
+and returns, before saving. Use `deliver` with the accepted source and
+`previous` layout. Supply `expected_graph` only from a separately reviewed
+inventory. Follow `current.json` to the completed directory and make a
+working copy before further edits. Keep blocked drafts separate.
+
 ## Review what the user will see
 
 Read [visual-review.md](references/visual-review.md) for review and repair choices.

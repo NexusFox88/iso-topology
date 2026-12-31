@@ -148,7 +148,7 @@ Drag a node or reroute an arrow. Studio saves changes to the file you opened. Wa
 - [Follow a Codex → Studio → Claude Code handoff](https://iso-topology.beauty/agent/skill-handoff). After a manual rename and drag, the next agent kept the **Trace store** label and position.
 - [Use your own logos](https://iso-topology.beauty/examples/custom-logos). In the Kite delivery example, replace the dispatch logo in Studio. The [finished project](docs/assets/kite/kite.isotopo.json) embeds all seven SVGs so a teammate can reopen it offline without the artwork folder.
 
-[Studio guide](https://iso-topology.beauty/guides/studio) · [Preserve manual placement](https://iso-topology.beauty/guides/preserve-diagram-layout) · [Recorded Codex session](https://iso-topology.beauty/agent/skill-session)
+[Studio guide](https://iso-topology.beauty/guides/studio) · [Share an offline review](https://iso-topology.beauty/guides/share-a-diagram) · [Preserve manual placement](https://iso-topology.beauty/guides/preserve-diagram-layout) · [Recorded Codex session](https://iso-topology.beauty/agent/skill-session)
 
 <a id="give-the-system-a-visual-structure"></a>
 
