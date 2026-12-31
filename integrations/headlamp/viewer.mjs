@@ -12,7 +12,7 @@ export function mount(target, snapshot) {
     const { uid, namespace: ns } = obj.metadata
     if (!cluster || !namespace || !uid || ns !== namespace || domain.has(uid))
       throw Error('Invalid resource scope.')
-    domain.set(uid, JSON.stringify([cluster, namespace, uid]))
+    domain.set(uid, obj.kind + ' / ' + obj.metadata.name + ' · UID ' + uid)
   }
   for (const view of ['top', 'iso']) {
     const ids = views[view].nodes
@@ -28,7 +28,9 @@ export function mount(target, snapshot) {
   details.append(summary)
   const viewer = document.createElement('iso-kro-viewer')
   viewer.setAttribute('controlled', '')
+  viewer.style.setProperty('--iso-height', 'clamp(200px, 36vw, 410px)')
   const output = document.createElement('output')
+  output.style.overflowWrap = 'anywhere'
   const controller = new AbortController()
   const options = { signal: controller.signal }
   for (const [kind, group] of Map.groupBy(objects, (item) => item.kind)) {

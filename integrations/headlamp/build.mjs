@@ -26,7 +26,11 @@ try {
             label: objects[i].kind,
             shape: 'rectangle',
             offset: { wx: i * 355, wy: 0, wz: 0 },
-            geom: { w: 190, d: 115, h: 38 },
+            geom: { w: 200, d: 115, h: 38 },
+            style: {
+              palette: { top: i ? '#8CCAF8' : '#71E3C7', left: '#365B77', right: '#233E54' },
+              text: { family: 'sans-serif', size: 24, weight: '600', color: '#0F2C42', orient: 'iso' },
+            },
           })),
           connectors: [
             { from: b + '.port-left', to: a + '.port-right', label: 'selects', arrow: 'triangle' },
