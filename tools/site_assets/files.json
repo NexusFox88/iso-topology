@@ -1,5 +1,6 @@
 {
   "0081d5afe2f257e2a410effc388d079e1d5a48613c5e0588ce274ded710758e2/layers.zip": "tools/site_assets/archive/0081d5afe2f257e2a410effc388d079e1d5a48613c5e0588ce274ded710758e2/layers.zip",
+  "008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip": "docs/assets/jaeger/jaeger-checkout.zip",
   "00c2d679f4a2d0e389437476425294032499a5529074c58b2811fab4e6f171e2/queue-v3.zip": "docs/assets/labs/queue-v3.zip",
   "00fe44f45238267385573eedb7128758874788a933888c1323991ce5de643b5b/tool-loop.zip": "docs/assets/motion/tool-loop.zip",
   "0160337d696a587771fbd2c56417993d43f88f58caf326c504fdd84878b70fbf/join.zip": "tools/site_assets/archive/0160337d696a587771fbd2c56417993d43f88f58caf326c504fdd84878b70fbf/join.zip",
@@ -37,6 +38,7 @@
   "2f54187c3ca55048d7fedb0173b8fc92de867823dc7e7ce9508db8cb6478c0bc/regions.zip": "tools/site_assets/archive/2f54187c3ca55048d7fedb0173b8fc92de867823dc7e7ce9508db8cb6478c0bc/regions.zip",
   "3095d6d28e6c41e25c77bee2f1d7def7c2483b9429a688e89534194015616a59/layers.zip": "tools/site_assets/archive/3095d6d28e6c41e25c77bee2f1d7def7c2483b9429a688e89534194015616a59/layers.zip",
   "31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt": "docs/assets/home-workflow/studio-en.vtt",
+  "32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt": "docs/assets/jaeger/jaeger-en.vtt",
   "359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip": "docs/assets/handoffs/cache-change.zip",
   "367e6eafc253325be9bbfe4c349b9addff1ed48020fb7ef9e77c5d616b466639/clickhouse.zip": "tools/site_assets/archive/367e6eafc253325be9bbfe4c349b9addff1ed48020fb7ef9e77c5d616b466639/clickhouse.zip",
   "38af5dd48ec55494768694e7603fe0ccfa6b3aa84ed7dbe492f6b02607a654ba/join.zip": "docs/assets/motion/join.zip",
@@ -100,6 +102,7 @@
   "87f00252d6b3de2f0f2c85b03ac7c6fe44a7e93a14698ab201ec8472b197de8f/level.zip": "tools/site_assets/archive/87f00252d6b3de2f0f2c85b03ac7c6fe44a7e93a14698ab201ec8472b197de8f/level.zip",
   "88bca05235ce5236b2071336e13de9cacd00771e3fab76f691eaca5abdee29aa/level.zip": "tools/site_assets/archive/88bca05235ce5236b2071336e13de9cacd00771e3fab76f691eaca5abdee29aa/level.zip",
   "8b6a5d14edac6108b19f05641ce00e243c1b87ea3ff9ceec463f1d80ebeba1c5/clickhouse.zip": "tools/site_assets/archive/8b6a5d14edac6108b19f05641ce00e243c1b87ea3ff9ceec463f1d80ebeba1c5/clickhouse.zip",
+  "8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt": "docs/assets/jaeger/jaeger-zh.vtt",
   "906f4df413a40ab62ac731a81ea19e19f281b5236f14a4fbab77106b4c247537/store-wrong.zip": "docs/assets/motion/store-wrong.zip",
   "90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt": "docs/assets/editor/walkthrough-en.vtt",
   "9112729e5a44986339969a88384529900ef643937be9bb73b0af4df84ea77b44/assembly.zip": "tools/site_assets/archive/9112729e5a44986339969a88384529900ef643937be9bb73b0af4df84ea77b44/assembly.zip",

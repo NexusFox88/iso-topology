@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.500
+Save Trace JSON from the Jaeger 2.23 view menu.
+
+00:00:03.600 --> 00:00:06.800
+Open the Studio file menu and choose Import Jaeger trace.
+
+00:00:06.900 --> 00:00:09.500
+Review both sheets. Service names are masked.
+
+00:00:09.600 --> 00:00:12.200
+Download all sheets in one offline report.
+
+00:00:12.300 --> 00:00:15.900
+Switch views and export the selected sheet as an editable project.
+
+00:00:16.000 --> 00:00:19.600
+Open the report offline and filter for the timeout.
+
+00:00:19.800 --> 00:00:22.300
+The dashed link has no matching receiver span.
+
+00:00:22.400 --> 00:00:26.900
+Replay the calls in order of start time.
