@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+ <key for="node" id="nodegraph" yfiles.type="nodegraphics"/>
+ <graph edgedefault="directed">
+  <node id="a"><data key="nodegraph"><y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
+    <y:Geometry x="480" y="100" width="160" height="120"/>
+    <y:NodeLabel configuration="com.yworks.entityRelationship.label.name">tenants</y:NodeLabel>
+    <y:NodeLabel configuration="com.yworks.entityRelationship.label.attributes">org
+account</y:NodeLabel>
+  </y:GenericNode></data></node>
+  <node id="b"><data key="nodegraph"><y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
+    <y:Geometry x="70" y="100" width="160" height="120"/>
+    <y:NodeLabel configuration="com.yworks.entityRelationship.label.name">payments</y:NodeLabel>
+    <y:NodeLabel configuration="com.yworks.entityRelationship.label.attributes">id
+org
+customer</y:NodeLabel>
+  </y:GenericNode></data></node>
+  <node id="c"><data key="nodegraph"><y:GenericNode configuration="com.yworks.entityRelationship.big_entity">
+    <y:Geometry x="480" y="320" width="160" height="120"/>
+    <y:NodeLabel configuration="com.yworks.entityRelationship.label.name">archived</y:NodeLabel>
+  </y:GenericNode></data></node>
+  <edge source="b" target="a"/>
+ </graph>
+</graphml>

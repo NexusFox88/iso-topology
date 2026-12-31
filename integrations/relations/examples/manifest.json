@@ -1,0 +1,9 @@
+{
+  "metadata":{"project_name":"billing","generated_at":"2026-04-02T01:00:00.000000Z"},
+  "nodes":{
+    "model.billing.orders":{"unique_id":"model.billing.orders","name":"orders","resource_type":"model","depends_on":{"nodes":["source.billing.raw.orders"]}},
+    "model.billing.accounts":{"unique_id":"model.billing.accounts","name":"accounts","resource_type":"model","depends_on":{"nodes":[]}},
+    "test.billing.account_id":{"unique_id":"test.billing.account_id","resource_type":"test","test_metadata":{"name":"relationships","kwargs":{"field":"id"}},"column_name":"account_id","depends_on":{"nodes":["model.billing.orders","model.billing.accounts"]}}
+  },
+  "sources":{"source.billing.raw.orders":{"unique_id":"source.billing.raw.orders","name":"orders","resource_type":"source"}}
+}

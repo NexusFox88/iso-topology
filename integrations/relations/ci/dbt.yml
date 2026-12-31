@@ -1,0 +1,34 @@
+name: Refresh the dbt evidence
+on:
+  schedule:
+    - cron: '15 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Use the manifest and catalog from one docs build in target/
+        run: |
+          set -eu
+          python -m pip install dbterd==1.39.0
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund @nexusfox88/iso-topology@0.32.0
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          mkdir converted
+          dbterd run --artifacts-dir target --target json --output converted
+          node adapters/relations/cli.mjs dbt target/manifest.json converted/output.json joins
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joins
+          path: joins/
+          retention-days: 5

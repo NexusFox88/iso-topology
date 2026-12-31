@@ -1,0 +1,5 @@
+{
+  "metadata":{"dbt_project_name":"billing","generated_at":"2026-04-02T01:00:00.000000Z"},
+  "nodes":[{"id":"model.billing.orders"},{"id":"model.billing.accounts"}],
+  "edges":[{"id":"test.billing.account_id","from_id":"model.billing.orders","to_id":"model.billing.accounts","from_columns":["account_id"],"to_columns":["id"]}]
+}

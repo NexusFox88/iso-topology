@@ -1,0 +1,14 @@
+schema-docs:
+  image: node:22.19.0-bookworm
+  script:
+    - unset DISPLAY WAYLAND_DISPLAY
+    - npm install --prefix /tmp/iso-tools --no-audit --no-fund @nexusfox88/iso-topology@0.32.0
+    - export PATH="/tmp/iso-tools/node_modules/.bin:$PATH"
+    - python3 adapters/relations/examples/example.py work
+    - node adapters/relations/cli.mjs catalog work/base.json before
+    - node adapters/relations/cli.mjs catalog work/next.json after --previous before
+    - node adapters/relations/cli.mjs drizzle work/base.json work/next.json changes
+    - python3 -B adapters/relations/test_catalog.py
+  artifacts:
+    paths: [before/, after/, changes/]
+    expire_in: 5 days

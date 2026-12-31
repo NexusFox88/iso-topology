@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram name="Billing">
+  <entities>
+    <data-source id="local">
+      <entity id="a" name="tenants" x="480" y="100"/>
+      <entity id="b" name="payments" x="70" y="100"/>
+      <entity id="c" name="archived" x="480" y="320"/>
+    </data-source>
+  </entities>
+  <relations>
+    <relation name="payment_account" fk-ref="b" pk-ref="a" type="logical">
+      <column name="org" ref-name="org"/>
+      <column name="customer" ref-name="account"/>
+    </relation>
+  </relations>
+</diagram>

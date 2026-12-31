@@ -1,0 +1,42 @@
+name: Inspect foreign keys
+on:
+  pull_request:
+    paths: ['drizzle/meta/*_snapshot.json']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: drizzle/meta
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review the newest pair against the base branch
+        working-directory: trusted
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund @nexusfox88/iso-topology@0.32.0
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          base=$(find drizzle/meta -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]_snapshot.json' | sort | tail -1)
+          next=$(find ../candidate/drizzle/meta -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]_snapshot.json' | sort | tail -1)
+          test -n "$base"
+          test -n "$next"
+          test "$(realpath "$next")" = "$(dirname "$PWD")/candidate/${next#../candidate/}"
+          node adapters/relations/cli.mjs drizzle "$base" "$next" ../review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foreign-key-review
+          path: review/
+          retention-days: 5

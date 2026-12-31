@@ -1,0 +1,63 @@
+{
+  "dialect": "sqlite",
+  "id": "01234567-1111-2222-3333-123456789001",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "archived": {
+      "columns": {
+        "account": {
+          "name": "account"
+        },
+        "org": {
+          "name": "org"
+        }
+      },
+      "foreignKeys": {},
+      "name": "archived"
+    },
+    "payments": {
+      "columns": {
+        "customer": {
+          "name": "customer"
+        },
+        "id": {
+          "name": "id"
+        },
+        "org": {
+          "name": "org"
+        }
+      },
+      "foreignKeys": {
+        "fk_a5dc0e5711203fcf": {
+          "columnsFrom": [
+            "org",
+            "customer"
+          ],
+          "columnsTo": [
+            "org",
+            "account"
+          ],
+          "name": "fk_a5dc0e5711203fcf",
+          "onDelete": "NO ACTION",
+          "onUpdate": "NO ACTION",
+          "tableFrom": "payments",
+          "tableTo": "tenants"
+        }
+      },
+      "name": "payments"
+    },
+    "tenants": {
+      "columns": {
+        "account": {
+          "name": "account"
+        },
+        "org": {
+          "name": "org"
+        }
+      },
+      "foreignKeys": {},
+      "name": "tenants"
+    }
+  },
+  "version": "6"
+}
