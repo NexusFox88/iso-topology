@@ -1,0 +1,27 @@
+{
+  "batches": [
+    {
+      "batch": "p1",
+      "service": "orders",
+      "alias": "acquirer",
+      "unit": "requests",
+      "count": 10,
+      "errors": 1,
+      "start": "2026-06-14T10:00:00Z",
+      "end": "2026-06-14T11:00:00Z"
+    },
+    {
+      "batch": "p2",
+      "service": "orders",
+      "alias": "acquirer",
+      "unit": "requests",
+      "count": 90,
+      "errors": 0,
+      "start": "2026-06-14T10:00:00Z",
+      "end": "2026-06-14T11:00:00Z"
+    },
+    { "batch": "p3", "service": "orders", "inferredAlias": "acquirer", "errors": 0 },
+    { "batch": "p4", "service": "quote", "alias": "acquirer", "errors": 0 },
+    { "batch": "p5", "service": "checkout" }
+  ]
+}

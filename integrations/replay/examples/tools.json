@@ -1,0 +1,51 @@
+{
+  "tools": [
+    {
+      "server": "local",
+      "set": "functions",
+      "name": "sort"
+    },
+    {
+      "set": "supply",
+      "server": "inventory",
+      "name": "search"
+    },
+    {
+      "set": "supply",
+      "server": "archive",
+      "name": "search"
+    }
+  ],
+  "calls": [
+    {
+      "id": "search-1",
+      "invocation": "restock",
+      "set": "supply",
+      "server": "inventory",
+      "name": "search",
+      "agent": "buyer",
+      "at": "2026-12-31T09:54:09.935454+00:00",
+      "status": "ok"
+    },
+    {
+      "id": "search-2",
+      "invocation": "restock",
+      "set": "supply",
+      "server": "archive",
+      "name": "search",
+      "agent": "buyer",
+      "at": "2026-12-31T09:54:10.184397+00:00",
+      "status": "failed"
+    },
+    {
+      "id": "search-3",
+      "invocation": "restock",
+      "set": "supply",
+      "server": "archive",
+      "name": "search",
+      "agent": "buyer",
+      "at": "2026-12-31T09:54:10.185121+00:00",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"flow":{"time":"2026-06-14T10:03:00Z","verdict":"DROPPED","source":{"namespace":"shop","pod_name":"orders-2"},"destination":{"namespace":"stock","pod_name":"api-3"},"trace_observation_point":"FROM_ENDPOINT"}}
+{"flow":{"time":"2026-06-14T10:02:00Z","verdict":"FORWARDED","source":{"namespace":"shop","pod_name":"orders-2"},"destination":{"namespace":"stock","pod_name":"api-3"},"trace_observation_point":"TO_ENDPOINT"}}
+{"flow":{"time":"2026-06-14T10:04:00Z","verdict":"UNKNOWN","source":{"namespace":"shop","pod_name":"orders-2"},"destination":{"namespace":"stock","pod_name":"api-3"}}}
+{"flow":{"time":"2026-06-14T10:05:00Z","verdict":"DROPPED","source":{"namespace":"shop","pod_name":"orders-2"},"destination":{"namespace":"stock","pod_name":"api-3"}}}

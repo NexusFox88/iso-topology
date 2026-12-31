@@ -1,0 +1,26 @@
+{
+  "observations": [
+    { "traceId": "cart", "id": "1", "name": "buy", "startTime": "2026-06-14T10:00:00Z" },
+    {
+      "traceId": "cart",
+      "id": "2",
+      "name": "check",
+      "parentObservationId": "1",
+      "startTime": "2026-06-14T10:00:01Z"
+    },
+    {
+      "traceId": "cart",
+      "id": "3",
+      "name": "check",
+      "parentObservationId": "1",
+      "startTime": "2026-06-14T10:00:01Z"
+    },
+    {
+      "traceId": "order",
+      "id": "3",
+      "name": "retry",
+      "parentObservationId": "1",
+      "startTime": "2026-06-14T10:00:02Z"
+    }
+  ]
+}
