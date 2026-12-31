@@ -1,0 +1,7 @@
+name: iso-topology
+description: Inspect application dependencies in plan and isometric views.
+artifact: io.github.nexusfox88:iso-topology-quarkus:0.1.0
+metadata:
+  categories: [observability]
+  status: experimental
+  keywords: [architecture, cdi, diagram]

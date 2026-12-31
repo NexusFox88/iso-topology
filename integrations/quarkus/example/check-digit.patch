@@ -1,0 +1,28 @@
+diff --git a/src/main/java/dev/shop/Tracking.java b/src/main/java/dev/shop/Tracking.java
+--- a/src/main/java/dev/shop/Tracking.java
++++ b/src/main/java/dev/shop/Tracking.java
+@@ -5,6 +5,8 @@
+ @ApplicationScoped
+ public class Tracking {
++    @jakarta.inject.Inject CheckDigit check;
++
+     public String code(String id) {
+-        return "DESK-" + id.replace("-", "");
++        return "DESK-" + id.replace("-", "") + "-" + check.digit(id);
+     }
+ }
+diff --git a/src/main/java/dev/shop/CheckDigit.java b/src/main/java/dev/shop/CheckDigit.java
+new file mode 100644
+--- /dev/null
++++ b/src/main/java/dev/shop/CheckDigit.java
+@@ -0,0 +1,10 @@
++package dev.shop;
++
++import jakarta.enterprise.context.ApplicationScoped;
++
++@ApplicationScoped
++public class CheckDigit {
++    int digit(String id) {
++        return id.chars().filter(Character::isDigit).map(c -> c - '0').sum() % 10;
++    }
++}

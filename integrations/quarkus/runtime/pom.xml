@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.nexusfox88</groupId><artifactId>iso-topology-quarkus-parent</artifactId><version>0.1.0</version>
+  </parent>
+  <artifactId>iso-topology-quarkus</artifactId>
+  <name>iso-topology</name>
+  <description>Trace application dependencies from Quarkus Dev UI.</description>
+</project>

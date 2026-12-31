@@ -1,0 +1,27 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.nexusfox88</groupId>
+  <artifactId>iso-topology-quarkus-parent</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <modules><module>runtime</module><module>deployment</module></modules>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+    <quarkus.version>4.0.2</quarkus.version>
+    <isotopo.sdk>${maven.multiModuleProjectDirectory}/../../dist/sdk</isotopo.sdk>
+  </properties>
+  <dependencyManagement><dependencies>
+    <dependency>
+      <groupId>io.quarkus</groupId><artifactId>quarkus-bom</artifactId>
+      <version>${quarkus.version}</version><type>pom</type><scope>import</scope>
+    </dependency>
+  </dependencies></dependencyManagement>
+  <build><plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
+      <version>3.14.1</version><configuration><parameters>true</parameters><proc>none</proc></configuration>
+    </plugin>
+  </plugins></build>
+</project>

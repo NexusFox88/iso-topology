@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {"id":"shop","name":"Shop","kind":"bean","layer":"logic"},
+    {"id":"broker","name":"Kafka","kind":"message-broker","layer":"integration"}
+  ],
+  "edges": [
+    {"source":"shop","target":"broker","kind":"publishes","label":"orders"},
+    {"source":"broker","target":"shop","kind":"delivers","label":"shipments"}
+  ]
+}
