@@ -4,6 +4,8 @@ sidebarTitle: "MCP 接入"
 description: "配置本地标准输入输出服务，校验图源、保留布局并核对修改范围。"
 ---
 
+新配置默认开启使用统计。可在首次使用前设置 `ISOTOPO_TELEMETRY=0`，或运行 `isotopo telemetry disable` 持久关闭。 [查看隐私设置](/zh/privacy)
+
 ## 先核对改动范围
 
 让 Agent 读取两个版本的项目，把对象内容传给 `iso_review` 的 `before` 和 `after`。需要执行审批时，将[规则文件](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/replica.json)的内容传给 `expect`。工具不接受文件路径，也不写盘。
@@ -57,7 +59,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 支持 MCPB 的客户端可使用对应发行版的安装包。主机需提供 Node 18 或更高版本。安装前核对校验和与平台架构。
 
 {/* distribution:start */}
-[v0.33.1 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.33.1/iso-topology-mcp-0.33.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.33.1/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.33.1/server.json)
+[v0.34.0 MCPB 包](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/iso-topology-mcp-0.34.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/mcpb-checksums.txt) · [注册信息](https://github.com/NexusFox88/iso-topology/releases/download/v0.34.0/server.json)
 {/* distribution:end */}
 
 ## 注册其他客户端

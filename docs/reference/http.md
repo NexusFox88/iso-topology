@@ -14,6 +14,7 @@ With a `.isotopo.json` project, wrap raw source requests in JSON with `source` a
 
 | Endpoint | Inputs | Result |
 |---|---|---|
+| `POST /api/privacy` | `X-Isotopo-Privacy` | Same-origin local Studio only. Use `status`, `open`, `enable` or `disable` to check the setting, register the first open or update [usage statistics](/privacy). No project body or ID. |
 | `GET /api/ping` | — | Check that the server is listening. |
 | `GET /api/source` | — | Read the current file and ETag. |
 | `POST /api/render` | `source · ?format, projection` | Preview SVG and diagnostics in memory. |

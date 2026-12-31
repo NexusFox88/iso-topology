@@ -1,4 +1,4 @@
-// Package telemetry implements opt-in usage counts for the native commands.
+// Package telemetry implements optional usage counts for the native commands.
 // It is deliberately outside the renderer, SDK, and generated diagrams.
 package telemetry
 
@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -50,6 +51,23 @@ func blocked() string {
 	return ""
 }
 
+// The v1 file remains the sole ID so a downgrade also respects disable.
+// A v1 opt-out left an empty directory. Never seed an existing directory.
+func offFile(path string) string { return filepath.Join(filepath.Dir(path), "telemetry-off-v2") }
+
+func absent(path string) bool {
+	_, err := os.Lstat(path)
+	return errors.Is(err, os.ErrNotExist)
+}
+
+func savedID(path string) string {
+	info, err := os.Lstat(filepath.Dir(path))
+	if err != nil || !info.IsDir() || !absent(offFile(path)) {
+		return ""
+	}
+	return readID(path)
+}
+
 func consent() string {
 	if blocked() != "" {
 		return ""
@@ -58,10 +76,101 @@ func consent() string {
 	if err != nil {
 		return ""
 	}
-	return readID(path)
+	return savedID(path)
 }
 
-func rotate(path string) error {
+// Preference is safe to show in Studio. It never includes the ID or a path.
+type Preference struct {
+	Enabled bool   `json:"enabled"`
+	Pending bool   `json:"pending"`
+	Blocked string `json:"blocked,omitempty"`
+}
+
+func Status() Preference {
+	path, err := configPath()
+	if err != nil {
+		return Preference{Blocked: "configuration"}
+	}
+	fresh := absent(filepath.Dir(path))
+	return Preference{Enabled: fresh || savedID(path) != "", Pending: fresh, Blocked: blocked()}
+}
+
+const notice = "isotopo: Usage statistics are on by default. No diagrams or prompts are sent.\n" +
+	"Opt out: isotopo telemetry disable   https://iso-topology.beauty/privacy"
+
+// StartDefault claims a brand new profile exactly once. Only foreground
+// entry points can do this. A failed notice leaves the directory opted out.
+func StartDefault(out io.Writer) bool {
+	if blocked() != "" {
+		return false
+	}
+	path, err := configPath()
+	if err != nil {
+		return false
+	}
+	dir := filepath.Dir(path)
+	if !absent(dir) || os.MkdirAll(filepath.Dir(dir), 0700) != nil || os.Mkdir(dir, 0700) != nil {
+		return false
+	}
+	// Studio uses an inline notice in place of a terminal.
+	if out != nil {
+		if _, err := fmt.Fprintln(out, notice); err != nil {
+			return false
+		}
+	}
+	// Publish only if a concurrent explicit change has not taken precedence.
+	if absent(offFile(path)) && rotate(path, true) == nil && !absent(offFile(path)) {
+		_ = os.Remove(path)
+	}
+	return true
+}
+
+func firstUse(surface, op string) bool {
+	return slices.Contains(operations[surface], op) && StartDefault(os.Stderr)
+}
+
+func SetEnabled(enabled bool) error {
+	path, err := configPath()
+	if err != nil {
+		return err
+	}
+	if enabled && blocked() != "" {
+		return fmt.Errorf("telemetry blocked by %s", blocked())
+	}
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0700); err != nil {
+		return err
+	}
+	if info, err := os.Lstat(dir); err != nil || !info.IsDir() {
+		return errors.New("invalid telemetry directory")
+	}
+	if enabled {
+		if savedID(path) != "" {
+			return nil
+		}
+		if err := rotate(path, false); err != nil {
+			return err
+		}
+		if err := os.Remove(offFile(path)); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		return nil
+	}
+	// Existence alone blocks sending, even if a write was interrupted.
+	f, err := os.OpenFile(offFile(path), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err == nil {
+		err = f.Close()
+	}
+	if err != nil && !errors.Is(err, os.ErrExist) {
+		return err
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return nil
+}
+
+func rotate(path string, exclusive bool) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
 		return err
 	}
@@ -79,6 +188,9 @@ func rotate(path string) error {
 	}
 	if closeErr != nil {
 		return closeErr
+	}
+	if exclusive {
+		return os.Link(f.Name(), path)
 	}
 	return os.Rename(f.Name(), path)
 }
@@ -99,37 +211,34 @@ func Command(args []string, version string, out io.Writer) error {
 		fmt.Fprintln(out, string(payload("00000000000000000000000000000000", "cli", "render", "ok", version)))
 		fmt.Fprintln(out, "Local example only. The zero ID stands for a random installation ID.")
 		return nil
-	case "enable":
-		if why := blocked(); why != "" {
-			return fmt.Errorf("telemetry blocked by %s", why)
-		}
-		if readID(path) == "" {
-			if err := rotate(path); err != nil {
-				return err
-			}
+	case "enable", "disable":
+		if err := SetEnabled(args[0] == "enable"); err != nil {
+			return err
 		}
 	case "reset":
-		if readID(path) != "" {
-			if err := rotate(path); err != nil {
+		if savedID(path) != "" {
+			if err := rotate(path, false); err != nil {
 				return err
 			}
-		}
-	case "disable":
-		if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
-			return err
 		}
 	default:
 		return errors.New(usage)
 	}
 	state := "off"
-	if readID(path) != "" {
+	pref := Status()
+	if pref.Pending {
+		state = "on by default (no events sent yet)"
+	} else if pref.Enabled {
 		state = "on"
 	}
 	if why := blocked(); why != "" {
 		state = "off (blocked by " + why + ", saved setting: " + state + ")"
 	}
-	fmt.Fprintf(out, "Telemetry: %s\nSettings: %s\n", state, path)
-	fmt.Fprintln(out, "Optional CLI, MCP and local Studio usage counts via Cloudflare to PostHog US.")
-	fmt.Fprintln(out, "Run isotopo telemetry preview to inspect the fields. Disable removes the local ID.")
+	fmt.Fprintf(out, "Telemetry: %s\nSettings: %s\n", state, filepath.Dir(path))
+	fmt.Fprintln(out, "Shared by the CLI, MCP server and local Studio.")
+	if pref.Enabled {
+		fmt.Fprintln(out, "Turn off: isotopo telemetry disable")
+	}
+	fmt.Fprintln(out, "Privacy: https://iso-topology.beauty/privacy")
 	return nil
 }

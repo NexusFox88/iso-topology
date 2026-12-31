@@ -4,10 +4,12 @@ sidebarTitle: "安装与版本"
 description: "安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。"
 ---
 
+新配置默认开启使用统计。可在首次使用前设置 `ISOTOPO_TELEMETRY=0`，或运行 `isotopo telemetry disable` 持久关闭。 [查看隐私设置](/zh/privacy)
+
 只想在编辑器里画图？[安装 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[画第一条连线](/zh/integrations/vscode)，或[用 Cursor 打开工程](/zh/integrations/cursor)。扩展自带渲染器。下文介绍终端和 Agent 如何调用本地工具。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.33.1
+## 安装稳定版 — v0.34.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -80,7 +82,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.33.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.33.1).
+[下载 v0.34.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.34.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

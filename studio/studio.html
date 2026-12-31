@@ -29,9 +29,32 @@
   <span class="save-policy" role="status" aria-live="polite">Local file · auto-save</span>
   <button id="save-retry" hidden onclick="overwriteFile()" data-i18n="retry_save">Retry save</button>
   <span class="spacer"></span>
+  <button id="privacy-open" hidden aria-haspopup="dialog" data-i18n="privacy">Privacy</button>
   <button id="langtoggle" class="langbtn" onclick="toggleLang()" data-i18n-title="lang_title" title="Language · 语言">EN</button>
   <span id="live">checking renderer…</span>
 </header>
+<aside id="privacy-notice" hidden role="status">
+  <span data-i18n="privacy_notice"></span>
+  <button id="privacy-disable" data-i18n="privacy_manage"></button>
+  <button id="privacy-dismiss" data-i18n="privacy_dismiss"></button>
+</aside>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title">
+  <h2 id="privacy-title" data-i18n="privacy"></h2>
+  <p data-i18n="privacy_scope"></p>
+  <label for="privacy-share"><span data-i18n="privacy_share"></span>
+    <input type="checkbox" role="switch" id="privacy-share" aria-describedby="privacy-status" disabled>
+  </label>
+  <output id="privacy-status" aria-live="polite"></output>
+  <p data-i18n="privacy_excluded"></p>
+  <details>
+    <summary data-i18n="privacy_more"></summary>
+    <p data-i18n="privacy_fields"></p>
+    <p data-i18n="privacy_destination"></p>
+  </details>
+  <div class="privacy-actions"><a id="privacy-policy" target="_blank" rel="noopener noreferrer" data-i18n="privacy_policy"></a>
+    <form method="dialog"><button data-i18n="privacy_done"></button></form>
+  </div>
+</dialog>
 <div id="save-conflict" hidden role="alert">
   <span data-i18n="file_conflict">The file changed elsewhere. Auto-save paused. Download your draft before reloading.</span>
   <button id="keep-draft" type="button" data-i18n="keep_draft">Download draft</button>

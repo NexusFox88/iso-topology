@@ -14,6 +14,7 @@ description: "在本地读取文件、预览改动并在保存时检查冲突。
 
 | 接口 | 输入 | 返回与行为 |
 |---|---|---|
+| `POST /api/privacy` | `X-Isotopo-Privacy` | 仅限本地 Studio 同源请求。用 `status`、`open`、`enable` 或 `disable` 查看设置、登记首次打开或更改[使用统计](/zh/privacy)。不传工程和标识。 |
 | `GET /api/ping` | — | 检查进程是否可用。 |
 | `GET /api/source` | — | 读取磁盘文件和 ETag。 |
 | `POST /api/render` | `source · ?format, projection` | 在内存中生成 SVG 和诊断结果。 |

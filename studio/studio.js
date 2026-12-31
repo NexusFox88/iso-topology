@@ -112,6 +112,14 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
+    privacy:"Privacy", privacy_scope:"Shared by the CLI, MCP server and Studio for this user.",
+    privacy_share:"Share usage statistics", privacy_notice:"Usage statistics are on by default. Diagrams and prompts are excluded.",
+    privacy_manage:"Turn off", privacy_dismiss:"Dismiss", privacy_done:"Done", privacy_policy:"Privacy policy ↗",
+    privacy_excluded:"Reports exclude diagrams, prompts, file paths and error messages.",
+    privacy_more:"What gets sent?", privacy_fields:"Each event includes a random installation ID, interface, operation, result, app version, OS and CPU architecture.",
+    privacy_destination:"Cloudflare sees the connection IP and forwards events to PostHog US with a placeholder IP. Turning this off removes the local ID and leaves past events intact.",
+    privacy_on:"On · A random installation ID links reports.", privacy_off:"Off · No usage statistics are sent.",
+    privacy_block:"Reporting paused by", privacy_error:"Couldn’t verify the setting. Run isotopo telemetry status.", privacy_wait:"Checking…",
     nodes:"Nodes", issues:"Issues", no_issues:"No issues in the current render.", properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
     canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
     guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
@@ -158,6 +166,14 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
+    privacy:"隐私", privacy_scope:"当前用户的 CLI、MCP 和 Studio 共用此设置。",
+    privacy_share:"分享使用统计", privacy_notice:"使用统计默认开启，不包含图纸和提示词。",
+    privacy_manage:"关闭统计", privacy_dismiss:"收起", privacy_done:"完成", privacy_policy:"隐私说明 ↗",
+    privacy_excluded:"不发送图纸、提示词、路径或错误原文。",
+    privacy_more:"会发送哪些数据？", privacy_fields:"每条事件包含随机安装标识、使用入口、操作、结果、版本、操作系统和 CPU 架构。",
+    privacy_destination:"Cloudflare 能看到连接 IP，转发至美国区 PostHog 时使用占位 IP。关闭后会移除本地标识，已发送的记录仍会保留。",
+    privacy_on:"已开启，使用随机安装标识关联记录。", privacy_off:"已关闭，不再发送使用统计。",
+    privacy_block:"已暂停上报，限制来自", privacy_error:"无法确认设置，请运行 isotopo telemetry status。", privacy_wait:"正在检查…",
     nodes:"节点", issues:"问题", no_issues:"当前图形未发现问题。", properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
     canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
     guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
@@ -3557,4 +3573,57 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
    const [centerX,centerY]=screenToWorldDelta(x-tx,y-ty);
    choose(ref,'',{centerX,centerY,parent:id,view:isTopView()?'top':'iso'});
  });
+})();
+
+// Only a Studio served from a local file has an account preference endpoint.
+(function privacySettings(){
+  if (!diskRevision || location.protocol !== 'http:') return;
+  const item = name => document.getElementById('privacy-'+name);
+  const dialog = item('dialog'), toggle = item('share'), notice = item('notice');
+  let request = 0;
+  async function sync(action) {
+    const current = ++request;
+    toggle.disabled = true;
+    item('status').textContent = L('privacy_wait');
+    try {
+      const response = await fetch('/api/privacy', {
+        method:'POST', mode:'same-origin', headers:{'X-Isotopo-Privacy':action}
+      });
+      if (!response.ok) throw new Error();
+      const pref = await response.json();
+      if (current !== request) return;
+      toggle.checked = pref.enabled;
+      toggle.disabled = Boolean(pref.blocked && !pref.enabled);
+      item('status').textContent = pref.blocked ? L('privacy_block')+' '+pref.blocked : L(pref.enabled?'privacy_on':'privacy_off');
+      if (action === 'open' && pref.first) notice.hidden = false;
+      if (action === 'disable' && !pref.enabled && !notice.hidden) {
+        item('disable').hidden = true;
+        const text = notice.querySelector('span');
+        text.dataset.i18n = 'privacy_off';
+        text.textContent = L('privacy_off');
+        return;
+      }
+      if (!pref.enabled || pref.blocked) notice.hidden = true;
+    } catch {
+      if (current === request) item('status').textContent = L('privacy_error');
+    }
+  }
+  function show(){
+    item('policy').href='https://iso-topology.beauty/'+(UILANG==='zh'?'zh/':'')+'privacy';
+    notice.hidden = true;
+    dialog.showModal();
+    sync('status');
+  }
+  dialog.addEventListener('keydown', event => event.stopPropagation());
+  item('open').hidden = false;
+  item('open').onclick = show;
+  item('disable').onclick = async () => {
+    item('disable').disabled = true;
+    await sync('disable');
+    item('disable').disabled = false;
+    if (!notice.hidden && !item('disable').hidden) show();
+  };
+  item('dismiss').onclick = () => {notice.hidden=true;};
+  toggle.onchange = () => sync(toggle.checked?'enable':'disable');
+  sync('open');
 })();

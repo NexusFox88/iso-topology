@@ -432,6 +432,7 @@ def options(zh):
 
 ROUTES = """
 :Source and preview|图源与预览
+POST privacy|X-Isotopo-Privacy|Same-origin local Studio only. Use `status`, `open`, `enable` or `disable` to check the setting, register the first open or update [usage statistics](/privacy). No project body or ID.|仅限本地 Studio 同源请求。用 `status`、`open`、`enable` 或 `disable` 查看设置、登记首次打开或更改[使用统计](/zh/privacy)。不传工程和标识。
 GET ping|—|Check that the server is listening.|检查进程是否可用。
 GET source|—|Read the current file and ETag.|读取磁盘文件和 ETag。
 POST render|source · ?format, projection|Preview SVG and diagnostics in memory.|在内存中生成 SVG 和诊断结果。

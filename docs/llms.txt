@@ -114,6 +114,7 @@
 - [Edit an architecture diagram with Cursor Agent](https://iso-topology.beauty/integrations/cursor.md): Give Cursor Agent a copy of a data pipeline. Add an alert branch, check all six original routes and refine the result on the iso-topology canvas.
 - [Keep an Obsidian note and a diagram in sync](https://iso-topology.beauty/integrations/obsidian.md): Open a sample vault, check the same cable in two notes and recover a conflicting draft without overwriting a colleague’s edit.
 - [Draw an architecture diagram in VS Code](https://iso-topology.beauty/integrations/vscode.md): Connect an API to a cache in VS Code, save the editable diagram, then use a real network change to check wiring in Git and export a 2.5D view.
+- [Usage statistics and privacy](https://iso-topology.beauty/privacy.md): Turn reporting off for the CLI, MCP server and local Studio, inspect the fields and change the installation ID.
 - [Draw your first architecture diagram](https://iso-topology.beauty/quickstart.md): Give a coding agent a four-part order system. Move reporting reads to a replica, check the two unchanged connections and reopen the project in Studio.
 - [Technical reference](https://iso-topology.beauty/reference.md): Look up an option, inspect a request or trace a rendering problem.
 - [Go library and APIs](https://iso-topology.beauty/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
@@ -247,6 +248,7 @@
 - [在 Cursor 里用 Agent 改架构图，怎么检查改动？](https://iso-topology.beauty/zh/integrations/cursor.md): 让 Cursor Agent 给数据管道加一条告警分支。在 iso-topology 里对比改动，核对原有六条路由，再手动微调并交付。
 - [让 Obsidian 笔记和架构图共用一份工程](https://iso-topology.beauty/zh/integrations/obsidian.md): 用离线示例打开笔记库，检查两篇笔记里的同一根线，保留同事的改动并找回自己的草稿。
 - [在 VS Code 里画架构图、核对连线](https://iso-topology.beauty/zh/integrations/vscode.md): 从订单服务和缓存画起，保存一份可编辑工程。跟着机房换线案例核对 Git 里的变更，再用同一份工程导出布线图和 2.5D 架构图。
+- [使用统计与隐私](https://iso-topology.beauty/zh/privacy.md): 关闭 CLI、MCP 服务和本地 Studio 的使用统计，查看上报字段并更换安装标识。
 - [和 Agent 画第一张架构图](https://iso-topology.beauty/zh/quickstart.md): 画出订单和报表访问数据库的路径，把报表查询改到只读副本，核对另外两条线，再用 Studio 调整布局。
 - [技术参考](https://iso-topology.beauty/zh/reference.md): 查询参数、核对接口，或定位渲染问题。
 - [在 Go 应用中绘制和编辑架构图](https://iso-topology.beauty/zh/reference/api.md): 从内存中的 YAML 生成 SVG，读取诊断并对图源应用可撤销的编辑。

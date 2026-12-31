@@ -160,6 +160,7 @@ func studioHandler(in string) (http.Handler, error) {
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	mux.Handle("POST /api/privacy", studioPrivacy())
 	var saves sync.Mutex
 	if projectMode {
 		mux.Handle("POST /api/project-delivery", http.NewCrossOriginProtection().Handler(studioDelivery(absIn, &saves)))
@@ -313,7 +314,7 @@ func studioHandler(in string) (http.Handler, error) {
 			return false
 		}
 		w.Header().Set("ETag", studioFileTag(data))
-		if r.Header.Get("DNT") != "1" && r.Header.Get("Sec-GPC") != "1" {
+		if browserBlock(r) == "" {
 			telemetry.Record("studio", "save", "ok", versionString())
 		}
 		return true
@@ -737,6 +738,7 @@ func studioHandler(in string) (http.Handler, error) {
 		res, _ := render(context.Background(), sourceLang, data, "", options)
 		svg := res.svg
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("X-Frame-Options", "DENY")
 		// Never let the browser serve a stale Studio page — the template
 		// changes between builds and a cached copy would run old JS (the
 		// source of the "still teleports after I fixed it" reports).
@@ -793,6 +795,5 @@ func serveFile(in string) error {
 	} else {
 		fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
 	}
-	telemetry.Record("studio", "open", "ok", versionString())
 	return http.Serve(listener, handler)
 }

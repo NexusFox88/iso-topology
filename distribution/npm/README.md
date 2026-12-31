@@ -14,6 +14,8 @@ of the drawing; you do not need to deploy them to create the diagram.
 
 [View SVG](https://nexusfox88.github.io/iso-topology/files/b6ee967c069487bb59827d519e8291a9dcc3b8341f5922dad7d4daf0f305b209/before.svg) · [Download editable project](https://nexusfox88.github.io/iso-topology/files/bde4c366a413a4853638f0143c63c59f10e7f9dddc6ccaed1831bd6e40cac20f/before.isotopo.json) · [View source](https://nexusfox88.github.io/iso-topology/files/75df2766841aecfac2f900a546f5df1f19d21fbc8c794402ac3088a2323cad55/before.yaml)
 
+Usage statistics are on by default for new installations. Diagrams, prompts and paths are excluded. Run `isotopo telemetry disable` to turn reporting off, or set `ISOTOPO_TELEMETRY=0` for one process. [Privacy settings](https://iso-topology.beauty/privacy)
+
 ## Try a change
 
 - [Which devices go offline when you shut down a switch?](https://iso-topology.beauty/guides/switch-shutdown) Trace one cable and give the installer a rack drawing and port list.

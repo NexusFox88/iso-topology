@@ -325,6 +325,9 @@
     <loc>https://iso-topology.beauty/integrations/vscode</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/privacy</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/quickstart</loc>
   </url>
   <url>
@@ -722,6 +725,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/integrations/vscode</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/privacy</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/quickstart</loc>

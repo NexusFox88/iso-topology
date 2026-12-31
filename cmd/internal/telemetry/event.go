@@ -110,7 +110,9 @@ func send(id string, b []byte, budget time.Duration) {
 }
 
 func CLI(op, version string, code int, failed bool) {
-	submit(op, version, code, failed, launch)
+	if !firstUse("cli", op) {
+		submit(op, version, code, failed, launch)
+	}
 }
 
 func submit(op, version string, code int, failed bool, dispatch func([]byte)) {
@@ -133,6 +135,9 @@ func submit(op, version string, code int, failed bool, dispatch func([]byte)) {
 var slots = make(chan struct{}, 4)
 
 func Record(surface, operation, result, version string) {
+	if surface == "mcp" && firstUse(surface, operation) {
+		return
+	}
 	id := consent()
 	if id == "" {
 		return

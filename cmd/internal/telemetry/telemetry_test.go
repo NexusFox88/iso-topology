@@ -45,7 +45,7 @@ func TestConsentLifecycle(t *testing.T) {
 		}
 		return out.String()
 	}
-	if !strings.Contains(run("status"), "off") || !strings.Contains(run("preview"), "00000000000000000000000000000000") {
+	if !strings.Contains(run("status"), "on by default") || !strings.Contains(run("preview"), "00000000000000000000000000000000") {
 		t.Fatal("default")
 	}
 	run("reset")

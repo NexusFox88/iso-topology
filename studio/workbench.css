@@ -287,3 +287,29 @@ header #save-retry{border-color:#d5a295;background:#fff8f5;color:#9c4738}
 #save-conflict:not([hidden]){display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 16px;background:#fff4da;color:#563c0d;border-block:1px solid #ddcba4;line-height:1.45}
 #keep-draft{background:#563c0d;color:white;border:0;padding:6px 12px}
 #keep-draft:hover{background:#392604}
+
+/* Local preferences stay outside the diagram and the project undo history. */
+#privacy-open{background:transparent;border-color:transparent;box-shadow:none;color:#495460;min-height:28px;padding:3px 6px;white-space:nowrap}
+#privacy-open:hover{background:#e9edf0}
+#privacy-notice:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:5px 12px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12px}
+#privacy-notice button:not([hidden]){border:0;box-shadow:none;color:var(--accent-deep);min-height:26px;padding:2px 6px}
+#privacy-dialog{width:min(420px,94vw);max-height:90dvh;padding:24px;background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);font:14px/1.5 var(--ui-sans)}
+#privacy-dialog::backdrop{background:rgba(27,34,44,.32)}
+#privacy-dialog h2{margin:0;font-size:20px;letter-spacing:-.025em}
+#privacy-dialog p{margin:8px 0 16px;color:#4e5966}
+#privacy-dialog details{margin:0 0 18px}
+#privacy-dialog summary{cursor:pointer;font-weight:500}
+#privacy-dialog details p{font-size:13px}
+#privacy-notice #privacy-dismiss{color:#56616c}
+@media(max-width:600px){#privacy-notice:not([hidden]){justify-content:flex-start;gap:4px}#privacy-notice span{flex-basis:100%}}
+#privacy-dialog label,.privacy-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:16px;font-weight:600}
+#privacy-dialog output{display:block;margin:4px 0 20px;color:#536271;font-size:12px}
+#privacy-share{appearance:none;width:38px;height:22px;padding:3px;border:0;border-radius:12px;background:#757e89;cursor:pointer;margin:0}
+#privacy-share::before{content:"";display:block;width:16px;height:16px;background:white;border-radius:50%}
+#privacy-share:checked{background:var(--accent)}
+#privacy-share:checked::before{transform:translateX(16px)}
+#privacy-share:disabled{opacity:.55;cursor:default}
+#privacy-share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.privacy-actions a{font-size:13px;color:var(--accent-deep)}
+.privacy-actions button{padding:6px 18px;background:var(--fg);color:var(--panel)}
+@media(forced-colors:active){#privacy-share{appearance:auto}#privacy-share::before{display:none}}
