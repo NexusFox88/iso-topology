@@ -224,6 +224,18 @@ Open `out/topology.svg`, or the local URL printed by `serve` to edit the source 
 | Embed rendering and editing in Go | [Go API](https://iso-topology.beauty/reference/api) · [Package reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | Author the full scene | [YAML reference](https://iso-topology.beauty/reference/dsl-yaml) · [Agent recipes](https://iso-topology.beauty/agent/RECIPES) |
 
+## Optional usage statistics
+
+Usage reporting is **off by default**. Run `isotopo telemetry preview` to see a sample without sending anything. Use `isotopo telemetry enable` to opt in for the CLI, local MCP server and local Studio on this account. Check with `isotopo telemetry status`.
+
+Each event contains a random installation ID, CLI/MCP/Studio operation, outcome, release version, OS family and CPU architecture. Studio counts server starts and successful saves, including autosaves. No diagram content, prompts, arguments, paths, error messages or account details are sent. The Go library, SDK bridge and exported files do not report usage.
+
+Cloudflare receives the connection IP and forwards only [allowlisted operations](cmd/internal/telemetry/events.json) and the fields above to PostHog US. The relay replaces the IP with a fixed placeholder and disables geolocation and person profiles. Events with the same ID can be linked over time.
+
+- `isotopo telemetry disable` removes the local ID. `isotopo telemetry reset` rotates it if enabled. Neither deletes past events.
+- Set `ISOTOPO_TELEMETRY=0`, `DO_NOT_TRACK=1`, `DNT=1` or `CI=true` to suppress reporting for a process. Environment variables alone cannot opt you in.
+- Delivery is best effort. Failed events are dropped without retries or disk queues.
+
 ## Build with us
 
 For rendering issues, please include the smallest diagram that reproduces the problem, a screenshot and the result you expected.

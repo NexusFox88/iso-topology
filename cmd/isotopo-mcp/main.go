@@ -29,6 +29,7 @@ import (
 	"time"
 
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/telemetry"
 	"github.com/NexusFox88/iso-topology/internal/provider"
 )
 
@@ -73,9 +74,10 @@ func main() {
 	// Retain a single ordered worker, but keep reading cancellation messages
 	// while the renderer is busy. Bound outstanding copies of project data.
 	type job struct {
-		req    rpcRequest
-		ctx    context.Context
-		cancel context.CancelFunc
+		req       rpcRequest
+		ctx       context.Context
+		cancel    context.CancelFunc
+		operation string
 	}
 	jobs := make(chan job, 4)
 	var pending sync.Map
@@ -98,6 +100,14 @@ func main() {
 			if err := out.Encode(resp); err != nil {
 				fmt.Fprintln(os.Stderr, "isotopo-mcp: write:", err)
 				os.Exit(1)
+			}
+			if j.req.Method == "tools/call" && strings.HasPrefix(j.operation, "iso_") {
+				result := "ok"
+				fields, _ := resp.Result.(map[string]any)
+				if resp.Error != nil || fields["isError"] == true {
+					result = "error"
+				}
+				telemetry.Record("mcp", strings.TrimPrefix(j.operation, "iso_"), result, serverVersion)
 			}
 		}
 	}()
@@ -126,7 +136,7 @@ func main() {
 		if req.Method == "tools/call" && json.Unmarshal(req.Params, &tool) == nil && (tool.Name == "iso_views" || tool.Name == "iso_motion" || tool.Name == "iso_review") {
 			pending.Store(string(req.ID), cancel)
 		}
-		jobs <- job{req, ctx, cancel}
+		jobs <- job{req, ctx, cancel, tool.Name}
 	}
 	close(jobs)
 	<-done

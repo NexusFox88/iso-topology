@@ -92,6 +92,7 @@ func usage() {
   isotopo cloud index --provider NAME --version VERSION --source ORIGIN --license TERMS [--portable] <directory|icons.zip> <new.zip>
   isotopo cloud check|install <directory|pack.zip>
   isotopo doctor
+  isotopo telemetry status|preview|enable|disable|reset  (optional, off by default)
   isotopo version
   `+driftUsage+`
   `+networkUsage+`

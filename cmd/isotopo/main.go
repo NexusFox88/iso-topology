@@ -23,6 +23,7 @@ import (
 	"os"
 
 	"github.com/NexusFox88/iso-topology/cmd/internal/bridge"
+	"github.com/NexusFox88/iso-topology/cmd/internal/telemetry"
 )
 
 func main() {
@@ -31,6 +32,11 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "telemetry":
+		if err := telemetry.Command(os.Args[2:], versionString(), os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
 	case "bridge":
 		if len(os.Args) == 3 && (os.Args[2] == "--help" || os.Args[2] == "-h") {
 			fmt.Println(`isotopo bridge < request.json
@@ -56,17 +62,22 @@ Exit status 0 indicates success and 2 indicates failure.`)
 		}
 	case "drift":
 		code, err := driftCommand(os.Args[2:], os.Stdout)
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "drift:", err)
 		}
 		os.Exit(code)
 	case "network":
-		if err := networkCommand(os.Args[2:], os.Stdout); err != nil {
+		err := networkCommand(os.Args[2:], os.Stdout)
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "network:", err)
 			os.Exit(1)
 		}
 	case "cloud":
-		if err := cloudCommand(os.Args[2:]); err != nil {
+		err := cloudCommand(os.Args[2:])
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "cloud:", err)
 			os.Exit(1)
 		}
@@ -88,6 +99,7 @@ Exit status 0 indicates success and 2 indicates failure.`)
 		}
 	case "motion":
 		code, err := motionCommand(os.Args[2:], os.Stdout)
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "motion:", err)
 		}
@@ -95,24 +107,31 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			os.Exit(code)
 		}
 	case "bundle":
-		if err := bundleCommand(os.Args[2:], os.Stdout); err != nil {
+		err := bundleCommand(os.Args[2:], os.Stdout)
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "bundle:", err)
 			os.Exit(1)
 		}
 	case "verify":
 		code, err := verifyCommand(os.Args[2:], os.Stdout)
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "verify:", err)
 			os.Exit(2)
 		}
 		os.Exit(code)
 	case "review":
-		if err := reviewCommand(os.Args[2:], os.Stdout); err != nil {
+		err := reviewCommand(os.Args[2:], os.Stdout)
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(2)
 		}
 	case "design":
-		if err := designCommand(os.Args[2:]); err != nil {
+		err := designCommand(os.Args[2:])
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
@@ -128,6 +147,7 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			os.Exit(2)
 		}
 		code, err := renderFile(args[0], args[1])
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
@@ -140,6 +160,7 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			os.Exit(2)
 		}
 		code, err := snapshotFile(args[0], args[1])
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
@@ -171,6 +192,7 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			os.Exit(2)
 		}
 		code, err := repairFile(args[0], flagWrite)
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
@@ -182,6 +204,7 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			os.Exit(2)
 		}
 		code, err := validateFile(os.Args[2])
+		report(code, err)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
@@ -199,7 +222,9 @@ Exit status 0 indicates success and 2 indicates failure.`)
 		if len(os.Args) == 4 {
 			outDir = os.Args[3]
 		}
-		if err := evaluateFile(os.Args[2], outDir); err != nil {
+		err := evaluateFile(os.Args[2], outDir)
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
@@ -211,7 +236,9 @@ Exit status 0 indicates success and 2 indicates failure.`)
 			usage()
 			os.Exit(2)
 		}
-		if err := previewFile(args[0], args[1], args[2:]); err != nil {
+		err = previewFile(args[0], args[1], args[2:])
+		report(0, err)
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
@@ -219,4 +246,13 @@ Exit status 0 indicates success and 2 indicates failure.`)
 		usage()
 		os.Exit(2)
 	}
+}
+
+func report(code int, err error) {
+	for _, arg := range os.Args[2:] {
+		if arg == "--help" || arg == "-h" {
+			return
+		}
+	}
+	telemetry.CLI(os.Args[1], versionString(), code, err != nil)
 }

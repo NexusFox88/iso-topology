@@ -223,6 +223,18 @@ isotopo serve scene.d2
 | 在 Go 中集成渲染与编辑 | [Go API](https://iso-topology.beauty/reference/api) · [包参考](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | 编写完整场景 | [YAML 参考](https://iso-topology.beauty/reference/dsl-yaml) · [Agent 配方](https://iso-topology.beauty/agent/RECIPES) |
 
+## 可选的使用统计
+
+使用统计**默认关闭**。先运行 `isotopo telemetry preview` 在本地查看示例，预览不会发送数据。运行 `isotopo telemetry enable` 后，当前系统用户的 CLI、本地 MCP 服务和本地 Studio 共用这项设置。用 `isotopo telemetry status` 查看当前状态。
+
+每条事件只包含随机安装标识、使用入口、操作类型、结果、版本、操作系统类别和 CPU 架构。Studio 统计本地服务启动和成功保存的次数，包括自动保存。不会发送图纸、提示词、命令参数、文件路径、报错原文或账号信息。Go 库、SDK 桥接接口和导出文件不发送遥测。
+
+Cloudflare 接收请求时能看到连接 IP。转发服务仅将[允许的操作](cmd/internal/telemetry/events.json)和上述字段发送到美国区 PostHog，使用固定占位地址替代 IP，并关闭地理位置解析和个人档案。同一安装标识的多次操作可以关联。
+
+- `isotopo telemetry disable` 关闭统计并删除本地标识。`isotopo telemetry reset` 在已开启时更换标识。两者均不删除已上报的历史事件。
+- 设置 `ISOTOPO_TELEMETRY=0`、`DO_NOT_TRACK=1`、`DNT=1` 或 `CI=true` 可禁止当前进程上报。单独设置环境变量无法开启统计。
+- 发送失败就丢弃，不重试，不在磁盘上缓存。
+
 ## 一起打磨它
 
 反馈渲染问题时，请附上能复现问题的最小图源、截图和预期效果。

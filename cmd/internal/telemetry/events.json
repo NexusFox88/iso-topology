@@ -1,0 +1,5 @@
+{
+  "cli": ["render", "snapshot", "validate", "review", "verify", "repair", "motion", "network", "bundle", "design", "drift", "cloud", "evaluate", "preview"],
+  "mcp": ["render", "snapshot", "validate", "review", "repair", "motion", "network", "design", "evaluate", "preview", "views", "node_appearance"],
+  "studio": ["open", "save"]
+}

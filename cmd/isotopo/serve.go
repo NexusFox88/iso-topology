@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/telemetry"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
 	"github.com/NexusFox88/iso-topology/internal/provider"
@@ -312,6 +313,9 @@ func studioHandler(in string) (http.Handler, error) {
 			return false
 		}
 		w.Header().Set("ETag", studioFileTag(data))
+		if r.Header.Get("DNT") != "1" && r.Header.Get("Sec-GPC") != "1" {
+			telemetry.Record("studio", "save", "ok", versionString())
+		}
 		return true
 	}
 	mux.HandleFunc("POST /api/save", func(w http.ResponseWriter, r *http.Request) {
@@ -789,5 +793,6 @@ func serveFile(in string) error {
 	} else {
 		fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
 	}
+	telemetry.Record("studio", "open", "ok", versionString())
 	return http.Serve(listener, handler)
 }
