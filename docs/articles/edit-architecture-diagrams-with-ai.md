@@ -6,6 +6,8 @@ description: "A reproducible architecture-diagram edit: insert a queue between A
 
 <div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/edit-architecture-diagrams-with-ai" hrefLang="zh">简体中文</a></div>
 
+Already have a diagram in Git? [Try a one-cable change](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office). Switch between plan and isometric views, then compare the [ticket](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json) with the two saved projects.
+
 [Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
 To test your own edit, work on a copy of the [starting project](/assets/articles/queue-edit/before.isotopo.json) and [check the saved positions and ports offline](/evaluation).

@@ -57,7 +57,7 @@
 - [LangChain agent architecture diagram](https://iso-topology.beauty/examples/langchain-agent-architecture.md): Render a LangChain-style agent architecture from YAML, including runtime, models, retrieval, MCP tools and observability.
 - [LangChain agent with checkpoints](https://iso-topology.beauty/examples/langchain-agent-loop.md): Follow the model/tool loop and its saved state.
 - [Which tools should a LangChain supervisor see?](https://iso-topology.beauty/examples/langchain-multi-agent.md): One return request, two specialists. Trace who can read the order and who only needs the product category.
-- [Why did a LangChain SQL agent count one order twice?](https://iso-topology.beauty/examples/langchain-sql-agent.md): Two orders at 30 dollars each should add up to 60. Trace the query that returned 90.
+- [LangChain SQL agent architecture: why did two orders total $90?](https://iso-topology.beauty/examples/langchain-sql-agent.md): Two orders at 30 dollars each should add up to 60. Trace the query that returned 90.
 - [Layered infrastructure diagram](https://iso-topology.beauty/examples/layered-platform.md): A reproducible layered infrastructure diagram with complete source, rendering commands, and practical modifications.
 - [Generate a report without holding the request open](https://iso-topology.beauty/examples/microservices.md): An editable asynchronous report workflow: durable job submission, a PDF worker, publication ordering, status polling and signed downloads. Three views with reusable source.
 - [Multi-tenant SaaS: shared entry, separate tenant data](https://iso-topology.beauty/examples/multi-tenant-saas.md): An editable SaaS architecture with a shared identity and routing layer, dedicated tenant workloads and databases, and concrete cross-tenant access checks.
@@ -74,14 +74,14 @@
 - [Replicas and annotations](https://iso-topology.beauty/getting-started/04-replicas-annotations.md): Add stacked replicas, explanatory callouts, and an isometric grid.
 - [Add an architecture diagram to your GitHub README](https://iso-topology.beauty/getting-started/05-publishing.md): Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git.
 - [How can I add Redis without moving the rest of my diagram?](https://iso-topology.beauty/guides/add-cache-without-reflow.md): Catch a missing Kubernetes Service, ask an agent to add one cache and reject changes to the 24 existing positions and 27 routes in Git.
-- [Draw an AWS architecture diagram](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture.md): Trace a database write across two Availability Zones or add an SQS queue to an ECS diagram without moving the existing services.
+- [AWS topology diagram: trace a write across two Availability Zones](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture.md): Trace a database write across two Availability Zones or add an SQS queue to an ECS diagram without moving the existing services.
 - [How to create and revise an architecture diagram with an AI agent](https://iso-topology.beauty/guides/ai-architecture-diagram-workflow.md): A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
 - [Show a request moving through a diagram](https://iso-topology.beauty/guides/animate-a-path.md): Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
 - [Draw an architecture diagram from your repository](https://iso-topology.beauty/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Trace a request, record the relevant files, and keep the drawing up to date.
 - [Build and refine a diagram from YAML](https://iso-topology.beauty/guides/build.md): Start with three nodes, arrange them, inspect a route and publish a readable drawing.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.beauty/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.beauty/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
-- [Draw an architecture diagram from code with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram.md): Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
+- [Create and edit architecture diagrams with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram.md): Trace a Python app or move a reporting query to an RDS replica. Open the editable project in Studio and check the change with a local MCP server.
 - [Render a D2 diagram with the CLI](https://iso-topology.beauty/guides/cli-quickstart.md): Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README.
 - [Edit a cloud diagram across two zones](https://iso-topology.beauty/guides/cloud-services.md): Open a dual-zone AWS project, adjust the load balancer ports, then check the same services in a top view. Includes 15 offline projects.
 - [Connect nodes, ports, and routes](https://iso-topology.beauty/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
@@ -188,7 +188,7 @@
 - [LangChain 应用的系统边界](https://iso-topology.beauty/zh/examples/langchain-agent-architecture.md): 把客户端、运行时、记忆和工具分开放。先找到用户请求，再沿调用关系找到真正执行工具的组件。
 - [LangChain 与检查点 · 工具返回结果后，谁来决定下一步？](https://iso-topology.beauty/zh/examples/langchain-agent-loop.md): 读图时先从模型找到工具调用，再沿返回线回到下一次推理。一次请求可能绕行多次。检查点保存的是可供恢复的状态，不能代替工具本身的执行结果。
 - [LangChain 多 Agent 架构里，主管需要哪些工具？](https://iso-topology.beauty/zh/examples/langchain-multi-agent.md): 一笔退货申请要查订单和政策。沿两条分支看看，谁需要知道订单号？
-- [LangChain SQL Agent 为什么多算了一笔订单？](https://iso-topology.beauty/zh/examples/langchain-sql-agent.md): 两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。
+- [LangChain SQL Agent 架构图：两笔订单为什么算出了 90 元？](https://iso-topology.beauty/zh/examples/langchain-sql-agent.md): 两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。
 - [用高度区分平台层次](https://iso-topology.beauty/zh/examples/layered-platform.md): 把平台拆成上下几层，同一层的服务横向排列。图中的高度用于区分职责，不能用来推断设备尺寸。
 - [异步生成报表 · 任务什么时候才可以标成完成？](https://iso-topology.beauty/zh/examples/microservices.md): 提交请求和生成 PDF 分属两个时段。任务获准执行时文件还不存在。如果先把状态改成完成，再写文件，下载者会遇到空窗期。
 - [多租户 SaaS · 共用一个入口，怎样避免读错租户的数据？](https://iso-topology.beauty/zh/examples/multi-tenant-saas.md): 从网关沿租户 A 的请求追到数据库，再以租户 B 的身份重复一遍。入口可以共用，数据连接要分开。图上分区表达了设计意图，实际隔离还需要用权限和访问测试确认。
@@ -206,14 +206,14 @@
 - [在 README 里发布一张可持续更新的架构图](https://iso-topology.beauty/zh/getting-started/05-publishing.md): 保留可编辑的来源，为 GitHub、文档站、幻灯片和打印选择适合的文件。
 - [让 Agent 加一个 Redis，怎么保证其他节点不动？](https://iso-topology.beauty/zh/guides/add-cache-without-reflow.md): 从 Kubernetes 清单里找到图上漏画的 Redis，校验只增加一条调用关系，保住原来的 24 个节点位置和 27 条走线。
 - [连接本地 MCP 服务](https://iso-topology.beauty/zh/guides/agent-clients.md): 选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
-- [绘制 AWS 架构图](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。
+- [AWS 拓扑图：追踪一次跨可用区的写入](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。
 - [让 Agent 画第一版，自己调整后再交回去](https://iso-topology.beauty/zh/guides/ai-architecture-diagram-workflow.md): 从三节点架构开始，加上缓存，保留手工位置，并把同一版图源和 SVG 一起发布。
 - [在架构图上演示一次请求](https://iso-topology.beauty/zh/guides/animate-a-path.md): 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，跟随代码变化更新图源。
 - [选择格式、安排布局并检查结果](https://iso-topology.beauty/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.beauty/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
 - [D2、YAML 和 JSON 怎么选](https://iso-topology.beauty/zh/guides/choose-format.md): 从一份关系图开始，根据谁来编辑、是否需要修复和如何控制布局选择格式。
-- [用 Claude Code 读代码，画出架构图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram.md): 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
+- [用 Claude Code 创建和修改架构图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram.md): 从 Python 代码画图，或用 Claude Code 把已有云架构图的报表查询切到 RDS 副本。用 Studio 微调，再用本地 MCP 检查。
 - [用命令行画第一张图](https://iso-topology.beauty/zh/guides/cli-quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
 - [在双可用区架构图里调整连线](https://iso-topology.beauty/zh/guides/cloud-services.md): 调整 AWS 负载均衡器的出线，再用俯视图核对服务。附 15 个可编辑项目。
 - [给连线选端口、转折和避障方式](https://iso-topology.beauty/zh/guides/connections.md): 从一条直线开始，判断何时绕开节点，如何锁定端口或拖动线段。

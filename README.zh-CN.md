@@ -84,6 +84,8 @@ Worker 把结果写入 Postgres。给后续要加的队列留出空间。
 把图给我看，并告诉我怎么用 Studio 打开项目。
 ```
 
+用 Claude Code 改云架构图？[对比改道前后的图](https://nexusfox88.github.io/claude-code-architecture-diagrams/)，或[克隆示例](https://github.com/NexusFox88/claude-code-architecture-diagrams)运行 `/move-reads`。检查会拒绝把写请求送往只读副本，并核对另外四条路由。
+
 手头已有代码？[看 Claude Code 跟踪一笔运单](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)。Python 函数 `render_label()` 先写出 SVG，再往 SQLite 插入一行记录。打开[可编辑项目](docs/assets/claude-code/start.isotopo.json)，看看这两条箭头是否都从 Renderer 出发。
 
 [在新会话里接着改图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。只把报表查询切到只读副本，保留你在 Studio 中改过的名字和位置。 从 [Studio 保存的工程](docs/assets/read-routing/studio.isotopo.json)开始。

@@ -32,8 +32,8 @@
     "zh": "13a4d18acf4845818e5d927870116c683a7f44e87d9b895f55ba5d63b34534de"
   },
   "articles/edit-architecture-diagrams-with-ai": {
-    "en": "04cd7ece299bb6765d27227096516d6894082bf7ac12c9df5e075705b2824cdb",
-    "zh": "5147404d0c33a7159f596f10d7cd6d319ef3b9ba9ee626dad39f242db606f63e"
+    "en": "01d048ecc7f1254d072b036b3fe8f275e74b1b9f591ab03f841dc60f07dbbd0d",
+    "zh": "9c0ae3af0100591be928257879dd1d7e67246b422a622c65ebc6daf78b9b2a1f"
   },
   "articles/editable-data-architecture": {
     "en": "8b6ad4a1a5e93b347ca3e1dd2d6305a6b95c3f787f2c03f155b6b02924efc019",
@@ -176,8 +176,8 @@
     "zh": "85df1c595da3bfdcb561ec9f83e7c22d346b52546bad2bf669aec41e7a8e56e1"
   },
   "examples/langchain-sql-agent": {
-    "en": "fc748812301626b0c2ff7c1b331539be78b6a9a3477bd8f9e1d121df6b294ce3",
-    "zh": "96c263676616addf1058bfa92d1b750761423bbdd6f90a27f8b42e2ededb8a3c"
+    "en": "cf05e81badd429325cda650d393a6853558c7110357da8706cfed8dff01722bc",
+    "zh": "0287b9663751651c04390c01a0a54092d5ee97035bdd6133a2b030c718eb3c82"
   },
   "examples/layered-platform": {
     "en": "59ab4d9c46c045b6149cbb307d5f61bb1c98349e35c20553a81e58aba442d749",
@@ -248,8 +248,8 @@
     "zh": "8495f3860605a9ef74b59f243d5fa73b797a82a943edc837488f47447e79ecbb"
   },
   "guides/agent-isometric-cloud-architecture": {
-    "en": "2812fcf2d1d44a11e95e7f6f15343a36322bbb315b70b082752261acf541690e",
-    "zh": "956e752f5a4cb782c3f624bf8de0ee33ed3ad2d5b8283cdd28a29e20854e20dc"
+    "en": "5bd53230b0c9be0fa4231ed1228bcced02b715b4e9e7ecb0b81af1e1334457d1",
+    "zh": "3dd8f7b28f48f89a98339689641e3d390a957cfc69b87cf067339a76d2d9e1a9"
   },
   "guides/ai-architecture-diagram-workflow": {
     "en": "66d389a70ab13c8ac60b9959ffebfb6758d8cd4628f439fe8ad3020db803cca9",
@@ -276,8 +276,8 @@
     "zh": "a8d1e9e7a470dd5fa24c264b697ba1fb2af803f035cc05fb6082c8a4a8d3196d"
   },
   "guides/claude-code-architecture-diagram": {
-    "en": "e4ddd2a85db32952b6b3c649aed27dd70c8a08de19d8e927f9136061ca66ca09",
-    "zh": "2cf3fad228582e6bce916027c46e35029d7cf80cd1712392cb85e16e680fc91e"
+    "en": "f2ffbd863540dc1c1db957c764f8d928d5fd5fa6636f65f54e84bfae42a46bee",
+    "zh": "995cac213e545020428c5719b79d37b2e264e495a237db09c699a7c1eb0818e0"
   },
   "guides/cli-quickstart": {
     "en": "546ae0f523c1f1e487c79a82d37b2aa4759c83e7fc0130f7e356c40f9fe3c06d",
@@ -340,8 +340,8 @@
     "zh": "685e130ec8c92d1769012e25e523b35ae34374b5b39b32a043b446c00fa6bb2b"
   },
   "guides/preserve-diagram-layout": {
-    "en": "430a2618c7f76d8db64ed5efd5fbd948b3850c01e6d66bb808099b648069f91f",
-    "zh": "f6c1b910bfd2b46b762deb6d73bca584a17889ea76c8e764367d4c477769051b"
+    "en": "3924b43d5e571baf99ca62b2fc6fd1e90686bb8b767bf92218875b8a34ce20ab",
+    "zh": "0028166cc25a6099457fa1e6db6c1f68e568c34a3025aebc22702f2d6dc38dfd"
   },
   "guides/projects": {
     "en": "6e51d67250ffc39a0f69272a74e84367854b106819a0952ce0e6071d0ad993e6",

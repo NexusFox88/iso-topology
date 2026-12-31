@@ -193,6 +193,25 @@ for prefix, suffix in [('', '/'), ('zh/', '/zh.html')]:
     service_pages[page] = [url]
     service_pages[root/'docs/llms-full.txt'].append(url)
 
+# Only allow the published comparison matching each exercise.
+lab = 'https://nexusfox88.github.io/claude-code-architecture-diagrams/'
+for prefix, readme in [('', 'README.md'), ('zh/', 'README.zh-CN.md')]:
+    pages = {
+        root/readme: '',
+        root/f'docs/{prefix}guides/claude-code-architecture-diagram.mdx': '',
+        root/f'docs/{prefix}guides/preserve-diagram-layout.md': '',
+        root/f'docs/{prefix}guides/agent-isometric-cloud-architecture.md': '#aws',
+        root/f'docs/{prefix}articles/edit-architecture-diagrams-with-ai.md': '#office',
+        root/f'docs/{prefix}examples/langchain-sql-agent.md': '#sql',
+    }
+    for page, fragment in pages.items():
+        link = lab + fragment
+        if f']({link})' not in page.read_text(encoding='utf-8'):
+            failures.append(f'{page} needs the matching exercise {link}')
+        allowed.setdefault(page, []).append(link)
+        if page.parent != root:
+            allowed[root/'docs/llms-full.txt'].append(link)
+
 for path in sorted(docs.union(entries)):
     if not path.is_file() or path.suffix not in {'.md', '.mdx', '.txt', '.json', '.html', '.js', '.css', '.vtt', '.xml', '.py', '.ps1', '.sh', '.cjs'}:
         continue

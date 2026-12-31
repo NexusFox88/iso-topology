@@ -85,6 +85,8 @@ Inspect the diagram and report any layout warnings. Save jobs.svg and
 jobs.isotopo.json here. Show me the SVG and how to open the project in Studio.
 ```
 
+Using Claude Code? [Move one read to a replica](https://nexusfox88.github.io/claude-code-architecture-diagrams/) or [clone the example](https://github.com/NexusFox88/claude-code-architecture-diagrams) and run `/move-reads`. The check rejects writes to the replica and verifies that four other routes stay put.
+
 Starting with code? [Watch Claude Code trace a Python label printer](https://iso-topology.beauty/guides/claude-code-architecture-diagram). The function `render_label()` writes an SVG and inserts a row into SQLite. Both arrows in the [editable diagram](docs/assets/claude-code/start.isotopo.json) should start at the renderer.
 
 [Resume a diagram in a fresh session](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica without losing the name and position you chose in Studio. Start with the [project saved in Studio](docs/assets/read-routing/studio.isotopo.json).

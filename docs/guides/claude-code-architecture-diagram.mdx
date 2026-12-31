@@ -1,10 +1,33 @@
 ---
-title: "Draw an architecture diagram from code with Claude Code"
+title: "Create and edit architecture diagrams with Claude Code"
 sidebarTitle: "Claude Code walkthrough"
-description: "Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps."
+description: "Trace a Python app or move a reporting query to an RDS replica. Open the editable project in Studio and check the change with a local MCP server."
 ---
 
+**Have a cloud diagram already?** [Compare three revisions](https://nexusfox88.github.io/claude-code-architecture-diagrams/) of a reporting service. A teammate renamed Reports to Insights in Studio. Ask Claude Code to move its reads to a replica while keeping order writes on the primary.
+
 Starting at session two? Download [studio.isotopo.json](/assets/read-routing/studio.isotopo.json) and [move the Insights query to a read replica](#continue-from-a-saved-cloud-diagram). The Studio save includes the new name and locked position.
+
+## Run the read replica example
+
+With Node.js 22 and Claude Code installed, inspect the [project command and MCP setup](https://github.com/NexusFox88/claude-code-architecture-diagrams) before opening the checkout.
+
+```sh
+git clone https://github.com/NexusFox88/claude-code-architecture-diagrams.git
+cd claude-code-architecture-diagrams
+npm install -g @nexusfox88/iso-topology@0.31.1
+claude
+```
+
+Use `/mcp` to check the local server, then enter `/move-reads` in Claude Code. In another terminal in the checkout, check the proposed file:
+
+```sh
+isotopo verify docs/cloud/studio.isotopo.json mine.isotopo.json --expect docs/cloud/expected.json
+```
+
+Expect one connection replaced, four routes preserved and no nodes moved. To replay the fixture without a model, run `python3 check.py` instead. For your own project, [save the layout before handing it back to the agent](/agent/workflow).
+
+## Start from a Python script
 
 A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
 

@@ -1,8 +1,10 @@
 ---
-title: "绘制 AWS 架构图"
+title: "AWS 拓扑图：追踪一次跨可用区的写入"
 sidebarTitle: "AWS 架构图"
 description: "追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。"
 ---
+
+[对照写入和复制路径](https://nexusfox88.github.io/claude-code-architecture-diagrams/#aws)。先在平面图找出连到主库的两条写入箭头，再切到等距图，看哪一条跨了可用区。
 
 <div className="iso-guide-jumps">
 

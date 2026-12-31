@@ -4,6 +4,8 @@ sidebarTitle: "保留布局"
 description: "在 Studio 里移动一个节点，换一个会话修改图源，再验证位置、名称和连接。"
 ---
 
+**Agent 改图后，还能找回原来的版本吗？** 先把 Studio 保存的工程提交到 Git。工程保存当前图和位置，Git 保存各次版本。[对比三个版本](https://nexusfox88.github.io/claude-code-architecture-diagrams/)，再用[读副本示例](https://github.com/NexusFox88/claude-code-architecture-diagrams)检查哪条线改了。
+
 把[已有订单工程](/assets/read-routing/primary.isotopo.json)放入空目录。在 Studio 里把 Reports 移到右侧，改名为 Insights。等自动保存后重新打开，确认两个改动都在。
 
 ## 给下一次会话的要求

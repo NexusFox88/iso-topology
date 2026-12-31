@@ -1,10 +1,33 @@
 ---
-title: "用 Claude Code 读代码，画出架构图"
+title: "用 Claude Code 创建和修改架构图"
 sidebarTitle: "用 Claude Code 画图"
-description: "跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。"
+description: "从 Python 代码画图，或用 Claude Code 把已有云架构图的报表查询切到 RDS 副本。用 Studio 微调，再用本地 MCP 检查。"
 ---
 
+**已经有云架构图了？** [对比报表服务的三个版本](https://nexusfox88.github.io/claude-code-architecture-diagrams/)。同事在 Studio 里把 Reports 移到了右侧，改名为 Insights。请 Claude Code 只把报表查询切到只读副本，订单仍写入主库。
+
 要从第二次会话开始？下载 [studio.isotopo.json](/assets/read-routing/studio.isotopo.json)，[把 Insights 的查询切换到只读副本](#从保存的云架构图继续)。这份存档已经保留了手动改名和锁定的位置。
+
+## 在本地运行读副本示例
+
+先安装 Node.js 22 和 Claude Code，查看[示例中的项目命令和 MCP 配置](https://github.com/NexusFox88/claude-code-architecture-diagrams)。
+
+```sh
+git clone https://github.com/NexusFox88/claude-code-architecture-diagrams.git
+cd claude-code-architecture-diagrams
+npm install -g @nexusfox88/iso-topology@0.31.1
+claude
+```
+
+在 Claude Code 里用 `/mcp` 确认本地服务，再输入 `/move-reads`。在同一目录另开终端，检查它保存的新工程。
+
+```sh
+isotopo verify docs/cloud/studio.isotopo.json mine.isotopo.json --expect docs/cloud/expected.json
+```
+
+应该只替换一条连接，另外四条路由和所有节点位置不动。没有模型账号时，运行 `python3 check.py` 重放示例。换成自己的项目时，先[保存人工布局，再交给 Agent 续改](/zh/agent/workflow)。
+
+## 从 Python 脚本开始
 
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 

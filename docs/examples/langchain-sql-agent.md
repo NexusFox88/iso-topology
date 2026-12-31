@@ -1,9 +1,11 @@
 ---
-title: "Why did a LangChain SQL agent count one order twice?"
+title: "LangChain SQL agent architecture: why did two orders total $90?"
 sidebarTitle: "SQL agent"
 description: "Two orders at 30 dollars each should add up to 60. Trace the query that returned 90."
 mode: "wide"
 ---
+
+[Compare three SQL results](https://nexusfox88.github.io/claude-code-architecture-diagrams/#sql). Switch between Join, Distinct and Exists. The agent follows the same path each time, yet the total changes from $90 to $30 to $60. [Run the SQLite fixture](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/check.py) to inspect the rows.
 
 [Edit with your agent](#edit-the-diagram-with-your-agent) · [Project](/assets/field-notes/langchain-sql-agent.isotopo.json) · [SVG](/assets/field-notes/langchain-sql-agent.svg) · [Exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 

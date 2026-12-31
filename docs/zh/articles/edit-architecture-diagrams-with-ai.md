@@ -6,6 +6,8 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 <div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/edit-architecture-diagrams-with-ai" hrefLang="en">English</a></div>
 
+图已经在 Git 里了？[试着只换一根网线](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office)。切换平面图与等距图，再用[换线工单](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json)核对前后两份工程。
+
 [直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
 
 想检查自己的改动？把[原工程](/assets/articles/queue-edit/before.isotopo.json)另存一份，改完用[离线检查器](/zh/evaluation)核对节点位置和端口。

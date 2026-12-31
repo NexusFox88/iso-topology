@@ -1,8 +1,10 @@
 ---
-title: "Draw an AWS architecture diagram"
+title: "AWS topology diagram: trace a write across two Availability Zones"
 sidebarTitle: "AWS architecture diagrams"
 description: "Trace a database write across two Availability Zones or add an SQS queue to an ECS diagram without moving the existing services."
 ---
+
+[Compare the write and replication paths](https://nexusfox88.github.io/claude-code-architecture-diagrams/#aws). In plan view, find the two arrows that end at the writer. In the isometric view, check which one crosses a zone boundary.
 
 <div className="iso-guide-jumps">
 

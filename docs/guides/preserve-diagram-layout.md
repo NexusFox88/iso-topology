@@ -4,6 +4,8 @@ sidebarTitle: "Keep your layout when editing"
 description: "Preserve manual diagram placement across AI revisions with stable IDs, saved layout state, Studio project files and a reproducible edit–save–reopen workflow."
 ---
 
+**Will an AI edit erase my project history?** Commit the Studio save before the edit. The project holds the current drawing and positions. Git keeps the previous versions. [Compare the three saves](https://nexusfox88.github.io/claude-code-architecture-diagrams/) and open the [read replica exercise](https://github.com/NexusFox88/claude-code-architecture-diagrams) to check exactly what moved.
+
 **Save the architecture source and layout state together, then supply both to the next edit.** In iso-topology, a `.isotopo.json` project contains that pair. A YAML file alone preserves the architecture, but does not contain the automatic placement or the locks created by dragging in project mode.
 
 Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.

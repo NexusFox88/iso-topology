@@ -1,9 +1,11 @@
 ---
-title: "LangChain SQL Agent 为什么多算了一笔订单？"
+title: "LangChain SQL Agent 架构图：两笔订单为什么算出了 90 元？"
 sidebarTitle: "SQL Agent 查重"
 description: "两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。"
 mode: "wide"
 ---
+
+[对比三条 SQL 的结果](https://nexusfox88.github.io/claude-code-architecture-diagrams/#sql)。依次选择 Join、Distinct 和 Exists，Agent 走过相同的步骤，金额却从 90 变成 30、再变成 60。[运行 SQLite 示例](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/check.py)核对明细。
 
 [让 Agent 改图](#让-agent-修改这张图) · [下载工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [放大 SVG](/assets/field-notes/langchain-sql-agent.svg) · [下载练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 

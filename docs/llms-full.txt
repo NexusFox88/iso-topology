@@ -2490,6 +2490,8 @@ A reproducible architecture-diagram edit: insert a queue between API and Worker,
 
 <div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/edit-architecture-diagrams-with-ai" hrefLang="zh">简体中文</a></div>
 
+Already have a diagram in Git? [Try a one-cable change](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office). Switch between plan and isometric views, then compare the [ticket](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json) with the two saved projects.
+
 [Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
 To test your own edit, work on a copy of the [starting project](/assets/articles/queue-edit/before.isotopo.json) and [check the saved positions and ports offline](/evaluation).
@@ -5588,10 +5590,12 @@ Prefer to move things yourself? [Install the CLI](/getting-started/01-install) a
 
 ---
 
-## Why did a LangChain SQL agent count one order twice?
+## LangChain SQL agent architecture: why did two orders total $90?
 Source: https://iso-topology.beauty/examples/langchain-sql-agent
 
 Two orders at 30 dollars each should add up to 60. Trace the query that returned 90.
+
+[Compare three SQL results](https://nexusfox88.github.io/claude-code-architecture-diagrams/#sql). Switch between Join, Distinct and Exists. The agent follows the same path each time, yet the total changes from $90 to $30 to $60. [Run the SQLite fixture](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/check.py) to inspect the rows.
 
 [Edit with your agent](#edit-the-diagram-with-your-agent) · [Project](/assets/field-notes/langchain-sql-agent.isotopo.json) · [SVG](/assets/field-notes/langchain-sql-agent.svg) · [Exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 
@@ -8244,10 +8248,12 @@ See [the pull request that first failed on the missing Redis node, then passed a
 
 ---
 
-## Draw an AWS architecture diagram
+## AWS topology diagram: trace a write across two Availability Zones
 Source: https://iso-topology.beauty/guides/agent-isometric-cloud-architecture
 
 Trace a database write across two Availability Zones or add an SQS queue to an ECS diagram without moving the existing services.
+
+[Compare the write and replication paths](https://nexusfox88.github.io/claude-code-architecture-diagrams/#aws). In plan view, find the two arrows that end at the writer. In the isometric view, check which one crosses a zone boundary.
 
 <div className="iso-guide-jumps">
 
@@ -8910,12 +8916,35 @@ To move a D2 graph into YAML, re-author its nodes and connections using the comp
 
 ---
 
-## Draw an architecture diagram from code with Claude Code
+## Create and edit architecture diagrams with Claude Code
 Source: https://iso-topology.beauty/guides/claude-code-architecture-diagram
 
-Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
+Trace a Python app or move a reporting query to an RDS replica. Open the editable project in Studio and check the change with a local MCP server.
+
+**Have a cloud diagram already?** [Compare three revisions](https://nexusfox88.github.io/claude-code-architecture-diagrams/) of a reporting service. A teammate renamed Reports to Insights in Studio. Ask Claude Code to move its reads to a replica while keeping order writes on the primary.
 
 Starting at session two? Download [studio.isotopo.json](/assets/read-routing/studio.isotopo.json) and [move the Insights query to a read replica](#continue-from-a-saved-cloud-diagram). The Studio save includes the new name and locked position.
+
+## Run the read replica example
+
+With Node.js 22 and Claude Code installed, inspect the [project command and MCP setup](https://github.com/NexusFox88/claude-code-architecture-diagrams) before opening the checkout.
+
+```sh
+git clone https://github.com/NexusFox88/claude-code-architecture-diagrams.git
+cd claude-code-architecture-diagrams
+npm install -g @nexusfox88/iso-topology@0.31.1
+claude
+```
+
+Use `/mcp` to check the local server, then enter `/move-reads` in Claude Code. In another terminal in the checkout, check the proposed file:
+
+```sh
+isotopo verify docs/cloud/studio.isotopo.json mine.isotopo.json --expect docs/cloud/expected.json
+```
+
+Expect one connection replaced, four routes preserved and no nodes moved. To replay the fixture without a model, run `python3 check.py` instead. For your own project, [save the layout before handing it back to the agent](/agent/workflow).
+
+## Start from a Python script
 
 A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
 
@@ -10604,6 +10633,8 @@ If you need the drawing to reflect a repository, decide which files establish ea
 Source: https://iso-topology.beauty/guides/preserve-diagram-layout
 
 Preserve manual diagram placement across AI revisions with stable IDs, saved layout state, Studio project files and a reproducible edit–save–reopen workflow.
+
+**Will an AI edit erase my project history?** Commit the Studio save before the edit. The project holds the current drawing and positions. Git keeps the previous versions. [Compare the three saves](https://nexusfox88.github.io/claude-code-architecture-diagrams/) and open the [read replica exercise](https://github.com/NexusFox88/claude-code-architecture-diagrams) to check exactly what moved.
 
 **Save the architecture source and layout state together, then supply both to the next edit.** In iso-topology, a `.isotopo.json` project contains that pair. A YAML file alone preserves the architecture, but does not contain the automatic placement or the locks created by dragging in project mode.
 
@@ -20171,6 +20202,8 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 <div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/edit-architecture-diagrams-with-ai" hrefLang="en">English</a></div>
 
+图已经在 Git 里了？[试着只换一根网线](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office)。切换平面图与等距图，再用[换线工单](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json)核对前后两份工程。
+
 [直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
 
 想检查自己的改动？把[原工程](/assets/articles/queue-edit/before.isotopo.json)另存一份，改完用[离线检查器](/zh/evaluation)核对节点位置和端口。
@@ -22737,10 +22770,12 @@ Rejected direct call in fixture: Tool outside this role: lookup_order
 
 ---
 
-## LangChain SQL Agent 为什么多算了一笔订单？
+## LangChain SQL Agent 架构图：两笔订单为什么算出了 90 元？
 Source: https://iso-topology.beauty/zh/examples/langchain-sql-agent
 
 两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。
+
+[对比三条 SQL 的结果](https://nexusfox88.github.io/claude-code-architecture-diagrams/#sql)。依次选择 Join、Distinct 和 Exists，Agent 走过相同的步骤，金额却从 90 变成 30、再变成 60。[运行 SQLite 示例](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/check.py)核对明细。
 
 [让 Agent 改图](#让-agent-修改这张图) · [下载工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [放大 SVG](/assets/field-notes/langchain-sql-agent.svg) · [下载练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 
@@ -25215,10 +25250,12 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 
 ---
 
-## 绘制 AWS 架构图
+## AWS 拓扑图：追踪一次跨可用区的写入
 Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
 追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。
+
+[对照写入和复制路径](https://nexusfox88.github.io/claude-code-architecture-diagrams/#aws)。先在平面图找出连到主库的两条写入箭头，再切到等距图，看哪一条跨了可用区。
 
 <div className="iso-guide-jumps">
 
@@ -25849,12 +25886,35 @@ api -> db: query
 
 ---
 
-## 用 Claude Code 读代码，画出架构图
+## 用 Claude Code 创建和修改架构图
 Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
-跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
+从 Python 代码画图，或用 Claude Code 把已有云架构图的报表查询切到 RDS 副本。用 Studio 微调，再用本地 MCP 检查。
+
+**已经有云架构图了？** [对比报表服务的三个版本](https://nexusfox88.github.io/claude-code-architecture-diagrams/)。同事在 Studio 里把 Reports 移到了右侧，改名为 Insights。请 Claude Code 只把报表查询切到只读副本，订单仍写入主库。
 
 要从第二次会话开始？下载 [studio.isotopo.json](/assets/read-routing/studio.isotopo.json)，[把 Insights 的查询切换到只读副本](#从保存的云架构图继续)。这份存档已经保留了手动改名和锁定的位置。
+
+## 在本地运行读副本示例
+
+先安装 Node.js 22 和 Claude Code，查看[示例中的项目命令和 MCP 配置](https://github.com/NexusFox88/claude-code-architecture-diagrams)。
+
+```sh
+git clone https://github.com/NexusFox88/claude-code-architecture-diagrams.git
+cd claude-code-architecture-diagrams
+npm install -g @nexusfox88/iso-topology@0.31.1
+claude
+```
+
+在 Claude Code 里用 `/mcp` 确认本地服务，再输入 `/move-reads`。在同一目录另开终端，检查它保存的新工程。
+
+```sh
+isotopo verify docs/cloud/studio.isotopo.json mine.isotopo.json --expect docs/cloud/expected.json
+```
+
+应该只替换一条连接，另外四条路由和所有节点位置不动。没有模型账号时，运行 `python3 check.py` 重放示例。换成自己的项目时，先[保存人工布局，再交给 Agent 续改](/zh/agent/workflow)。
+
+## 从 Python 脚本开始
 
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 
@@ -27382,6 +27442,8 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 Source: https://iso-topology.beauty/zh/guides/preserve-diagram-layout
 
 在 Studio 里移动一个节点，换一个会话修改图源，再验证位置、名称和连接。
+
+**Agent 改图后，还能找回原来的版本吗？** 先把 Studio 保存的工程提交到 Git。工程保存当前图和位置，Git 保存各次版本。[对比三个版本](https://nexusfox88.github.io/claude-code-architecture-diagrams/)，再用[读副本示例](https://github.com/NexusFox88/claude-code-architecture-diagrams)检查哪条线改了。
 
 把[已有订单工程](/assets/read-routing/primary.isotopo.json)放入空目录。在 Studio 里把 Reports 移到右侧，改名为 Insights。等自动保存后重新打开，确认两个改动都在。
 
