@@ -29,6 +29,18 @@ Use the **1×** button to cycle between 1×, 1.5× and 2×. With focus on the di
 
 Send the whole revision folder so the reader can load both SVGs. To make a change, open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
 
+## How do I tell two connections apart on a phone?
+
+Open `read.html`. The first connection shows its endpoints and direction above the diagram. Tap it for a close look or pick another connection from the list. Two calls between the same endpoints have different numbers. Numbers follow source order and carry no timing information.
+
+When you [check a delivery against a frozen inventory](/reference/options), the same folder includes `details.md`. Open it without scripts or embed a sheet in Markdown. Keep the relative path intact.
+
+```md
+![Connection details](detail-001.svg)
+```
+
+`coverage.json` maps each sheet to node IDs and zero-based connection indexes. Use the sheets to read names and actions. Open `topology.svg` or `plan.svg` to inspect the actual routing. Copy the whole folder and edit the project outside it. If a sheet is missing or changed, the next delivery will stop until you restore it or use a new directory.
+
 ## Where do the two lines cross?
 
 [Open the isometric diagram](/assets/reading/telemetry.svg) and follow the blue line from **Payments** to **Monitor**. It crosses the green line from **Orders** to **Metrics**. The gap in the green line marks an overpass. Each service sends its own signal directly to its destination.

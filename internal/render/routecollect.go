@@ -75,11 +75,47 @@ func QuantRoute(v float64) float64 {
 	return f
 }
 
+// Face inlays are clipped to the body. They cannot change coverage if
+// the box is fully opaque or the group as a whole cannot be opaque. Ask the paint kernel
+// about that exact base material; retain uncertainty on partial coverage.
+func routePaint(shape string, opts iso25d.ConvertOpts, automatic bool) iso25d.ProjectedPaint {
+	paint := iso25d.ShapePaint(shape, opts, 1)
+	if !automatic || !paint.Uncertain || shape != "rectangle" || opts.Wireframe || len(opts.FaceSurfaces) == 0 {
+		return paint
+	}
+	surfaces := make(map[string]*iso25d.FaceSurface, len(opts.FaceSurfaces))
+	details := false
+	for k, v := range opts.FaceSurfaces {
+		if v != nil && len(v.Details) > 0 {
+			copy := *v
+			copy.Details = nil
+			v = &copy
+			details = true
+		}
+		surfaces[k] = v
+	}
+	if details {
+		opts.FaceSurfaces = surfaces
+		base := iso25d.ShapePaint(shape, opts, 1)
+		// With a translucent group wrapper no inlay can reach alpha
+		// one. Check the same 3-decimal opacity that openWrapper emits.
+		translucent := opts.Opacity > 0 && opts.Opacity < 1 && fmt.Sprintf("%.3f", opts.Opacity) != "1.000"
+		if !base.Uncertain && (len(base.Polygons) == 3 || translucent && len(base.Polygons) == 0) {
+			return base
+		}
+	}
+	return paint
+}
+
 func (rc *RouteCollector) AddPaint(id, shape string, opts iso25d.ConvertOpts, wx, wy, wz float64) {
+	rc.addPaint(id, shape, opts, wx, wy, wz, false)
+}
+
+func (rc *RouteCollector) addPaint(id, shape string, opts iso25d.ConvertOpts, wx, wy, wz float64, automatic bool) {
 	if rc == nil || rc.PreClipOnly {
 		return
 	}
-	p := iso25d.ShapePaint(shape, opts, 1) // only complete opacity proves coverage
+	p := routePaint(shape, opts, automatic) // only complete opacity proves coverage
 	if id == "" {
 		id = fmt.Sprintf("#part:%d", len(rc.Paint))
 	}

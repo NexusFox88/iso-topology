@@ -176,6 +176,16 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 				if *model.ReadingMark(p) && len([]rune(opts.Label)) >= 4 {
 					opts.IconScale = .25
 				}
+				// The middle of a tray belongs to its children and wires.
+				// Put the group mark opposite the caption in the outer band.
+				// A percentage of a large tray would dwarf the child icons.
+				if model.UsesAutomaticPorts(canvas) && *model.CompositePartIsSubstrate(p) && opts.IconAnchor == "" && opts.IconOffX == 0 && opts.IconOffY == 0 {
+					if short := math.Min(opts.Width, opts.Depth); short > 0 {
+						opts.IconAnchor = "bottomRight"
+						opts.IconScale = math.Min(.14, 40/short)
+						opts.IconOffX, opts.IconOffY = -8/opts.Width, -8/opts.Depth
+					}
+				}
 			}
 			if model.UsesAutomaticPorts(canvas) && shape == "cylinder" && opts.Icon != "" {
 				if caption, ok := style.BalanceDiskLabel(opts.Label, p.Geom.W, opts.FontSize); ok {
@@ -213,7 +223,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		cp := iso25d.CompositePart{ID: svgID, Shape: shape, Opts: opts, OffWX: ox, OffWY: oy, OffWZ: oz}
 		parts = append(parts, cp)
 		if len(n.Connectors) > 0 {
-			rc.AddPaint(svgID, shape, opts, ox, oy, oz)
+			rc.addPaint(svgID, shape, opts, ox, oy, oz, model.UsesAutomaticPorts(canvas) && *model.CompositePartInferredCard(p))
 		}
 
 		// partInfo dims MUST match what RenderComposite draws (p.Opts.*),

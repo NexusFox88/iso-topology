@@ -29,6 +29,18 @@ isotopo design --deliver agent.isotopo.json handoff
 
 把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
 
+## 手机里怎样区分同一对节点的两条线？
+
+打开 `read.html`，首屏会显示第一条连接的起点、方向和终点。点它进入详情，也可以从列表直接选另一条线。两条连接即使起终点相同，也各有编号。编号只对应源文件里的顺序，不代表执行顺序。
+
+如果交付时使用了[冻结的需求清单](/zh/reference/options)，同一目录里还有 `details.md`。在禁用脚本的环境打开它，或把其中一张图嵌入 Markdown。保留相对路径。
+
+```md
+![Connection details](detail-001.svg)
+```
+
+`coverage.json` 记录每张图对应的节点 ID 和从 0 开始的连线索引。局部图便于读标签，核对实际走线时打开 `topology.svg` 或 `plan.svg`。请复制整个目录，在副本外修改工程。原目录缺少局部图或文件被改动时，下一次交付会停止，直到你恢复文件或选择新目录。
+
 ## 两条线交叉时，数据去了哪里？
 
 沿着「商品服务 → 指标库」的绿色连线走，它会跨过「订单服务 → 日志库」的棕色连线。交点处，棕线留出了一小段空隙。这里没有分支，两条线各自通向原来的目的地。

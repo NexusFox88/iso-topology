@@ -104,6 +104,9 @@ node|Target node ID|目标节点 ID
 output_dir|Destination on the server machine|服务端机器上的输出目录
 preset|Offline preset ID from list|从列表中选择离线预设 ID
 previous|Last accepted layout_state|最近一次已接受的布局状态
+previous_project|Original project JSON text for a checked edit, in place of previous|核对增量编辑时传入完整原工程 JSON 文本，替代 previous
+requirements|Sealed inventory or original brief with nodes and edges. With previous_project supply the changes only|冻结的清单，或包含 brief 原文、nodes 和 edges 的对象。指定 previous_project 时只提交变更
+repair_missing|Restore only missing YAML links with unique evidence in the new revision|仅在新版本中补齐有唯一原文依据的 YAML 连线
 recipe|Custom model recipe|自定义建模配方
 clone|Group or sibling IDs to copy|要复制的分组或同级部件 ID
 component_label|Name for this inserted group|本次插入分组的名称
@@ -324,6 +327,9 @@ write|Persist repair results. Omit for a dry run.|写回修复结果，省略时
 section KEY|Choose quickstart, full (default), or icons, shapes and themes for a query.|选择 quickstart、full（默认），或用 icons、shapes、themes 查询资源。
 query NAMES|Look up up to 48 comma-separated names in the selected catalog.|在所选目录里查询最多 48 个名称，用英文逗号分隔。
 :design|design|design
+seal-requirements|Freeze the brief and inventory before drawing. For edits, pass the original project with --state.|画图前冻结原文和需求清单。修改已有工程时用 --state 指定原工程。
+requirements FILE|With --deliver, compare the drawing to a frozen inventory and save the checks in requirements.json.|配合 --deliver 按冻结清单核对图源，将逐项结果写入 requirements.json。
+repair-missing|Add uniquely evidenced links to the checked YAML copy. Requires --requirements. The input stays untouched.|配合 --requirements 只在交付副本中补齐有唯一依据的连线，保留原 YAML。
 state FILE|Reuse the layout from layout-state.json or a saved .isotopo.json project.|沿用 layout-state.json 或 .isotopo.json 工程中的布局。
 extract-source|Copy the editable source from a project to a new file. Existing files are protected.|从工程提取可编辑源文件，不覆盖已有文件。
 purpose MODE|Choose overview, explanation or deployment.|选择 overview、explanation 或 deployment。
@@ -431,6 +437,26 @@ def options(zh):
     found -= {("setup", "global"), ("setup", "scope"), ("onboarding", "blank")}
     if known != found:
         raise ValueError(f"CLI options changed: {known ^ found}")
+    body.append("## 核对每一跳" if zh else "## Check every hop")
+    body.append("先把请求和清单写进 `requirements.yaml`。在画图前冻结它，防止检查时照抄了图里的遗漏。" if zh else
+                "Save the request and inventory in `requirements.yaml`. Freeze it before drawing so a missing hop cannot disappear from the checklist.")
+    body.append("""```yaml
+brief: Scanner → Inbox → Archive
+nodes:
+  - {id: scan, label: Scanner}
+  - {id: inbox, label: Inbox}
+  - {id: archive, label: Archive}
+edges:
+  - {from: scan, to: inbox}
+  - {from: inbox, to: archive}
+```
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json --repair-missing scene.yaml drawing
+```""")
+    body.append("`scene.yaml` 是使用相同节点的图源。`requirements.json` 逐项区分原文可独立识别的关系、清单声明和父工程要求。省略 `--repair-missing` 可只检查。已有工程编辑时，两条命令都加 `--state project.isotopo.json`，清单写本次请求和增量，删除的边放进 `remove`。工程保留摘要与必要的节点、关系和标签，本地清单含原始请求，请按需分享。" if zh else
+                "Use the same nodes in `scene.yaml`. The revision’s `requirements.json` distinguishes links independently identified in the brief from inventory assertions and inherited links. Omit `--repair-missing` to check only. For edits, pass `--state project.isotopo.json` to both commands. Supply the new brief and changes only, with deleted edges in `remove`. Projects retain hashes, roles, labels and relationships. The local inventory file contains the original request.")
     return doc("options", zh, ("Command-line options", "命令行选项"), ("CLI options", "CLI 参数表"),
                ("Find a flag by command, including options shared by several commands.", "按命令查找选项、参数格式和默认行为。"), body)
 
@@ -458,6 +484,7 @@ POST service-audit|source|Check service references in the diagram.|核查图中�
 POST service-pack|ZIP · ?install|Inspect pack metadata. Only install=1 persists the pack.|检查包元数据。只有 install=1 才会安装。
 POST component|JSON source, group, component, label|Extract a group or insert a component with an optional label.|提取分组或插入组件，可指定标签。
 :Project files only|仅限工程文件
+POST requirements|source, previous, X-Requirements|Check the submitted project against its inventory and preview safe link additions without saving.|按工程清单核对本次图源，预览可安全补齐的连线，不写盘。
 POST project-delivery|If-Match|Check and export the saved project to a sibling revision directory.|核验已保存的工程并将版本导出到同级目录。
 POST project-copy|JSON project, name|Create a sibling project without rebinding the editor.|在同目录创建副本，编辑器仍指向原工程。
 POST review|JSON before, after, expect · ?download|Compare inline projects. Returns result and views. Request download=changes for the change archive.|对比两个内联工程，返回 result 和 views。用 download=changes 获取变更包。

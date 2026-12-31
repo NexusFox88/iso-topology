@@ -46,7 +46,7 @@ async function openMotion(target){
   if(!DESIGN_MODE||!designIsCurrent()||document.querySelector('#motion-editor'))return;
   const t=(en,zh)=>UILANG==='zh'?zh:en;
   const rev=designRevision;
-  const project={version:1,format:LANG,...snapshot()};
+  const project={version:1,format:LANG,requirements:projectRequirements||undefined,...snapshot()};
   document.getElementById('export-menu').open=false;
   const dialog=document.createElement('dialog');
   dialog.id='motion-editor';

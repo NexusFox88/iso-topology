@@ -10,7 +10,7 @@
     if(selectionSession&&!await selectionSession.flush())return;
     if(!designIsCurrent()||document.getElementById('bundle-preview'))return;
     document.getElementById('export-menu').open=false;
-    const project={version:1,format:LANG,source:srcEl.value,layout_state:structuredClone(layoutState)};
+    const project={version:1,format:LANG,requirements:projectRequirements||undefined,source:srcEl.value,layout_state:structuredClone(layoutState)};
     const revision=designRevision;
     const modal=document.createElement('dialog');
     modal.id='bundle-preview';

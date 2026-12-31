@@ -108,10 +108,8 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool, 
 		// A concave mask cannot be eroded as a convex polygon. For the reading
 		// grid, test the entire submitted stroke instead. Extra visible ink is
 		// conservative for separation, never an assertion about body visibility.
-		if model.UsesReadingGrid(doc.Canvas) && out.IsoRouteCrowding.Reason == "non-convex opaque body coverage" {
-			full := routing.ObserveIsoRouteCrowding(rc.Routes, make([]routing.ConnectorPaintPart, len(rc.Paint)))
-			full.Scope = "full-stroke-upper-bound," + full.Scope
-			out.IsoRouteCrowding = full
+		if model.UsesReadingGrid(doc.Canvas) && out.IsoRouteCrowding.Reason == routing.ConcaveCoverage {
+			out.IsoRouteCrowding = routing.ObserveFullStrokes(rc.Routes, len(rc.Paint))
 		}
 	}
 	for _, route := range out.Routes {

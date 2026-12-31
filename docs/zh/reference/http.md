@@ -46,6 +46,7 @@ description: "在本地读取文件、预览改动并在保存时检查冲突。
 
 | 接口 | 输入 | 返回与行为 |
 |---|---|---|
+| `POST /api/requirements` | `source, previous, X-Requirements` | 按工程清单核对本次图源，预览可安全补齐的连线，不写盘。 |
 | `POST /api/project-delivery` | `If-Match` | 核验已保存的工程并将版本导出到同级目录。 |
 | `POST /api/project-copy` | `JSON project, name` | 在同目录创建副本，编辑器仍指向原工程。 |
 | `POST /api/review` | `JSON before, after, expect · ?download` | 对比两个内联工程，返回 result 和 views。用 download=changes 获取变更包。 |

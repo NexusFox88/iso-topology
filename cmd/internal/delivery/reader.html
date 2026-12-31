@@ -33,25 +33,52 @@ button{min-width:44px}button:hover:enabled{background:#829ab322}
 button#switch{color:#1647a1}
 button:focus-visible{outline:3px solid #357cec;outline-offset:-3px}
 body:has(main[data-detail]) header{display:none}
-#status{display:none}
-@media(max-width:720px){main[data-detail] #status{display:block;position:fixed;bottom:0;left:0;max-width:100vw;overflow-wrap:anywhere;background:#142238;color:#fff;font-size:14px;padding:8px 14px}}
-@media(max-width:720px){main[data-detail]{padding-bottom:64px}}
-@media(max-width:430px){nav{gap:4px;padding:8px}nav button{padding:6px}nav[data-detail]{justify-content:center}nav[data-detail] button{flex:1 0 auto}output{min-width:3em;font-size:12px}}
-
-@media(max-width:620px){select{order:-1;flex-basis:100%}nav{justify-content:space-between}}
-#links{display:none}
+#links,#status,#lead{display:none}
+body{--line:#8498aa55;--accent:#1647a1;--panel:#f4f7fc}
+#detail-index{padding:12px 4%;border-top:1px solid var(--line)}
+#detail-index a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 8px}
+#detail-index summary{cursor:pointer;padding:12px 0;min-height:44px}
+#detail-index img{width:280px;max-width:100%;height:auto}
+#detail-index div{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+#detail-index div a{padding:0}
+#detail-index img{margin:0}
+body:has(main[data-detail]) #detail-index{display:none}
 @media(max-width:720px){
+ body{font-size:1rem;overflow-wrap:anywhere}
+ nav{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;padding:8px}
+ nav button,nav select{overflow-wrap:anywhere;padding:6px 4px;min-width:0;border:0;background:var(--panel)}
+ nav select{grid-column:1/-1;grid-row:1;width:100%;padding-inline:10px 28px;appearance:none;-webkit-appearance:none;min-height:44px;align-self:stretch;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+ nav:not([data-detail])>*:not(select):not(#switch){display:none}
+ nav:not([data-detail]):has(#switch) select{grid-column:1/5}
+ nav[data-detail] select{font-size:1rem}
+ nav[data-detail] #switch{font-size:.9375rem;padding:4px 0}
+ nav[data-detail] output{grid-column:1/-1;grid-row:3;font-size:.875rem;padding:4px;color:var(--accent)}
+ nav[data-detail] #back{grid-row:2;grid-column:4}
+ nav[data-detail] #next{grid-row:2;grid-column:5}
+ nav[data-detail] #zoom{grid-row:2;grid-column:3}
+ nav[data-detail] #switch{grid-row:1;grid-column:5}
+ nav[data-detail]:has(#switch) select{grid-column:1/5}
+ nav[data-detail] #fit{grid-row:2;grid-column:1/3}
  main:not([data-detail]){height:auto;display:block}
- main:not([data-detail])~section#links{display:block;padding:0 18px}
- #links h1{font-size:13px;font-weight:500;opacity:.76;margin:22px 0 10px}
- #links button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid #8498aa44;padding:14px 0}
- #links button span{font:12px ui-monospace,monospace;opacity:.72}
- #links button:after{content:'↗';margin-left:auto;font-size:14px}
- nav:not([data-detail])>*:not(select):not(#switch){display:none}nav:not([data-detail]) select{flex-basis:0}
-#links button{overflow-wrap:anywhere}
+ main[data-detail]{height:max(150px,calc(100dvh - var(--nav) - var(--focus,0px)))}
+ #lead,nav[data-detail]+#status{display:block;font-size:1rem;line-height:1.4;text-align:left;padding:14px 16px;background:var(--panel);width:100%;border:0}
+ #lead{position:relative;padding-right:33px} #lead:after{content:'↗';position:absolute;top:12px;right:14px;color:var(--accent)}
+ nav[data-detail]~#lead{display:none}
+ main:not([data-detail])~#links{display:block;padding:0 16px}
+ #links h1{font-size:.875rem;font-weight:500;opacity:.85;margin:20px 0 10px}
+ #links button{display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+ #links button span{font:13px ui-monospace,monospace;color:var(--accent)}
+ #links button:after{content:'↗';font-size:16px;color:var(--accent)}
+ #links button b{font-weight:550}
+ #links button small,#lead small{font-size:1rem;display:block;color:var(--accent)}
+ #lead strong{display:inline;font-weight:600;font-size:1.125rem}
+ #lead small{margin-bottom:4px}
 }
+@media(max-height:430px) and (max-width:720px){nav[data-detail] output{display:none}}
 {{if .Dark}}
-body{background:#070b12;color:#e4f0ff;color-scheme:dark}
+body{background:#070b12;color:#e4f0ff;color-scheme:dark;--panel:#122039;--accent:#9fcbff}
 button,select,nav{border-color:#38475d}
 #links button span,button#switch{color:#9fcbff}
 {{end}}
@@ -60,18 +87,21 @@ button,select,nav{border-color:#38475d}
 <nav>
 {{if .HasPlan}}<button id="switch" type="button" aria-pressed="false">Plan</button>{{end}}
 <button id="fit">Overview</button>
-<select aria-label="Follow a connection"><option value="">Follow a connection</option>{{range $i,$t:=.Traces}}<option value="{{$i}}">{{$t.Name}}</option>{{end}}</select>
+<select aria-label="Follow a connection"><option value="">Follow a connection</option>{{range $i,$t:=.Traces}}<option value="{{$i}}">#{{$t.ID}} · {{$t.Name}}</option>{{end}}</select>
 <button id="zoom" aria-label="Magnification">1×</button>
 <button id="back" aria-label="Previous point" disabled>←</button>
 <output aria-live="polite">—</output>
 <button id="next" aria-label="Next point" disabled>→</button>
 </nav>
+<div id="status" role="status"></div>
+{{if .Traces}}{{$first:=index .Traces 0}}<button id="lead" type="button"><small>#{{$first.ID}}{{if $first.Action}} · {{$first.Action}}{{end}}</small><strong>{{$first.From}} {{$first.Direction}} {{$first.To}}</strong></button>{{end}}
 <main tabindex="0"><figure><img src="topology.svg" alt="{{.Summary}}">
 <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><defs>{{range $n,$holes:=.Masks}}<mask id="captions{{$n}}" x="0" y="0" width="1" height="1" maskUnits="userSpaceOnUse"><rect width="1" height="1" fill="white"/>{{range $holes}}<rect x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}" fill="black"/>{{end}}</mask>{{end}}</defs><polyline vector-effect="non-scaling-stroke" fill="none" stroke="{{if .Dark}}#ffda7a{{else}}#0053cf{{end}}" opacity=".45" stroke-width="6" stroke-linejoin="round"/></svg>
-</figure><div id="status" role="status"></div></main>
-<noscript><style>nav,#links{display:none!important}main{height:auto}</style><ol>{{range .Traces}}<li>{{.Name}}</li>{{end}}</ol></noscript>
+</figure></main>
+<noscript><style>nav,#links,#lead{display:none!important}main{height:auto}li{margin:12px 0;overflow-wrap:anywhere}</style><ol>{{range .Traces}}<li>{{.Name}}</li>{{end}}</ol></noscript>
 <section id="links"><h1>{{len .Traces}} connections</h1>
-{{range $i,$t:=.Traces}}<button value="{{$i}}"><span></span>{{$t.Name}}</button>{{end}}</section>
+{{range $i,$t:=.Traces}}<button value="{{$i}}"><span>#{{$t.ID}}</span><b>{{$t.From}} {{$t.Direction}} {{$t.To}}{{if $t.Action}}<small>{{$t.Action}}</small>{{end}}</b></button>{{end}}</section>
+{{if .Sheets}}<details id="detail-index"><summary>Static details · {{len .Sheets}} SVG</summary><a href="topology.svg">2.5D</a>{{if .HasPlan}}<a href="plan.svg">Plan</a>{{end}}<a href="details.md">Markdown</a><a href="coverage.json">Coverage</a><div>{{range .Sheets}}<a href="{{.File}}"><img loading="lazy" src="{{.File}}" alt="{{.File}}"/></a>{{end}}</div></details>{{end}}
 <script>
 const routes={{.Traces}},frame=document.querySelector("main"),image=document.querySelector("img"),select=document.querySelector("select"),back=document.querySelector("#back"),next=document.querySelector("#next"),fit=document.querySelector("#fit"),step=document.querySelector("output");
 const toggle=document.querySelector("#switch"),line=document.querySelector("polyline"),statusText=document.querySelector("#status"),zh=navigator.language.startsWith("zh");
@@ -84,7 +114,7 @@ function remember(){
  if(factor!==1)query.set("zoom",factor);
  if(plan)query.set("view","plan");
  const hash=query.size?"#"+query:"";
- if(hash!==location.hash)try{history.replaceState(null,"",location.pathname+location.search+hash)}catch{}
+ if(hash!==location.hash)try{history.replaceState(history.state,"",location.href.split("#")[0]+hash)}catch{}
 }
 function view(){
  if(!toggle)return;
@@ -110,28 +140,35 @@ function display(){
  zoom.title=zh?"切换放大倍数":"Change magnification";
  line.setAttribute("mask",plan?"url(#captions1)":"url(#captions0)");
  line.setAttribute("points",pts?pts.map(p=>p.join(",")).join(" "):"");
- statusText.textContent=route?.Name||"";
+ statusText.textContent=route?route.Name:"";
  frame.toggleAttribute("data-detail",!!route);
  document.querySelector("nav").toggleAttribute("data-detail",!!route);
+ frame.style.setProperty("--focus",statusText.offsetHeight+"px");
  frame.style.setProperty("--nav",(document.querySelector("nav").offsetHeight+(document.querySelector("header")?.offsetHeight||0))+"px");
- frame.style.setProperty("--width",Math.max(frame.clientWidth,{{.Width}})*factor+"px");
+ frame.style.setProperty("--width",Math.max(frame.clientWidth,{{.Width}}*(matchMedia("(max-width:720px)").matches?1.25:1))*factor+"px");
  back.disabled=!route||index===0; next.disabled=!route||index>=pts.length-1;
- step.textContent=route?(index+1)+" / "+pts.length:"—";
+ step.textContent=route?(zh?"位置 ":"Point ")+(index+1)+" / "+pts.length:"—";
  if(!route){frame.scrollTo(0,0);return}
  const point=pts[index];
  frame.scrollTo(point[0]*image.offsetWidth-frame.clientWidth/2,point[1]*image.offsetHeight-frame.clientHeight/2);
 }
 select.onchange=()=>{
  if(select.value===""){overview();return}
- if(!frame.hasAttribute("data-detail"))scrollYBefore=window.scrollY;
+ if(!frame.hasAttribute("data-detail")){
+  scrollYBefore=window.scrollY;
+  try{history.pushState({detail:true},"",location.href)}catch{}
+ }
  index=0;display();window.scrollTo(0,0);remember()
 };
 document.querySelectorAll("#links button").forEach((btn,i)=>{
- btn.querySelector("span").textContent=String(i+1).padStart(2,"0");
+
  btn.onclick=()=>{returnTo=btn;select.value=btn.value;select.onchange();select.focus({preventScroll:true})};
 });
+const lead=document.getElementById("lead");
+if(lead)lead.onclick=()=>{returnTo=lead;select.value="0";select.onchange();select.focus({preventScroll:true})};
 function overview(){
- select.value="";index=0;factor=1;display();remember();
+ select.value="";index=0;factor=1;display();
+ if(history.state?.detail)history.back();else remember();
  (returnTo||select).focus({preventScroll:true});returnTo=null;
  window.scrollTo(0,scrollYBefore)
 }
@@ -159,6 +196,22 @@ back.onclick=()=>{--index;display();remember()};next.onclick=()=>{++index;displa
 image.onload=display;
 const resize=new ResizeObserver(display);
 resize.observe(document.querySelector("nav"));
+resize.observe(statusText);
+const details=document.querySelector("#detail-index");
+if(details){
+ const summary=details.querySelector("summary");
+ if(zh)summary.textContent="静态局部图 · {{len .Sheets}} SVG";
+ for(const tile of details.querySelectorAll("img")){
+  const missing=()=>{
+   summary.textContent=zh?"局部图缺失，请查看原图":"Missing detail · open the original";
+   const name=tile.alt;
+   tile.parentElement.replaceWith(document.createTextNode((zh?"缺失文件 ":"Missing file ")+name));
+  };
+  tile.addEventListener("error",missing,{once:true});
+  if(tile.complete&&!tile.naturalWidth&&tile.parentElement)missing();
+ }
+}
+window.addEventListener("resize",display);
 if(document.querySelector("header"))resize.observe(document.querySelector("header"));
 restore()
 </script>

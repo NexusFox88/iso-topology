@@ -52,6 +52,9 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 
 | Option | Effect |
 |---|---|
+| `--seal-requirements` | Freeze the brief and inventory before drawing. For edits, pass the original project with --state. |
+| `--requirements FILE` | With --deliver, compare the drawing to a frozen inventory and save the checks in requirements.json. |
+| `--repair-missing` | Add uniquely evidenced links to the checked YAML copy. Requires --requirements. The input stays untouched. |
 | `--state FILE` | Reuse the layout from layout-state.json or a saved .isotopo.json project. |
 | `--extract-source` | Copy the editable source from a project to a new file. Existing files are protected. |
 | `--purpose MODE` | Choose overview, explanation or deployment. |
@@ -164,3 +167,25 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 |---|---|
 | `--kubernetes FILE` | Compare with a Kubernetes manifest. |
 | `--terraform FILE` | Compare with Terraform show JSON. |
+
+## Check every hop
+
+Save the request and inventory in `requirements.yaml`. Freeze it before drawing so a missing hop cannot disappear from the checklist.
+
+```yaml
+brief: Scanner → Inbox → Archive
+nodes:
+  - {id: scan, label: Scanner}
+  - {id: inbox, label: Inbox}
+  - {id: archive, label: Archive}
+edges:
+  - {from: scan, to: inbox}
+  - {from: inbox, to: archive}
+```
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json --repair-missing scene.yaml drawing
+```
+
+Use the same nodes in `scene.yaml`. The revision’s `requirements.json` distinguishes links independently identified in the brief from inventory assertions and inherited links. Omit `--repair-missing` to check only. For edits, pass `--state project.isotopo.json` to both commands. Supply the new brief and changes only, with deleted edges in `remove`. Projects retain hashes, roles, labels and relationships. The local inventory file contains the original request.

@@ -1704,8 +1704,13 @@ func AddConnector(src, from, to, fromAnchor, toAnchor string) (string, bool) {
 
 	// Find the first `connectors:` block and its indent.
 	connLine, connIndent := -1, 0
+	emptyConnectors := regexp.MustCompile(`^( *)connectors:\s*\[\s*\](\s*(?:#.*)?)$`)
 	reConn := regexp.MustCompile(`^( *)connectors:\s*(?:#.*)?$`)
 	for i, l := range lines {
+		if m := emptyConnectors.FindStringSubmatch(l); m != nil {
+			lines[i] = m[1] + "connectors:" + m[2]
+			l = lines[i]
+		}
 		if m := reConn.FindStringSubmatch(l); m != nil {
 			connLine, connIndent = i, len(m[1])
 			break

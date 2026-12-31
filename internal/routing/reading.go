@@ -20,9 +20,11 @@ type readingBody struct {
 }
 type ReadingRouter struct {
 	congested   bool
+	star        string
 	titles      []geometry.ScreenRect
 	prior       map[*model.Connector][]readingPoint
 	ports       map[*model.Connector][2]preferredPort
+	dense       map[*model.Connector]bool
 	bodies      []readingBody
 	placed      [][]readingPoint
 	origin      readingPoint
@@ -100,7 +102,11 @@ func trackPenalty(a, b, c, d readingPoint) float64 {
 	if c[other] == d[other] {
 		gap := math.Abs(a[other] - c[other])
 		if gap < 23 && max(lo, min(c[axis], d[axis])) < min(hi, max(c[axis], d[axis])) {
-			return 50000
+			// If all corridors are occupied, distinguish a short brush at
+			// a port from a long or coincident run. Keep the original
+			// hard preference for every fully separated alternative.
+			run := min(hi, max(c[axis], d[axis])) - max(lo, min(c[axis], d[axis]))
+			return 50000 + (23-gap)*min(200, run)
 		}
 	} else if c[axis] > lo-8 && c[axis] < hi+8 && a[other] > min(c[other], d[other])-8 && a[other] < max(c[other], d[other])+8 {
 		return 6000
@@ -231,9 +237,42 @@ func (r *ReadingRouter) Resolve(c *model.Connector) (IsoPath, bool) {
 			score = 0
 		}
 	}
+	if planned && r.star != "" && score > 0 {
+		// Leave the centre through sorted docks. Outer branches turn
+		// first, beyond the perpendicular bank, and approach their leaf
+		// normally. The same track works in reverse for collectors.
+		hub, leaf, port := from, to, ports[0]
+		if to.id == r.star {
+			hub, leaf, port = to, from, ports[1]
+		}
+		axis := port.axis
+		a, b := readingPoint{hub.box.Cx(), hub.box.Cy()}, readingPoint{leaf.box.Cx(), leaf.box.Cy()}
+		a[1-axis] += port.offset
+		x, y := a, b
+		x[axis] = a[axis] + (b[axis]-a[axis])*.78 - port.sign*math.Abs(port.offset)*1.8
+		y[axis] = x[axis]
+		detour = true
+		if from.id == r.star {
+			try(a, x, y, b)
+		} else {
+			try(b, y, x, a)
+		}
+		detour = false
+		if score < 6000 {
+			score = 0
+		}
+	}
 	centers := []float64{0, -30, 30, -50, 50}
+	if score == 0 {
+		centers = nil
+	}
 	if planned {
 		centers = append(centers, ports[0].offset, ports[1].offset)
+		if r.dense[c] {
+			// Even spacing allows five independent lanes in the same
+			// usable 100-unit span where 0,30,50 fit only three.
+			centers = append(centers, -25, 25)
+		}
 	}
 	for _, center := range centers {
 		for axis := 0; axis < 2; axis++ {

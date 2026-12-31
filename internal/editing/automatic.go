@@ -19,6 +19,15 @@ func resolveInferredFaces(parts []*model.CompositePart) {
 // NewProjectOptions is shared by the interactive entry points. The Go API,
 // render and opening a saved document must not silently opt in to a new layout.
 func NewProjectOptions(d *model.Document, o DesignOptions) DesignOptions {
+	return autoOptions(d, o, 3)
+}
+
+// CheckedProjectOptions lets small checked drafts use the same measured
+// routing as larger diagrams, retaining all explicit geometry and old defaults.
+func CheckedProjectOptions(d *model.Document, o DesignOptions) DesignOptions {
+	return autoOptions(d, o, 1)
+}
+func autoOptions(d *model.Document, o DesignOptions, minimum int) DesignOptions {
 	if d == nil || d.Scene() == nil || d.Canvas != nil && d.Canvas.Projection == "top" || o.Reflow {
 		return o
 	}
@@ -29,7 +38,7 @@ func NewProjectOptions(d *model.Document, o DesignOptions) DesignOptions {
 	if n.Layout != nil && (n.Layout.Mode != "" && n.Layout.Mode != "auto" || n.Layout.Gap != nil) {
 		return o
 	}
-	if _, err := layout.CheckAutomaticInput(n); err != nil || len(n.Connectors) < 3 {
+	if _, err := layout.CheckAutomaticInput(n); err != nil || len(n.Connectors) < minimum {
 		return o
 	}
 	for _, c := range n.Connectors {

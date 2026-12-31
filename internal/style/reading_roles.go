@@ -47,6 +47,10 @@ func StyleReadingRoles(d *model.Document) {
 				}
 				if p.Role == "hero" && p.Shape == "rectangle" {
 					readingSurface(p, "#FFD480", "#F8B64C", "#B36E28", "#D19042", "#B87C3E", "#29231A")
+					if model.UsesAutomaticPorts(d.Canvas) && p.Icon == "" {
+						// A fine page edge follows the side plane, away from ink.
+						readingEdge(p, "right", model.FaceDetail{Kind: "divider", X: .04, Y: .45, W: .92, H: .05, Stroke: "#945529", StrokeWidth: 1.6})
+					}
 				}
 				if p.Shape == "cylinder" && p.Icon != "" {
 					p.Geom.W, p.Geom.D = 252, 252
@@ -107,6 +111,23 @@ func StyleReadingRoles(d *model.Document) {
 					readingSurface(p, "#294E81", "#122B54", "#0D1A38", "#193564", "#44668F", "#F1F7FF")
 				}
 			}
+			if model.UsesAutomaticPorts(d.Canvas) && p.Icon == "" && p.Shape == "rectangle" {
+				switch {
+				case hint == "queue":
+					dye := "#71E7CA"
+					if clean {
+						dye = "#19547C"
+					}
+					readingEdge(p, "left", model.FaceDetail{Kind: "slots", Count: 3, X: .1, Y: .16, W: .8, H: .68, Fill: dye})
+				case p.Role == "hero" && isGlass:
+					readingEdge(p, "left", model.FaceDetail{Kind: "inset", X: .09, Y: .27, W: .82, H: .46, Fill: "#081F4B", Radius: .25},
+						model.FaceDetail{Kind: "inset", X: .12, Y: .39, W: .58, H: .22, Fill: "#85E6FF", Radius: .2})
+				case p.Role == "hero" && clean:
+					readingEdge(p, "left", model.FaceDetail{Kind: "divider", X: .08, Y: .37, W: .84, H: .2, Stroke: "#789BFF", StrokeWidth: 2.5})
+				case isGlass && a == 0 && b > 0:
+					readingEdge(p, "right", model.FaceDetail{Kind: "inset", X: .16, Y: .32, W: .68, H: .36, Fill: "#A897DF"})
+				}
+			}
 			if hint != "" && p.Shape == "rectangle" {
 				glyph = hint
 			}
@@ -125,6 +146,24 @@ func StyleReadingRoles(d *model.Document) {
 				*model.ReadingMark(p) = true
 			}
 		}
+	}
+}
+
+// Only decorate a surface chosen by the automatic palette. The authored
+// material and any explicit face details take precedence.
+func readingEdge(p *model.CompositePart, side string, marks ...model.FaceDetail) {
+	if p.Style.Faces != nil && p.Style.Faces[side] == nil {
+		var fx model.Effects
+		if p.Style.Effects != nil {
+			fx = *p.Style.Effects
+		}
+		if fx.FaceSplit != nil && !*fx.FaceSplit {
+			return
+		}
+		split := true
+		fx.FaceSplit = &split
+		p.Style.Effects = &fx
+		p.Style.Faces[side] = &model.FaceStyle{Details: marks}
 	}
 }
 

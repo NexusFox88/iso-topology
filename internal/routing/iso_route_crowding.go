@@ -98,7 +98,7 @@ func isoCrowdingGeometry(d *ConnectorDrawing, paint []ConnectorPaintPart, work *
 				for i, a := range ccw {
 					b, c := ccw[(i+1)%len(ccw)], ccw[(i+2)%len(ccw)]
 					if (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) < -1e-8 {
-						return out, "non-convex opaque body coverage"
+						return out, ConcaveCoverage
 					}
 				}
 				// Only the definitely opaque core hides the stroke. Keep the
@@ -238,6 +238,16 @@ func isoCrowdingLong(region geometry.ScreenRegion, dir [2]float64) bool {
 		}
 	}
 	return false
+}
+
+const ConcaveCoverage = "non-convex opaque body coverage"
+
+// ObserveFullStrokes checks separation against an upper bound on visible
+// ink. No hidden segment is subtracted. This does not prove visibility.
+func ObserveFullStrokes(routes []ConnectorRoute, count int) *IsoRouteCrowding {
+	full := ObserveIsoRouteCrowding(routes, make([]ConnectorPaintPart, count))
+	full.Scope = "full-stroke-upper-bound," + full.Scope
+	return full
 }
 
 func ObserveIsoRouteCrowding(routes []ConnectorRoute, paint []ConnectorPaintPart) *IsoRouteCrowding {

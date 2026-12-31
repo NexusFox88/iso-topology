@@ -5,6 +5,7 @@ const FILENAME=PATH.split('/').pop();
 const srcEl=document.getElementById('src'), hlEl=document.getElementById('hl'), gutEl=document.getElementById('gut');
 let copySession=null;
 const DRAFTKEY='isotopo-draft:'+PATH;
+const projectRequirements=JSON.parse(document.getElementById('requirement-data')?.textContent||'null');
 const designBootstrap=document.getElementById('design-state');
 const DESIGN_MODE=!!designBootstrap;
 let layoutState=DESIGN_MODE?JSON.parse(designBootstrap.textContent):null;
@@ -350,6 +351,8 @@ function rangeFor(id){
 // line range of whatever is currently pinned (node or edge), or null
 function pinnedRange(){return pinId?rangeFor(pinId):(pinCi!=null?connMap[pinCi]:null);}
 function glowEdge(ci){
+  const picker=document.getElementById('trace-path');
+  if(picker)picker.value=ci==null?'':String(ci);
   zoomer.querySelectorAll('path[data-connector]').forEach(p=>{
     p.classList.toggle('pinned', ci!=null && +p.getAttribute('data-connector')===ci);
   });
@@ -849,6 +852,54 @@ function wireHover(){
   });
   if(pinId) glowOnly(pinId);
   if(pinCi!=null) glowEdge(pinCi);
+  populateTracePaths();
+}
+
+// Reuse the canvas pin action. Resolve the displayed connectors each time
+// Studio replaces the SVG, including after a projection change.
+function populateTracePaths(){
+  const picker=document.getElementById('trace-path');
+  if(!picker)return;
+  const paths=Array.from(zoomer.querySelectorAll('path[data-connector]'));
+  const hint=UILANG==='zh'?'沿连线阅读':'Follow a connection';
+  picker.setAttribute('aria-label',hint);
+  picker.replaceChildren(new Option(hint,''));
+  const names=new Map((window.interactionModel||[]).map(part=>[part.id,part.label||part.id]));
+  // The interaction model may contain geometry only. Read the visible
+  // SVG captions (including split lines) before falling back to IDs.
+  for(const part of zoomer.querySelectorAll('g[data-part-id]')){
+    const id=baseId(part);
+    const lines=Array.from(part.querySelectorAll('text'),text=>text.textContent.trim()).filter(Boolean);
+    if(lines.length)names.set(id,lines.join(' ').replace(/([\u3400-\u9fff]) (?=[\u3400-\u9fff])/g,'$1'));
+  }
+  const targets=new Map();
+  for(const path of paths){
+    const {connector,from,to}=path.dataset;
+    if(!from||!to||targets.has(connector))continue;
+    const caption=zoomer.querySelector('[data-connector-label="'+CSS.escape(connector)+'"] text')?.textContent?.trim();
+    const description='#'+(+connector+1)+'  '+(names.get(from)||from)+' → '+(names.get(to)||to)+(caption?' · '+caption:'');
+    picker.add(new Option(description,connector));
+    targets.set(connector,path);
+  }
+  picker.hidden=!targets.size;
+  picker.value=targets.has(String(pinCi))?String(pinCi):'';
+  picker.onchange=()=>{
+    if(srcEl.value!==window.connectorRouteSource){picker.value='';return}
+    const path=targets.get(picker.value);
+    if(!path){pinCi=null;glowEdge(null);paint(pinnedRange());refreshSelectionEditor();fitView();return}
+    path.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    const view=viewport.getBoundingClientRect();
+    // Keep room for each endpoint. Switching to a short path can zoom in,
+    // but should not leave the next long connection outside the viewport.
+    const bounds=path.getBoundingClientRect();
+    const fit=Math.min((view.width-36)/(bounds.width/scale+132),(view.height-32)/(bounds.height/scale+108));
+    scale=Math.min(1.35,Math.max(.2,fit));
+    apply();
+    const box=path.getBoundingClientRect();
+    panX+=view.left+view.width/2-box.left-box.width/2;
+    panY+=view.top+view.height/2-box.top-box.height/2;
+    apply();
+  };
 }
 
 /* ── drag-to-edit: move a node (offset) or shift an edge (bend) ──── */
@@ -2688,6 +2739,7 @@ async function rerender(reflow=false,purpose="",readable=false){
   if(!serverOK) return;
   cancelSegmentDrag();
   const source=srcEl.value,projection=VIEWMODE,version=++renderVersion;
+  document.dispatchEvent(new Event('studio-rendering'));
   renderBtn.textContent=L('rendering');
   setStatus('',L('rendering'),'');
   try{
@@ -2724,7 +2776,7 @@ function showIssues(list){
   document.getElementById('issues-summary').textContent=UILANG==='zh'?('检查结果 · '+errors+' 个错误 / '+warnings+' 个提醒'):('Review · '+errors+' error'+(errors===1?'':'s')+' / '+warnings+' warning'+(warnings===1?'':'s'));
   panel.classList.toggle('has-errors',errors>0);
   const review=document.getElementById('review-status');
-  review.textContent=errors?(UILANG==='zh'?errors+' 个错误':errors+(errors===1?' error':' errors')):warnings?(UILANG==='zh'?warnings+' 个提醒':warnings+(warnings===1?' warning':' warnings')):(UILANG==='zh'?'无问题':'No issues');
+  review.textContent=errors?(UILANG==='zh'?errors+' 个错误':errors+(errors===1?' error':' errors')):warnings?(UILANG==='zh'?warnings+' 个提醒':warnings+(warnings===1?' warning':' warnings')):projectRequirements?(UILANG==='zh'?'渲染正常':'Render OK'):(UILANG==='zh'?'无问题':'No issues');
   review.dataset.state=errors?'error':warnings?'warning':'clear';
   review.title=list.length?list[0].message:L('no_issues');
   document.getElementById('issues-empty').hidden=!!list.length;
@@ -2765,7 +2817,7 @@ srcEl.addEventListener('input',()=>{
 document.getElementById('keep-draft').onclick=async()=>{
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
   if(!DESIGN_MODE)return downloadCopy();
-  const draft={version:1,format:LANG,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState};
+  const draft={version:1,format:LANG,requirements:projectRequirements||undefined,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState};
   downloadBlob(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),FILENAME.replace(/\.isotopo\.json$/i,'.draft.isotopo.json'));
 };
 // Both Save now and the background poll use the same conditional writer.
@@ -3627,3 +3679,83 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
   toggle.onchange = () => sync(toggle.checked?'enable':'disable');
   sync('open');
 })();
+
+// Keep the original obligations separate from the editable diagram. An old
+// response can never authorize a repair against a newer editor snapshot.
+if(projectRequirements){
+ const badge=document.getElementById('requirement-status'),panel=document.getElementById('requirement-review');
+ const list=document.getElementById('requirement-list'),apply=document.getElementById('requirement-apply');
+ const zh=()=>UILANG==='zh',graph=projectRequirements.graph;
+ let seq=0,shown=null;
+ const unchanged=()=>shown&&shown.source===srcEl.value&&shown.state===stateKey()&&shown.lang===UILANG&&designIsCurrent();
+ const invalidate=()=>{
+  seq++;shown=null;badge.hidden=true;apply.hidden=true;apply.onclick=null;
+  if(panel.open)panel.close();
+ };
+ badge.onclick=()=>{if(designIsCurrent())panel.showModal()};
+ srcEl.addEventListener('input',invalidate);
+ document.addEventListener('studio-rendering',()=>{if(!unchanged())invalidate()});
+ document.addEventListener('studio-rendered',async()=>{
+  if(unchanged())return;
+  invalidate();
+  if(!designIsCurrent())return;
+  const job=seq,source=srcEl.value,state=stateKey();
+  const current=()=>job===seq&&srcEl.value===source&&stateKey()===state&&designIsCurrent();
+  try{
+   const response=await studioFetch('/api/requirements',{method:'POST',headers:{'X-Requirements':projectRequirements.digest},body:source});
+   if(!response.ok)throw Error(await response.text());
+   const {report,origins,added,source:patch}=await response.json();
+   if(!current())return;
+   shown={source,state,lang:UILANG};
+   const issues=report.problems||[],count=report.matched+'/'+report.required;
+   badge.hidden=false;badge.dataset.blocked=String(issues.length>0);
+   badge.textContent=issues.length?(zh()?'核对需求 · ':'Review links · ')+issues.length:(zh()?'连接 ':'Links ')+count;
+   const general=document.getElementById('review-status');
+   if(general.textContent==='No issues'||general.textContent==='无问题')general.textContent=zh()?'渲染正常':'Render OK';
+   document.getElementById('requirement-title').textContent=zh()?'需求核对':'Project requirements';
+   const scope=projectRequirements.history==='unknown'?(zh()?' · 早期需求未知':' · Earlier requirements unknown'):'';
+   document.getElementById('requirement-summary').textContent=(zh()?count+' 条必需直连已匹配':count+' required links matched')+scope;
+   list.replaceChildren();
+   const row=(text,id,status)=>{
+    const item=document.createElement(id?'button':'p');
+    item.textContent=text;item.dataset.state=status;
+    if(id)item.onclick=()=>{panel.close();focusObject({kind:'node',key:id})};
+    list.append(item);
+   };
+   const describe={
+    reversed_edge:zh()?'方向相反':'Reversed link',wrong_action:zh()?'动作标签不同':'Different action',
+    wrong_parent:zh()?'分组不同':'Different group',bypass:zh()?'绕过必经节点':'Bypass',
+    relay_without_output:zh()?'请确认中继是否为终点':'Check relay',missing_node:zh()?'找不到节点':'Missing node',
+    missing_edge:zh()?'缺少连线':'Missing link'
+   };
+   for(const issue of issues.concat(report.notices||[])){
+    if(issue.code==='missing_edge'&&added?.length)continue;
+    row((describe[issue.code]||issue.code.replaceAll('_',' '))+' · '+issue.detail,report.bindings[issue.item],'problem');
+   }
+   if(added?.length){
+    const hint=document.createElement('p');
+    hint.textContent=zh()?'将补齐以下连接，保留原图。可撤销。':'Only the highlighted links will be added. You can undo this edit.';
+    list.append(hint);
+   }
+   const names=new Map(graph.nodes.map(n=>[n.id,n.label||n.id]));
+   (graph.edges||[]).forEach((link,i)=>{
+    const plus=added?.includes(i),ok=report.instances[i]>=0;
+    const provenance={brief:zh()?'原文':'Brief',inventory:zh()?'清单':'Inventory',parent:zh()?'沿用':'Prior'};
+    const path=(names.get(link.from)||link.from)+' → '+(names.get(link.to)||link.to);
+    row((plus?'+ ':ok?'✓ ':'')+path+(link.label?' · '+link.label:'')+(link.kind?' ('+link.kind+')':''),report.bindings[link.from],plus?'new':ok?'matched':'other');
+    if(origins?.[i]){
+     const tag=document.createElement('small');
+     tag.textContent=provenance[origins[i].source];list.lastChild.append(tag);
+    }
+   });
+   if(patch&&added?.length){
+    apply.hidden=false;
+    apply.textContent=zh()?'补齐 '+added.length+' 条连线':'Restore '+added.length+(added.length===1?' link':' links');
+    apply.onclick=async()=>{
+     if(!current()||(selectionSession&&!await selectionSession.flush())||!current())return;
+     panel.close();pushUndo();applyHistory({source:patch,layout_state:layoutState});
+    };
+   }
+  }catch(err){if(current()&&!err.stale)showIssues([{severity:'error',path:'$',message:String(err)}]);}
+ });
+}

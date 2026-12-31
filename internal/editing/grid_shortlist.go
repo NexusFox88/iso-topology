@@ -16,7 +16,7 @@ import (
 // shortlist estimates port pressure on the occupied faces only. No SVG,
 // labels, interaction model or source edits are produced by this pass.
 func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGrid, pitch, gap, width float64) []layout.ReadingGrid {
-	if len(grids) <= 8 {
+	if len(grids) <= gridBudget {
 		return grids
 	}
 	work := projectDefaults(d, true, true)
@@ -27,11 +27,7 @@ func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGri
 	style.FitReadingFaces(work, width, autoSize)
 	resolveInferredFaces(work.Scene().Parts)
 	n := work.Scene()
-	type estimate struct {
-		grid layout.ReadingGrid
-		cost float64
-	}
-	var ranks []estimate
+	var ranks []gridEstimate
 	seen := map[[64][4]int]bool{}
 	evaluate := func(g layout.ReadingGrid) {
 		if ctx.Err() != nil {
@@ -71,6 +67,7 @@ func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGri
 				within[p.ID] = membership{g.ID, p.Offset.WX + p.Geom.W/2, p.Offset.WY + p.Geom.D/2}
 			}
 		}
+		bends := 0
 		cost := 0.
 		minX, minY, maxX, maxY := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
 		for _, b := range infos {
@@ -128,6 +125,7 @@ func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGri
 			if ctx.Err() != nil {
 				return
 			}
+			bends += len(p) - 2
 			length := 0.
 			for j := 1; j < len(p); j++ {
 				a, b := p[j-1], p[j]
@@ -154,7 +152,7 @@ func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGri
 			}
 			paths = append(paths, p)
 		}
-		ranks = append(ranks, estimate{g, cost})
+		ranks = append(ranks, gridEstimate{g, cost, bends})
 	}
 	sortRanks := func() { sort.SliceStable(ranks, func(i, j int) bool { return ranks[i].cost < ranks[j].cost }) }
 	for _, g := range grids {
@@ -175,7 +173,34 @@ func shortlist(ctx context.Context, d *model.Document, grids []layout.ReadingGri
 		}
 		sortRanks()
 	}
-	out := make([]layout.ReadingGrid, min(8, len(ranks)))
+	return selectGrids(ranks, len(n.Connectors))
+}
+
+type gridEstimate struct {
+	grid  layout.ReadingGrid
+	cost  float64
+	bends int
+}
+
+const gridBudget = 8
+
+// Similar port assignments can crowd out a very different, straighter
+// arrangement. If even the short list needs detours, keep six winners by
+// total cost and reserve two slots for simpler routes in the leading band.
+// This operates only on coarse paths, before any of the eight full renders.
+func selectGrids(ranks []gridEstimate, edges int) []layout.ReadingGrid {
+	diverse := len(ranks) > gridBudget && edges > 0
+	for _, r := range ranks[:min(gridBudget, len(ranks))] {
+		if r.bends <= edges {
+			diverse = false
+			break
+		}
+	}
+	if diverse {
+		alternatives := ranks[gridBudget-2 : min(4*gridBudget, len(ranks))]
+		sort.SliceStable(alternatives, func(i, j int) bool { return alternatives[i].bends < alternatives[j].bends })
+	}
+	out := make([]layout.ReadingGrid, min(gridBudget, len(ranks)))
 	for i := range out {
 		out[i] = ranks[i].grid
 	}

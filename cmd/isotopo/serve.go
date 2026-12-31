@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/delivery"
 	"github.com/NexusFox88/iso-topology/cmd/internal/telemetry"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
@@ -164,6 +165,7 @@ func studioHandler(in string) (http.Handler, error) {
 	traceModules(mux)
 	var saves sync.Mutex
 	if projectMode {
+		mux.Handle("POST /api/requirements", http.NewCrossOriginProtection().Handler(studioRequirements(absIn, sourceLang)))
 		mux.Handle("POST /api/project-delivery", http.NewCrossOriginProtection().Handler(studioDelivery(absIn, &saves)))
 		mux.Handle("POST /api/project-copy", http.NewCrossOriginProtection().Handler(studioCopy(absIn)))
 		mux.Handle("POST /api/motion", http.NewCrossOriginProtection().Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -306,6 +308,19 @@ func studioHandler(in string) (http.Handler, error) {
 			}
 		}
 		if project {
+			current, e := os.ReadFile(absIn)
+			if e != nil {
+				http.Error(w, e.Error(), 422)
+				return false
+			}
+			contract, e := delivery.ProjectContract(current)
+			if e == nil {
+				data, e = delivery.WithContract(data, contract)
+			}
+			if e != nil {
+				http.Error(w, e.Error(), 422)
+				return false
+			}
 			if err := atomicStudioWrite(absIn, data); err != nil {
 				http.Error(w, "not saved — "+err.Error(), 422)
 				return false
@@ -750,6 +765,13 @@ func studioHandler(in string) (http.Handler, error) {
 				res.state = options.Previous
 			}
 			page = isotopo.DesignTopologyHTML(svg, string(data), sourceLang, absIn, *res.state)
+			if c, e := delivery.ProjectContract(raw); e != nil {
+				http.Error(w, e.Error(), 422)
+				return
+			} else if c != nil {
+				encoded, _ := json.Marshal(c)
+				page = strings.Replace(page, "</head>", `<script type="application/json" id="requirement-data">`+string(encoded)+`</script></head>`, 1)
+			}
 		} else {
 			page = isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)
 		}

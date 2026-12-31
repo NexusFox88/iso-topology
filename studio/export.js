@@ -59,5 +59,5 @@ async function downloadCopy(){
 async function downloadProject(){
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
  if(!DESIGN_MODE||!designIsCurrent())return;
- downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
+ downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,requirements:projectRequirements||undefined,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
 }

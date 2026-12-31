@@ -52,6 +52,9 @@ description: "按命令查找选项、参数格式和默认行为。"
 
 | 选项 | 用途 |
 |---|---|
+| `--seal-requirements` | 画图前冻结原文和需求清单。修改已有工程时用 --state 指定原工程。 |
+| `--requirements FILE` | 配合 --deliver 按冻结清单核对图源，将逐项结果写入 requirements.json。 |
+| `--repair-missing` | 配合 --requirements 只在交付副本中补齐有唯一依据的连线，保留原 YAML。 |
 | `--state FILE` | 沿用 layout-state.json 或 .isotopo.json 工程中的布局。 |
 | `--extract-source` | 从工程提取可编辑源文件，不覆盖已有文件。 |
 | `--purpose MODE` | 选择 overview、explanation 或 deployment。 |
@@ -164,3 +167,25 @@ description: "按命令查找选项、参数格式和默认行为。"
 |---|---|
 | `--kubernetes FILE` | 对照 Kubernetes 清单。 |
 | `--terraform FILE` | 对照 Terraform show JSON。 |
+
+## 核对每一跳
+
+先把请求和清单写进 `requirements.yaml`。在画图前冻结它，防止检查时照抄了图里的遗漏。
+
+```yaml
+brief: Scanner → Inbox → Archive
+nodes:
+  - {id: scan, label: Scanner}
+  - {id: inbox, label: Inbox}
+  - {id: archive, label: Archive}
+edges:
+  - {from: scan, to: inbox}
+  - {from: inbox, to: archive}
+```
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json --repair-missing scene.yaml drawing
+```
+
+`scene.yaml` 是使用相同节点的图源。`requirements.json` 逐项区分原文可独立识别的关系、清单声明和父工程要求。省略 `--repair-missing` 可只检查。已有工程编辑时，两条命令都加 `--state project.isotopo.json`，清单写本次请求和增量，删除的边放进 `remove`。工程保留摘要与必要的节点、关系和标签，本地清单含原始请求，请按需分享。

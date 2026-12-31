@@ -63,7 +63,10 @@ func layoutTopContentLegacy(faceW, faceD float64, label string, labelLines []str
 	if scale <= 0 {
 		scale = defaultIconScale
 	}
-	if !hasLabel && scale <= defaultIconScale {
+	// Keep the generous default on icon-only tiles. An anchored badge
+	// with an explicit smaller scale reserves the rest of the face for
+	// other content, including child cards on a group substrate.
+	if !hasLabel && (scale == defaultIconScale || scale < defaultIconScale && anchor == "") {
 		scale = defaultIconOnlyScale
 	}
 	if hasLabel && len(lines) == 0 {

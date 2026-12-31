@@ -91,7 +91,7 @@ function saveNewProject(project, suggested, restore=false){
     summary.focus();
   };
   save.onclick=()=>{
-    if(ready())saveNewProject({version:1,format:LANG,...snapshot()},target);
+    if(ready())saveNewProject({version:1,format:LANG,requirements:projectRequirements||undefined,...snapshot()},target);
   };
   window.addEventListener('beforeunload',event=>{
     if(!copySession)return;

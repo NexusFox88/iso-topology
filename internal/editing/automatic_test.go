@@ -1,9 +1,10 @@
 package editing
 
 import (
+	"testing"
+
 	"github.com/NexusFox88/iso-topology/internal/layout"
 	model "github.com/NexusFox88/iso-topology/internal/model"
-	"testing"
 )
 
 func TestNewProjectKeepsAuthoredConstraints(t *testing.T) {
@@ -40,4 +41,18 @@ func TestNewProjectKeepsAuthoredConstraints(t *testing.T) {
 	root.Connectors[0].Routing = ""
 	d.Canvas = &model.Canvas{Projection: "top"}
 	check()
+}
+
+func TestGridDiversityStaysWithinBudget(t *testing.T) {
+	var ranks []gridEstimate
+	for i := 0; i < 40; i++ {
+		ranks = append(ranks, gridEstimate{cost: float64(i), bends: 10})
+	}
+	ranks[11].bends, ranks[21].bends, ranks[39].bends = 5, 5, 1
+	if n := len(selectGrids(ranks, 10)); n != 8 || ranks[6].cost != 6 {
+		t.Fatal("displaced a simple layout")
+	}
+	if n := len(selectGrids(ranks, 7)); n != 8 || ranks[5].cost != 5 || ranks[6].cost != 11 || ranks[7].cost != 21 {
+		t.Fatalf("expected six cost winners and two near, low-bend grids, got %v", ranks[:8])
+	}
 }

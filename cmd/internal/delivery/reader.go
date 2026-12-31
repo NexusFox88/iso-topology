@@ -18,9 +18,11 @@ import (
 var readerPage string
 
 type trace struct {
-	Name   string
-	Points [][2]float64
-	Plan   [][2]float64
+	Name                        string
+	ID                          int
+	From, To, Action, Direction string
+	Points                      [][2]float64
+	Plan                        [][2]float64
 }
 
 // Keep the drawing in image context. No authored markup is inserted into
@@ -45,11 +47,16 @@ func reader(g Graph, r iso.DesignResult, review Review, files map[string][]byte)
 	}
 	for _, route := range r.Scene.Routes {
 		e := g.Edges[route.Index]
-		name := labels[model.ConnectorTarget(e.From)] + " → " + labels[model.ConnectorTarget(e.To)]
+		from, to := labels[model.ConnectorTarget(e.From)], labels[model.ConnectorTarget(e.To)]
+		direction := "→"
+		if e.Arrow == "none" {
+			direction = "—"
+		}
+		name := from + " " + direction + " " + to
 		if e.Label != "" {
 			name += " · " + e.Label
 		}
-		t := trace{Name: name}
+		t := trace{Name: name, ID: route.Index + 1, From: from, To: to, Action: e.Label, Direction: direction}
 		if plans != nil {
 			t.Plan = plans[route.Index]
 		}
@@ -58,7 +65,7 @@ func reader(g Graph, r iso.DesignResult, review Review, files map[string][]byte)
 		for j, p := range pts {
 			if j > 0 {
 				from := pts[j-1]
-				steps := int(math.Ceil(math.Hypot(p[0]-from[0], p[1]-from[1]) * scale / 200))
+				steps := int(math.Ceil(math.Hypot(p[0]-from[0], p[1]-from[1]) * scale / 160))
 				for k := 1; k < steps && k <= 128; k++ {
 					f := float64(k) / float64(steps)
 					t.Points = append(t.Points, [2]float64{(from[0] + f*(p[0]-from[0]) - x) / w, (from[1] + f*(p[1]-from[1]) - y) / h})
@@ -83,8 +90,26 @@ func reader(g Graph, r iso.DesignResult, review Review, files map[string][]byte)
 	if review.Title != "" {
 		files["review.svg"] = reviewSheet(r.Scene.SVG, review, labelsOnDashes, dark, w, h, r.State.DisplayWidth)
 	}
+	var details []sheet
+	if files["requirements.json"] != nil {
+		src := files["source.yaml"]
+		if src == nil {
+			src = files["source.json"]
+		}
+		if src == nil {
+			src = files["source.d2"]
+		}
+		if src == nil {
+			return nil, fmt.Errorf("missing reading source")
+		}
+		details, e = pathSheets(g, src, files, dark)
+		if e != nil {
+			return nil, e
+		}
+	}
 	var b bytes.Buffer
 	e = page.Execute(&b, struct {
+		Sheets  []sheet
 		Dark    bool
 		Width   float64
 		Traces  []trace
@@ -93,7 +118,7 @@ func reader(g Graph, r iso.DesignResult, review Review, files map[string][]byte)
 		Legend  []string
 		HasPlan bool
 		Masks   [][]captionBox
-	}{dark, r.State.DisplayWidth, traces, strings.Join(nodeNames(g, labels), " · "), review, labelsOnDashes, plans != nil, [][]captionBox{captionBoxes(files["topology.svg"]), captionBoxes(files["plan.svg"])}})
+	}{details, dark, r.State.DisplayWidth, traces, strings.Join(nodeNames(g, labels), " · "), review, labelsOnDashes, plans != nil, [][]captionBox{captionBoxes(files["topology.svg"]), captionBoxes(files["plan.svg"])}})
 	return b.Bytes(), e
 }
 func nodeNames(g Graph, labels map[string]string) []string {
@@ -134,7 +159,7 @@ func captionBoxes(svg []byte) []captionBox {
 			}
 			if el.Name.Local == "g" {
 				for _, a := range el.Attr {
-					if a.Name.Local == "data-layer" && a.Value == "connector-overlay" {
+					if a.Name.Local == "data-connector-label" || a.Name.Local == "data-layer" && a.Value == "connector-overlay" {
 						overlay = depth
 					}
 				}

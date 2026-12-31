@@ -200,3 +200,49 @@ func TestDesignDeliverWithIndependentGraph(t *testing.T) {
 		t.Fatal(text)
 	}
 }
+
+func TestDesignToolChecksOriginalRequirements(t *testing.T) {
+	dir := t.TempDir()
+	input := map[string]any{
+		"dsl":        "nodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: a, label: Inlet, shape: rectangle}\n      - {id: b, label: Outlet, shape: rectangle}\n    connectors: [] # reserved\n",
+		"output_dir": dir, "deliver": true,
+		"requirements": map[string]any{"brief": "Inlet → Outlet", "nodes": []map[string]string{{"id": "a", "label": "Inlet"}, {"id": "b", "label": "Outlet"}}},
+	}
+	call := func() (string, bool) { b, _ := json.Marshal(input); return callDesign(b) }
+	if msg, bad := call(); !bad || !strings.Contains(msg, "missing_edge") {
+		t.Fatal("accepted missing edge", msg)
+	}
+	ptr := filepath.Join(dir, "current.json")
+	if _, err := os.Stat(ptr); !os.IsNotExist(err) {
+		t.Fatal("published incomplete graph")
+	}
+	input["repair_missing"] = true
+	if msg, bad := call(); bad || !strings.Contains(msg, "requirements.json") {
+		t.Fatalf("failed repair: %.400s", msg)
+	}
+	var rev struct{ Revision string }
+	data, e := os.ReadFile(ptr)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = json.Unmarshal(data, &rev); e != nil {
+		t.Fatal(e)
+	}
+	project, e := os.ReadFile(filepath.Join(dir, rev.Revision, "project.isotopo.json"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	p, e := iso.ParseDesignProject(project)
+	if e != nil || !strings.Contains(p.Source, "# reserved") {
+		t.Fatal(e, p.Source)
+	}
+	delete(input, "requirements")
+	delete(input, "repair_missing")
+	input["previous_project"] = string(project)
+	if msg, bad := call(); !bad || !strings.Contains(msg, "missing_edge") {
+		t.Fatal("lost inherited requirement", msg)
+	}
+	if now, _ := os.ReadFile(ptr); string(now) != string(data) {
+		t.Fatal("failed edit moved current")
+	}
+}

@@ -146,6 +146,7 @@
       <div id="service-list"></div>
       <div class="service-filters"><button id="services-prev" type="button">←</button><button id="services-next" type="button">→</button></div>
     </section>
+    <select id="trace-path" hidden aria-label="Follow a connection"></select>
     <div id="viewport"><div id="zoomer">{{SVG}}</div></div>
     <div id="stale" class="stale" hidden data-i18n="stale">showing last good render</div>
 
@@ -227,9 +228,16 @@
     </div>
   </div>
 </div>
+<dialog id="requirement-review" aria-labelledby="requirement-title">
+  <header><strong id="requirement-title"></strong><form method="dialog"><button aria-label="Close">×</button></form></header>
+  <p id="requirement-summary"></p>
+  <div id="requirement-list"></div>
+  <button hidden id="requirement-apply"></button>
+</dialog>
 <footer>
   <button class="text-button" onclick="toggleHelp()" data-i18n="foot_shortcuts">Shortcuts</button>
   <a href="https://iso-topology.beauty/guides/studio" target="_blank" data-i18n="foot_about">Studio guide</a>
+  <button hidden id="requirement-status"></button>
   <span id="scene-counts"></span>
   <button id="review-status" onclick="showWorkspacePane('issues')" title="Inspect issues">No issues</button>
   <span class="spacer"></span>

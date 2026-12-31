@@ -544,3 +544,21 @@ html[lang=zh] #viewport:has([data-empty-scene])::after{content:"将服务拖到�
   overflow-wrap:anywhere;
   user-select:text;
 }
+
+#requirement-review{width:min(440px,94vw);max-height:80vh;padding:20px;color:var(--fg);background:var(--panel);border:1px solid var(--border);box-shadow:var(--shadow)}
+#requirement-review::backdrop{background:rgb(16 23 32 / .33)}
+#requirement-review header{display:flex;padding:0;background:transparent;border:0;height:auto;align-items:center;justify-content:space-between}
+#requirement-review header button{font-size:19px}
+#requirement-summary{color:var(--muted);margin:8px 0 14px}
+#requirement-list{max-height:48vh;overflow:auto}
+#requirement-list>*{display:block;border-radius:0;text-align:left;white-space:normal;height:auto;width:100%;line-height:1.5;padding:8px 4px;border:0;border-bottom:1px solid var(--border);margin:0;overflow-wrap:anywhere}
+#requirement-list [data-state=new]{background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+#requirement-list [data-state=problem],#requirement-status[data-blocked=true]{color:#ac4721}
+#requirement-apply{margin-top:16px;padding:8px 16px;color:white;background:var(--accent);border:0}
+#requirement-apply:not([hidden]){display:block;margin-left:auto}
+
+#requirement-list p:not([data-state]){font-size:13px;color:var(--muted);padding:0 0 14px}
+#requirement-review #requirement-apply{height:auto;border-radius:3px}
+@media(min-width:1050px){#requirement-review{margin-right:24px;margin-left:auto;width:350px}}
+
+#requirement-list small{float:right;color:var(--muted);font-size:12px;margin-left:8px}

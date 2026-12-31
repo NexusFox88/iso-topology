@@ -36,6 +36,9 @@ func designTool(dslProps map[string]any) map[string]any {
 			"deliver":          map[string]any{"type": "boolean", "description": "Check and publish an immutable revision via current.json. Returned files are revision-specific."},
 			"review_title":     map[string]any{"type": "string", "description": "With deliver, add a review sheet without changing the source."},
 			"review_summary":   map[string]any{"type": "string", "description": "Optional description under review_title."},
+			"requirements":     map[string]any{"type": "object", "description": "Sealed inventory JSON or an independent brief, nodes and edges. Use with deliver. With previous_project, provide only the delta."},
+			"previous_project": map[string]any{"type": "string", "description": "Exact saved project JSON text, including layout and prior requirements, instead of previous."},
+			"repair_missing":   map[string]any{"type": "boolean", "description": "Restore only unambiguous, evidenced missing YAML edges in the checked revision."},
 			"expected_graph":   map[string]any{"type": "object", "required": []string{"nodes", "edges"}, "properties": map[string]any{"nodes": map[string]any{"type": "array", "items": map[string]any{"type": "object"}}, "edges": map[string]any{"type": "array", "items": map[string]any{"type": "object"}}}, "description": "With deliver, compare the independent node (id, parent, label, shape, icon) and edge (from, to, label, arrow) inventories."},
 			"readable":         map[string]any{"type": "boolean", "description": "Use the readability-first arrangement for automatic isometric diagrams."},
 			"purpose":          map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}, "description": "Display intent: overview 960px, explanation 1280px, deployment 1600px and more routing space. Explicit width overrides. Saved with layout state."},
@@ -62,18 +65,21 @@ func callDesign(args json.RawMessage) (string, bool) {
 		return "design arguments: " + err.Error(), true
 	}
 	var edit struct {
-		Readable  bool            `json:"readable"`
-		Title     string          `json:"review_title"`
-		Summary   string          `json:"review_summary"`
-		Deliver   bool            `json:"deliver"`
-		Expected  json.RawMessage `json:"expected_graph"`
-		Views     bool            `json:"reading_views"`
-		Reconnect []*int          `json:"reconnect"`
-		Clone     []string        `json:"clone"`
-		Export    string          `json:"export_component"`
-		Template  *string         `json:"insert_template"`
-		Insert    json.RawMessage `json:"insert_component"`
-		Label     string          `json:"component_label"`
+		Requirements json.RawMessage `json:"requirements"`
+		Parent       string          `json:"previous_project"`
+		Repair       bool            `json:"repair_missing"`
+		Readable     bool            `json:"readable"`
+		Title        string          `json:"review_title"`
+		Summary      string          `json:"review_summary"`
+		Deliver      bool            `json:"deliver"`
+		Expected     json.RawMessage `json:"expected_graph"`
+		Views        bool            `json:"reading_views"`
+		Reconnect    []*int          `json:"reconnect"`
+		Clone        []string        `json:"clone"`
+		Export       string          `json:"export_component"`
+		Template     *string         `json:"insert_template"`
+		Insert       json.RawMessage `json:"insert_component"`
+		Label        string          `json:"component_label"`
 	}
 	if err := json.Unmarshal(args, &edit); err != nil {
 		return err.Error(), true
@@ -121,6 +127,12 @@ func callDesign(args json.RawMessage) (string, bool) {
 		return "a review sheet requires deliver and review_title", true
 	}
 	var tx *delivery.Transaction
+	if (edit.Requirements != nil || edit.Parent != "" || edit.Repair) && !edit.Deliver {
+		return "requirements and previous_project require deliver", true
+	}
+	if edit.Repair && edit.Requirements == nil {
+		return "repair_missing requires requirements", true
+	}
 	if edit.Expected != nil && !edit.Deliver {
 		return "expected_graph requires deliver", true
 	}
@@ -139,6 +151,44 @@ func callDesign(args json.RawMessage) (string, bool) {
 		if err != nil {
 			return err.Error(), true
 		}
+	}
+	if tx != nil {
+		parent := []byte(edit.Parent)
+		if len(parent) > 0 {
+			p, e := isotopo.ParseDesignProject(parent)
+			if e != nil {
+				return e.Error(), true
+			}
+			if options.Previous != nil || p.Format != parsed.Format {
+				return "supply only previous_project in the same format", true
+			}
+			options.Previous = &p.State
+		}
+		var c *delivery.Contract
+		if edit.Requirements != nil {
+			var raw map[string]json.RawMessage
+			if e := json.Unmarshal(edit.Requirements, &raw); e != nil {
+				return e.Error(), true
+			}
+			if raw["version"] != nil {
+				c = new(delivery.Contract)
+				if e := json.Unmarshal(edit.Requirements, c); e != nil {
+					return e.Error(), true
+				}
+			} else {
+				next, e := delivery.Seal(edit.Requirements, parent)
+				if e != nil {
+					return e.Error(), true
+				}
+				c = &next
+			}
+		}
+		data, next, e := tx.Reconcile(c, parent, parsed.Format, []byte(parsed.DSL), doc, &options, edit.Repair)
+		if e != nil {
+			return "blocked: " + e.Error(), true
+		}
+		doc = next
+		parsed.DSL = string(data)
 	}
 	if edit.Readable || edit.Deliver {
 		if e := delivery.CheckInput(doc, edit.Expected); e != nil {
@@ -194,12 +244,16 @@ func callDesign(args json.RawMessage) (string, bool) {
 		for _, name := range []string{"topology.svg", "source." + parsed.Format, "layout-state.json", "report.json", "project.isotopo.json", "read.html"} {
 			paths = append(paths, filepath.Join(parsed.OutputDir, rev.Revision, name))
 		}
-		for _, n := range []string{"plan.svg", "review.svg"} {
+		for _, n := range []string{"plan.svg", "review.svg", "requirements.json"} {
 			if _, ok := rev.Files[n]; ok {
 				paths = append(paths, filepath.Join(parsed.OutputDir, rev.Revision, n))
 			}
 		}
-		b, err := json.Marshal(map[string]any{"delivery": rev, "files": paths, "layout_state": result.State, "issues": result.Issues, "defects": result.Report.Defects, "display": result.Report.Display, "readability": result.Report.Readability})
+		receipt := map[string]any{"delivery": rev, "files": paths, "layout_state": result.State, "issues": result.Issues, "defects": result.Report.Defects, "display": result.Report.Display, "readability": result.Report.Readability}
+		if tx.Requirements != nil {
+			receipt["requirements"] = tx.Requirements
+		}
+		b, err := json.Marshal(receipt)
 		if err != nil {
 			return err.Error(), true
 		}

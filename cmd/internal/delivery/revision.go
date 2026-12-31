@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/editing"
@@ -25,10 +26,11 @@ type Snapshot struct {
 type Review struct{ Title, Summary string }
 
 type Transaction struct {
-	Review   Review
-	root     string
-	previous []byte
-	write    func(string, []byte, os.FileMode) error
+	Requirements *RequirementCheck
+	Review       Review
+	root         string
+	previous     []byte
+	write        func(string, []byte, os.FileMode) error
 }
 
 func readCurrent(root string) ([]byte, error) {
@@ -45,6 +47,9 @@ func Begin(root string) (*Transaction, error) {
 	old, e := readCurrent(root)
 	if e != nil {
 		return nil, e
+	}
+	if err := verifyPublished(root, old); err != nil {
+		return nil, err
 	}
 	return &Transaction{root: root, previous: old, write: os.WriteFile}, nil
 }
@@ -70,6 +75,24 @@ func (t *Transaction) Commit(ctx context.Context, doc *isotopo.Document, r isoto
 		}
 		files[name] = data
 	}
+	if check := t.Requirements; check != nil {
+		c := check.Contract
+		if e = c.Validate(); e != nil {
+			return Snapshot{}, e
+		}
+		check.Report = c.Check(doc)
+		if len(check.Report.Problems) > 0 {
+			return Snapshot{}, fmt.Errorf("requirements changed: %v", check.Report.Problems)
+		}
+		files["requirements.json"], e = json.MarshalIndent(check, "", "  ")
+		if e != nil {
+			return Snapshot{}, e
+		}
+		files["project.isotopo.json"], e = WithContract(files["project.isotopo.json"], &c)
+		if e != nil {
+			return Snapshot{}, e
+		}
+	}
 	p, e := isotopo.ParseDesignProject(files["project.isotopo.json"])
 	if e != nil {
 		return Snapshot{}, e
@@ -94,7 +117,9 @@ func (t *Transaction) Commit(ctx context.Context, doc *isotopo.Document, r isoto
 	}
 	files["read.html"] = page
 	scope := "source-to-scene"
-	if expected != nil {
+	if t.Requirements != nil {
+		scope = "requirements-to-source-to-scene"
+	} else if expected != nil {
 		scope = "expected-to-source-to-scene"
 	}
 	return t.publish(ctx, files, Snapshot{Graph: graph, Checked: scope})
@@ -158,6 +183,9 @@ func (t *Transaction) publish(ctx context.Context, files map[string][]byte, mani
 	if !bytes.Equal(old, t.previous) {
 		return empty, errors.New("another revision was published first; reopen current.json before retrying")
 	}
+	if e = verifyPublished(t.root, old); e != nil {
+		return empty, e
+	}
 	tmp := filepath.Join(dir, ".current")
 	if e = t.write(tmp, encoded, 0644); e != nil {
 		return empty, e
@@ -170,4 +198,44 @@ func (t *Transaction) publish(ctx context.Context, files map[string][]byte, mani
 	}
 	published = true
 	return manifest, nil
+}
+
+// A verified requirement report must never be reused after any part of
+// its revision has changed. Legacy manifests retain their old behavior.
+func verifyPublished(root string, raw []byte) error {
+	var s Snapshot
+	if len(raw) == 0 {
+		return nil
+	}
+	if err := json.Unmarshal(raw, &s); err != nil {
+		return fmt.Errorf("invalid current.json: %w", err)
+	}
+	if s.Checked != "requirements-to-source-to-scene" {
+		return nil
+	}
+	if !strings.HasPrefix(s.Revision, "revision-") || filepath.Base(s.Revision) != s.Revision {
+		return errors.New("invalid revision")
+	}
+	dir, err := os.OpenRoot(filepath.Join(root, s.Revision))
+	if err != nil {
+		return err
+	}
+	defer dir.Close()
+	manifest, err := dir.ReadFile("manifest.json")
+	if err != nil || !bytes.Equal(raw, manifest) {
+		return errors.New("current.json does not match its revision manifest")
+	}
+	if s.Files["requirements.json"] == "" {
+		return errors.New("missing requirements receipt")
+	}
+	for file, hash := range s.Files {
+		if !filepath.IsLocal(file) || filepath.Base(file) != file {
+			return errors.New("invalid revision path")
+		}
+		b, e := dir.ReadFile(file)
+		if e != nil || hashBytes(b) != hash {
+			return fmt.Errorf("stale revision: %s changed, restore it or choose a new output directory", file)
+		}
+	}
+	return nil
 }

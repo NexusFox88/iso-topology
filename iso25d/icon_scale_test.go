@@ -65,3 +65,19 @@ func iconImageWidth(t *testing.T, svg string) float64 {
 	v, _ := strconv.ParseFloat(m[1], 64)
 	return v
 }
+
+func TestAnchoredBadgeKeepsItsFootprint(t *testing.T) {
+	o := DefaultIsoBox()
+	o.Icon = "iso://glyph/globe"
+	o.Label = ""
+	o.Width, o.Depth = 1200, 800
+	o.IconAnchor = "bottomRight"
+	o.IconScale = .05
+	if w := iconImageWidth(t, RenderIsoBox(o)); w != 40 {
+		t.Fatalf("badge grew across its host face: width %g, want 40", w)
+	}
+	o.IconScale = 0
+	if w := iconImageWidth(t, RenderIsoBox(o)); w != 800*defaultIconOnlyScale {
+		t.Fatalf("unexpected icon-only default: %g", w)
+	}
+}

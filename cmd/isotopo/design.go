@@ -28,6 +28,9 @@ func designCommand(args []string) error {
 	width := fs.Float64("width", 0, "intended display width in pixels (160–10000)")
 	purpose := fs.String("purpose", "", "overview, explanation or deployment; retained in saved projects")
 	deliver := fs.Bool("deliver", false, "publish a checked revision via current.json")
+	seal := fs.Bool("seal-requirements", false, "freeze a brief and its inventory before writing the diagram")
+	reqPath := fs.String("requirements", "", "sealed requirements JSON for --deliver")
+	repair := fs.Bool("repair-missing", false, "include uniquely evidenced missing links in the checked revision")
 	expectedPath := fs.String("expect-graph", "", "independent graph JSON to match before delivery")
 	title := fs.String("review-title", "", "add a titled review sheet to a delivery")
 	summaryText := fs.String("review-summary", "", "optional review sheet description")
@@ -44,6 +47,33 @@ func designCommand(args []string) error {
 		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>")
 	}
 	in, out := fs.Arg(0), fs.Arg(1)
+	if *seal {
+		if fs.NFlag() != 1 && !(fs.NFlag() == 2 && *statePath != "") {
+			return fmt.Errorf("--seal-requirements only accepts --state")
+		}
+		return sealRequirements(in, out, *statePath)
+	}
+	var parent []byte
+	var contract *delivery.Contract
+	if *reqPath != "" {
+		if !*deliver {
+			return fmt.Errorf("--requirements requires --deliver")
+		}
+		raw, e := os.ReadFile(*reqPath)
+		if e != nil {
+			return e
+		}
+		contract = new(delivery.Contract)
+		if e = json.Unmarshal(raw, contract); e != nil {
+			return e
+		}
+		if e = contract.Validate(); e != nil {
+			return e
+		}
+	}
+	if *repair && contract == nil {
+		return fmt.Errorf("--repair-missing requires --requirements")
+	}
 	if *extract {
 		if fs.NFlag() != 1 || !isStudioProject(in) {
 			return fmt.Errorf("usage: isotopo design --extract-source project.isotopo.json new-file.yaml")
@@ -112,6 +142,9 @@ func designCommand(args []string) error {
 	if err != nil {
 		return err
 	}
+	if isStudioProject(in) {
+		parent = data
+	}
 	lang, ext, data, previous, err := decodeInput(in, data)
 	if err != nil {
 		return err
@@ -127,6 +160,7 @@ func designCommand(args []string) error {
 			return fmt.Errorf("read layout state: %w", err)
 		}
 		if isStudioProject(*statePath) {
+			parent = encoded
 			p, e := isotopo.ParseDesignProject(encoded)
 			if e != nil {
 				return fmt.Errorf("parse previous project: %w", e)
@@ -140,6 +174,12 @@ func designCommand(args []string) error {
 			if err := json.Unmarshal(encoded, opts.Previous); err != nil {
 				return fmt.Errorf("parse layout state: %w", err)
 			}
+		}
+	}
+	if tx != nil {
+		data, doc, err = tx.Reconcile(contract, parent, lang, data, doc, &opts, *repair)
+		if err != nil {
+			return fmt.Errorf("blocked: %w", err)
 		}
 	}
 	if *readable || *deliver {
@@ -205,11 +245,27 @@ func designCommand(args []string) error {
 			}
 			return fmt.Errorf("blocked: %w (checked %d candidates at %.0f px, current.json unchanged). Save a separate draft with design without --deliver", err, result.Candidates, result.State.DisplayWidth)
 		}
+		if c := tx.Requirements; c != nil {
+			var authored []string
+			for i, o := range c.Obligations {
+				if o.Source == "inventory" {
+					edge := c.Contract.Graph.Edges[i]
+					authored = append(authored, edge.From+"→"+edge.To)
+				}
+			}
+			if len(authored) > 0 {
+				fmt.Fprintf(os.Stderr, "From the submitted inventory only (not independently parsed from prose): %s.\n", strings.Join(authored, ", "))
+			}
+			fmt.Fprintf(os.Stderr, "Requirements matched %d/%d direct links, %d roles, %d restored. History: %s. Evidence: %s\n", c.Report.Matched, c.Report.Required, len(c.Report.Bindings), len(c.Repaired), c.Contract.History, filepath.Join(out, rev.Revision, "requirements.json"))
+		}
 		if images := strings.Count(result.Scene.SVG, "<image "); images > 0 {
 			fmt.Fprintf(os.Stderr, "Rendered SVG contains %d images. Automatic symbols are resolved from component names at render time and need no icon field in the source.\n", images)
 		}
 		fmt.Fprintf(os.Stderr, "checked %s · %s · %d parts, %d links · %s\n", rev.Checked, rev.Revision, len(rev.Graph.Nodes), len(rev.Graph.Edges), filepath.Join(out, rev.Revision, "project.isotopo.json"))
-		fmt.Fprintf(os.Stderr, "SVG %s · %.0f px · %.2f px minimum type · %d bends · candidates checked: %d. Verified source and saved SVG on reopen.\nDelivery complete. The two paths above are ready to share. No further validation or file inspection is needed.\n", filepath.Join(out, rev.Revision, "topology.svg"), result.State.DisplayWidth, result.Report.Display.Targets[0].MinimumEmPX, result.Report.Readability.Bends, result.Candidates)
+		if rev.Files["coverage.json"] != "" {
+			fmt.Fprintf(os.Stderr, "Offline reader %s · static details %s\n", filepath.Join(out, rev.Revision, "read.html"), filepath.Join(out, rev.Revision, "details.md"))
+		}
+		fmt.Fprintf(os.Stderr, "SVG %s · %.0f px · %.2f px minimum type · %d bends · candidates checked: %d. Verified source and saved SVG on reopen.\nDelivery complete. Share the paths above. No further validation or file inspection is needed.\n", filepath.Join(out, rev.Revision, "topology.svg"), result.State.DisplayWidth, result.Report.Display.Targets[0].MinimumEmPX, result.Report.Readability.Bends, result.Candidates)
 		return nil
 	}
 	state, err := json.MarshalIndent(result.State, "", "  ")
@@ -227,6 +283,16 @@ func designCommand(args []string) error {
 	project, err := json.MarshalIndent(isotopo.DesignProject{Version: 1, Format: lang, Source: string(portable), State: result.State}, "", "  ")
 	if err != nil {
 		return err
+	}
+	if len(parent) > 0 {
+		c, e := delivery.ProjectContract(parent)
+		if e != nil {
+			return e
+		}
+		project, e = delivery.WithContract(project, c)
+		if e != nil {
+			return e
+		}
 	}
 	if err := os.MkdirAll(out, 0755); err != nil {
 		return err
@@ -262,5 +328,49 @@ func designCommand(args []string) error {
 		fmt.Fprintf(os.Stderr, "reading coverage complete: %t; inspect reading/README.md\n", bundle.Complete)
 	}
 	fmt.Fprintf(os.Stderr, "designed %s: %s, %d candidates, movement %.2f; inspect report.json and topology.svg\n", out, result.Candidate, result.Candidates, result.Movement)
+	return nil
+}
+
+func sealRequirements(in, out, state string) error {
+	data, e := os.ReadFile(in)
+	if e != nil {
+		return e
+	}
+	var parent []byte
+	if state != "" {
+		parent, e = os.ReadFile(state)
+		if e != nil {
+			return e
+		}
+	}
+	c, e := delivery.Seal(data, parent)
+	if e != nil {
+		return e
+	}
+	b, e := json.MarshalIndent(c, "", "  ")
+	if e != nil {
+		return e
+	}
+	f, e := os.OpenFile(out, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if e != nil {
+		return e
+	}
+	_, e = f.Write(b)
+	if err := f.Close(); e == nil {
+		e = err
+	}
+	if e != nil {
+		os.Remove(out)
+		return e
+	}
+	for _, v := range c.Evidence.Spans {
+		if v.Inferred {
+			fmt.Fprintf(os.Stderr, "Brief also requires %s → %s at bytes %d..%d. Include this link.\n", v.From, v.To, v.Start, v.End)
+		}
+	}
+	if state == "" {
+		fmt.Fprintf(os.Stderr, "Suggested new source filename: diagram-%s.yaml. ", c.Digest[:8])
+	}
+	fmt.Fprintf(os.Stderr, "Inventory frozen in %s (%d roles, %d relations). Now finish the source and run design --deliver --requirements %s --repair-missing with the same state.\n", out, len(c.Graph.Nodes), len(c.Graph.Edges), out)
 	return nil
 }

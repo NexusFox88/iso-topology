@@ -11172,6 +11172,18 @@ Use the **1×** button to cycle between 1×, 1.5× and 2×. With focus on the di
 
 Send the whole revision folder so the reader can load both SVGs. To make a change, open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
 
+## How do I tell two connections apart on a phone?
+
+Open `read.html`. The first connection shows its endpoints and direction above the diagram. Tap it for a close look or pick another connection from the list. Two calls between the same endpoints have different numbers. Numbers follow source order and carry no timing information.
+
+When you [check a delivery against a frozen inventory](/reference/options), the same folder includes `details.md`. Open it without scripts or embed a sheet in Markdown. Keep the relative path intact.
+
+```md
+![Connection details](detail-001.svg)
+```
+
+`coverage.json` maps each sheet to node IDs and zero-based connection indexes. Use the sheets to read names and actions. Open `topology.svg` or `plan.svg` to inspect the actual routing. Copy the whole folder and edit the project outside it. If a sheet is missing or changed, the next delivery will stop until you restore it or use a new directory.
+
 ## Where do the two lines cross?
 
 [Open the isometric diagram](/assets/reading/telemetry.svg) and follow the blue line from **Payments** to **Monitor**. It crosses the green line from **Orders** to **Metrics**. The gap in the green line marks an overpass. Each service sends its own signal directly to its destination.
@@ -17162,6 +17174,7 @@ With a `.isotopo.json` project, wrap raw source requests in JSON with `source` a
 
 | Endpoint | Inputs | Result |
 |---|---|---|
+| `POST /api/requirements` | `source, previous, X-Requirements` | Check the submitted project against its inventory and preview safe link additions without saving. |
 | `POST /api/project-delivery` | `If-Match` | Check and export the saved project to a sibling revision directory. |
 | `POST /api/project-copy` | `JSON project, name` | Create a sibling project without rebinding the editor. |
 | `POST /api/review` | `JSON before, after, expect · ?download` | Compare inline projects. Returns result and views. Request download=changes for the change archive. |
@@ -17244,11 +17257,14 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | No | Audience and layout defaults · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | Yes | Layout state version · `1` |
+| `previous_project` | `string` | No | Original project JSON text for a checked edit, in place of previous |
 | `purpose` | `string` | No | Target reading context · `overview`, `explanation`, `deployment` |
 | `readable` | `boolean` | No | Arrange automatic isometric parts for reading |
 | `reading_views` | `boolean` | No | Include detail SVGs and coverage |
 | `reconnect` | `integer[]` | No | Zero-based external edge indexes to copy with clone |
 | `reflow` | `boolean` | No | Recompose unlocked nodes · default `false` |
+| `repair_missing` | `boolean` | No | Restore only missing YAML links with unique evidence in the new revision |
+| `requirements` | `object` | No | Sealed inventory or original brief with nodes and edges. With previous_project supply the changes only |
 | `review_summary` | `string` | No | Add context under the review heading |
 | `review_title` | `string` | No | Add a heading to a separate review SVG |
 | `width` | `number` | No | Display width in pixels · ≥ `160` · ≤ `10000` |
@@ -17444,6 +17460,9 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 
 | Option | Effect |
 |---|---|
+| `--seal-requirements` | Freeze the brief and inventory before drawing. For edits, pass the original project with --state. |
+| `--requirements FILE` | With --deliver, compare the drawing to a frozen inventory and save the checks in requirements.json. |
+| `--repair-missing` | Add uniquely evidenced links to the checked YAML copy. Requires --requirements. The input stays untouched. |
 | `--state FILE` | Reuse the layout from layout-state.json or a saved .isotopo.json project. |
 | `--extract-source` | Copy the editable source from a project to a new file. Existing files are protected. |
 | `--purpose MODE` | Choose overview, explanation or deployment. |
@@ -17556,6 +17575,28 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 |---|---|
 | `--kubernetes FILE` | Compare with a Kubernetes manifest. |
 | `--terraform FILE` | Compare with Terraform show JSON. |
+
+## Check every hop
+
+Save the request and inventory in `requirements.yaml`. Freeze it before drawing so a missing hop cannot disappear from the checklist.
+
+```yaml
+brief: Scanner → Inbox → Archive
+nodes:
+  - {id: scan, label: Scanner}
+  - {id: inbox, label: Inbox}
+  - {id: archive, label: Archive}
+edges:
+  - {from: scan, to: inbox}
+  - {from: inbox, to: archive}
+```
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json --repair-missing scene.yaml drawing
+```
+
+Use the same nodes in `scene.yaml`. The revision’s `requirements.json` distinguishes links independently identified in the brief from inventory assertions and inherited links. Omit `--repair-missing` to check only. For edits, pass `--state project.isotopo.json` to both commands. Supply the new brief and changes only, with deleted edges in `remove`. Projects retain hashes, roles, labels and relationships. The local inventory file contains the original request.
 
 ---
 
@@ -28085,6 +28126,18 @@ isotopo design --deliver agent.isotopo.json handoff
 
 把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
 
+## 手机里怎样区分同一对节点的两条线？
+
+打开 `read.html`，首屏会显示第一条连接的起点、方向和终点。点它进入详情，也可以从列表直接选另一条线。两条连接即使起终点相同，也各有编号。编号只对应源文件里的顺序，不代表执行顺序。
+
+如果交付时使用了[冻结的需求清单](/zh/reference/options)，同一目录里还有 `details.md`。在禁用脚本的环境打开它，或把其中一张图嵌入 Markdown。保留相对路径。
+
+```md
+![Connection details](detail-001.svg)
+```
+
+`coverage.json` 记录每张图对应的节点 ID 和从 0 开始的连线索引。局部图便于读标签，核对实际走线时打开 `topology.svg` 或 `plan.svg`。请复制整个目录，在副本外修改工程。原目录缺少局部图或文件被改动时，下一次交付会停止，直到你恢复文件或选择新目录。
+
 ## 两条线交叉时，数据去了哪里？
 
 沿着「商品服务 → 指标库」的绿色连线走，它会跨过「订单服务 → 日志库」的棕色连线。交点处，棕线留出了一小段空隙。这里没有分支，两条线各自通向原来的目的地。
@@ -31988,6 +32041,7 @@ Source: https://iso-topology.beauty/zh/reference/http
 
 | 接口 | 输入 | 返回与行为 |
 |---|---|---|
+| `POST /api/requirements` | `source, previous, X-Requirements` | 按工程清单核对本次图源，预览可安全补齐的连线，不写盘。 |
 | `POST /api/project-delivery` | `If-Match` | 核验已保存的工程并将版本导出到同级目录。 |
 | `POST /api/project-copy` | `JSON project, name` | 在同目录创建副本，编辑器仍指向原工程。 |
 | `POST /api/review` | `JSON before, after, expect · ?download` | 对比两个内联工程，返回 result 和 views。用 download=changes 获取变更包。 |
@@ -32070,11 +32124,14 @@ Source: https://iso-topology.beauty/zh/reference/mcp-tools
 | `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | 否 | 阅读用途与默认布局 · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | 是 | 布局状态版本 · `1` |
+| `previous_project` | `string` | 否 | 核对增量编辑时传入完整原工程 JSON 文本，替代 previous |
 | `purpose` | `string` | 否 | 目标阅读场景 · `overview`, `explanation`, `deployment` |
 | `readable` | `boolean` | 否 | 按阅读宽度排列自动布局的等距部件 |
 | `reading_views` | `boolean` | 否 | 附加细节图与覆盖记录 |
 | `reconnect` | `integer[]` | 否 | 复制时重连的外部边序号，从零开始 |
 | `reflow` | `boolean` | 否 | 重排未锁定节点 · 默认 `false` |
+| `repair_missing` | `boolean` | 否 | 仅在新版本中补齐有唯一原文依据的 YAML 连线 |
+| `requirements` | `object` | 否 | 冻结的清单，或包含 brief 原文、nodes 和 edges 的对象。指定 previous_project 时只提交变更 |
 | `review_summary` | `string` | 否 | 在评审标题下补充说明 |
 | `review_title` | `string` | 否 | 另附带标题的评审 SVG |
 | `width` | `number` | 否 | 显示宽度，单位为像素 · ≥ `160` · ≤ `10000` |
@@ -32270,6 +32327,9 @@ Source: https://iso-topology.beauty/zh/reference/options
 
 | 选项 | 用途 |
 |---|---|
+| `--seal-requirements` | 画图前冻结原文和需求清单。修改已有工程时用 --state 指定原工程。 |
+| `--requirements FILE` | 配合 --deliver 按冻结清单核对图源，将逐项结果写入 requirements.json。 |
+| `--repair-missing` | 配合 --requirements 只在交付副本中补齐有唯一依据的连线，保留原 YAML。 |
 | `--state FILE` | 沿用 layout-state.json 或 .isotopo.json 工程中的布局。 |
 | `--extract-source` | 从工程提取可编辑源文件，不覆盖已有文件。 |
 | `--purpose MODE` | 选择 overview、explanation 或 deployment。 |
@@ -32382,6 +32442,28 @@ Source: https://iso-topology.beauty/zh/reference/options
 |---|---|
 | `--kubernetes FILE` | 对照 Kubernetes 清单。 |
 | `--terraform FILE` | 对照 Terraform show JSON。 |
+
+## 核对每一跳
+
+先把请求和清单写进 `requirements.yaml`。在画图前冻结它，防止检查时照抄了图里的遗漏。
+
+```yaml
+brief: Scanner → Inbox → Archive
+nodes:
+  - {id: scan, label: Scanner}
+  - {id: inbox, label: Inbox}
+  - {id: archive, label: Archive}
+edges:
+  - {from: scan, to: inbox}
+  - {from: inbox, to: archive}
+```
+
+```sh
+isotopo design --seal-requirements requirements.yaml contract.json
+isotopo design --deliver --requirements contract.json --repair-missing scene.yaml drawing
+```
+
+`scene.yaml` 是使用相同节点的图源。`requirements.json` 逐项区分原文可独立识别的关系、清单声明和父工程要求。省略 `--repair-missing` 可只检查。已有工程编辑时，两条命令都加 `--state project.isotopo.json`，清单写本次请求和增量，删除的边放进 `remove`。工程保留摘要与必要的节点、关系和标签，本地清单含原始请求，请按需分享。
 
 ---
 

@@ -48,11 +48,14 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | No | Audience and layout defaults · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | Yes | Layout state version · `1` |
+| `previous_project` | `string` | No | Original project JSON text for a checked edit, in place of previous |
 | `purpose` | `string` | No | Target reading context · `overview`, `explanation`, `deployment` |
 | `readable` | `boolean` | No | Arrange automatic isometric parts for reading |
 | `reading_views` | `boolean` | No | Include detail SVGs and coverage |
 | `reconnect` | `integer[]` | No | Zero-based external edge indexes to copy with clone |
 | `reflow` | `boolean` | No | Recompose unlocked nodes · default `false` |
+| `repair_missing` | `boolean` | No | Restore only missing YAML links with unique evidence in the new revision |
+| `requirements` | `object` | No | Sealed inventory or original brief with nodes and edges. With previous_project supply the changes only |
 | `review_summary` | `string` | No | Add context under the review heading |
 | `review_title` | `string` | No | Add a heading to a separate review SVG |
 | `width` | `number` | No | Display width in pixels · ≥ `160` · ≤ `10000` |

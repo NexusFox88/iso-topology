@@ -74,6 +74,11 @@ func readingGrids(ctx context.Context, n *model.Node, adaptive bool) []ReadingGr
 		}
 	}
 	var out []ReadingGrid
+	if adaptive && ctx.Err() == nil {
+		if ring := g.radialBanks(); len(ring) > 0 {
+			return ring
+		}
+	}
 	if adaptive && LargeFlat(n) {
 		return sweepGrids(ctx, g)
 	}
@@ -614,4 +619,53 @@ func (g ReadingGrid) Footprint() [64][4]int {
 		key[l.start][2], key[l.start][3] = l.cols, l.rows
 	}
 	return key
+}
+
+// radialBanks reserves four independent port banks for a large flat star.
+// All leaves lie on the perimeter. Keeping the inside clear avoids routing
+// behind a nearer destination on the way to a more distant leaf.
+func (g ReadingGrid) radialBanks() []ReadingGrid {
+	n := len(g.cells)
+	// Three to five docks per bank fit the available face span.
+	if n < 10 || n > 21 || n != len(g.lanes) || len(g.links) != n-1 {
+		return nil
+	}
+	degree := make([]int, n)
+	for _, e := range g.links {
+		degree[e.a]++
+		degree[e.b]++
+	}
+	hub := -1
+	for i, d := range degree {
+		if d == n-1 {
+			hub = i
+		} else if d != 1 {
+			return nil
+		}
+	}
+	if hub < 0 {
+		return nil
+	}
+	var grids []ReadingGrid
+	for _, pad := range []float64{0, .5} {
+		for turn := 0; turn < 2; turn++ {
+			trial := g.clone()
+			trial.cells[hub] = gridCell{}
+			for i, k := range g.links {
+				slot := k.b
+				if slot == hub {
+					slot = k.a
+				}
+				m := (len(g.links) + 3 - i%4) / 4
+				x := float64((len(g.links)+3)/4+1)/2 + pad
+				y := float64(i/4) - float64(m-1)/2
+				for j := 0; j < (i+turn)%4; j++ {
+					x, y = -y, x
+				}
+				trial.cells[slot] = gridCell{x, y}
+			}
+			grids = append(grids, trial)
+		}
+	}
+	return grids
 }

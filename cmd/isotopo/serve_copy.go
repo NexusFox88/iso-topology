@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/delivery"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 )
 
@@ -53,6 +54,13 @@ func studioCopy(original string) http.HandlerFunc {
 			return
 		}
 		data, err := json.MarshalIndent(p, "", "  ")
+		if err == nil {
+			var c *delivery.Contract
+			c, err = delivery.ProjectContract(body.Project)
+			if err == nil {
+				data, err = delivery.WithContract(data, c)
+			}
+		}
 		if err != nil {
 			http.Error(w, "invalid project", 422)
 			return

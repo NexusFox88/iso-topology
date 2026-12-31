@@ -48,11 +48,14 @@ description: "逐项查看本地 stdio 服务的工具输入类型、约束与�
 | `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | 否 | 阅读用途与默认布局 · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | 是 | 布局状态版本 · `1` |
+| `previous_project` | `string` | 否 | 核对增量编辑时传入完整原工程 JSON 文本，替代 previous |
 | `purpose` | `string` | 否 | 目标阅读场景 · `overview`, `explanation`, `deployment` |
 | `readable` | `boolean` | 否 | 按阅读宽度排列自动布局的等距部件 |
 | `reading_views` | `boolean` | 否 | 附加细节图与覆盖记录 |
 | `reconnect` | `integer[]` | 否 | 复制时重连的外部边序号，从零开始 |
 | `reflow` | `boolean` | 否 | 重排未锁定节点 · 默认 `false` |
+| `repair_missing` | `boolean` | 否 | 仅在新版本中补齐有唯一原文依据的 YAML 连线 |
+| `requirements` | `object` | 否 | 冻结的清单，或包含 brief 原文、nodes 和 edges 的对象。指定 previous_project 时只提交变更 |
 | `review_summary` | `string` | 否 | 在评审标题下补充说明 |
 | `review_title` | `string` | 否 | 另附带标题的评审 SVG |
 | `width` | `number` | 否 | 显示宽度，单位为像素 · ≥ `160` · ≤ `10000` |

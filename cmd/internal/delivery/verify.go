@@ -15,6 +15,7 @@ import (
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/catalog"
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 // CheckSavedWidth prevents a retry from claiming success by fitting a larger
@@ -168,6 +169,15 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 		}
 	}
 	for _, def := range r.Report.Defects {
+		// An authored port or a small project can use the conventional
+		// renderer. Resolve concave-mask uncertainty conservatively without
+		// changing that renderer, its routes, or its diagnostic output.
+		if def.Kind == "iso-route-clearance-unresolved" && def.Severity == "warning" && def.Message == routing.ConcaveCoverage && len(r.Scene.Routes) == len(graph.Edges) && len(graph.Edges) >= 2 {
+			full := routing.ObserveFullStrokes(r.Scene.Routes, len(graph.Nodes))
+			if full.Status == "complete" && len(full.Conflicts) == 0 {
+				continue
+			}
+		}
 		if def.Severity == "error" || strings.HasPrefix(def.Kind, "iso-route-clearance") || def.Kind == "group-caption-route" {
 			issues = append(issues, fmt.Errorf("%s: %s", def.Location, def.Message))
 		}
@@ -182,6 +192,7 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 	seen := map[string]int{}
 	paths := map[int][2]string{}
 	var pendingPart string
+	hidden := []bool{false}
 	dec := xml.NewDecoder(strings.NewReader(r.Scene.SVG))
 	for {
 		token, err := dec.Token()
@@ -191,10 +202,14 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 		if err != nil {
 			return fmt.Errorf("invalid SVG: %w", err)
 		}
+		if _, end := token.(xml.EndElement); end {
+			hidden = hidden[:len(hidden)-1]
+		}
 		element, ok := token.(xml.StartElement)
 		if !ok {
 			continue
 		}
+		hidden = append(hidden, hidden[len(hidden)-1] || hiddenPaint(element))
 		// A group emits an extra text-only part for its title.
 		if pendingPart != "" {
 			title := false
@@ -233,6 +248,9 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 			pendingPart = ""
 		}
 		if element.Name.Local == "path" && idx != "" {
+			if hidden[len(hidden)-1] {
+				return fmt.Errorf("invisible_edge connectors[%s]: hidden stroke or ancestor", idx)
+			}
 			i, err := strconv.Atoi(idx)
 			_, exist := paths[i]
 			if err != nil || exist || d == "" || i < 0 || i >= len(graph.Edges) {
@@ -276,4 +294,38 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 		}
 	}
 	return errors.Join(issues...)
+}
+
+// Inspect the emitted SVG attributes, including invisible ancestor groups.
+// Geometric occlusion is measured separately by the route report.
+func hiddenPaint(el xml.StartElement) bool {
+	hides := func(k, v string) bool {
+		v = strings.ToLower(strings.TrimSpace(v))
+		switch strings.TrimSpace(k) {
+		case "display":
+			return v == "none"
+		case "visibility":
+			return v == "hidden" || v == "collapse"
+		case "opacity", "stroke-width", "stroke-opacity":
+			n, e := strconv.ParseFloat(strings.TrimSuffix(strings.TrimSuffix(v, "%"), "px"), 64)
+			return e == nil && n <= 0
+		case "stroke":
+			return el.Name.Local == "path" && (v == "none" || v == "transparent")
+		}
+		return false
+	}
+	for _, a := range el.Attr {
+		if hides(a.Name.Local, a.Value) {
+			return true
+		}
+		if a.Name.Local == "style" {
+			for _, decl := range strings.Split(a.Value, ";") {
+				k, v, _ := strings.Cut(decl, ":")
+				if hides(k, v) {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }

@@ -32,7 +32,10 @@ func (r *ReadingRouter) PlanPorts(edges []*model.Connector) {
 		}
 	}
 	r.congested = len(edges) > len(boxes)
+	r.star = ""
+	degrees := map[string]int{}
 	banks := map[dockKey][]readingBranch{}
+	r.dense = make(map[*model.Connector]bool)
 	r.ports = make(map[*model.Connector][2]preferredPort)
 	for _, e := range edges {
 		if e == nil {
@@ -42,6 +45,8 @@ func (r *ReadingRouter) PlanPorts(edges []*model.Connector) {
 		if a.id == "" || b.id == "" {
 			continue
 		}
+		degrees[a.id]++
+		degrees[b.id]++
 		for end := 0; end < 2; end++ {
 			delta := readingPoint{b.box.Cx() - a.box.Cx(), b.box.Cy() - a.box.Cy()}
 			axis := 0
@@ -59,6 +64,13 @@ func (r *ReadingRouter) PlanPorts(edges []*model.Connector) {
 			a, b = b, a
 		}
 	}
+	if len(edges) >= 9 && len(edges) <= 20 && len(edges)+1 == len(boxes) && len(degrees) == len(boxes) {
+		for id, degree := range degrees {
+			if degree == len(edges) {
+				r.star = id
+			}
+		}
+	}
 	for key, bank := range banks {
 		sort.SliceStable(bank, func(i, j int) bool { return bank[i].angle < bank[j].angle })
 		sign := 1.
@@ -72,6 +84,9 @@ func (r *ReadingRouter) PlanPorts(edges []*model.Connector) {
 		}
 		step := min(96., min(110., width*.64)/float64(max(1, len(bank)-1)))
 		for i, branch := range bank {
+			if len(bank) > 3 {
+				r.dense[branch.edge] = true
+			}
 			ports := r.ports[branch.edge]
 			ports[branch.end] = preferredPort{key.face / 2, sign, (float64(i) - float64(len(bank)-1)/2) * step}
 			r.ports[branch.edge] = ports
