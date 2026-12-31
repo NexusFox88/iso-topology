@@ -863,6 +863,18 @@
       "destination": "https://nexusfox88.github.io/iso-topology/files/55b0cc3cea16f8d46b96ece80a8a119734c0ae7bb744e754bbe48c494fd108c2/zh.vtt"
     },
     {
+      "source": "/assets/jaeger/jaeger-checkout.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/008863dc782f92843d561cda0252d14a33066cd8e413ddc795c225884c5e6bd8/jaeger-checkout.zip"
+    },
+    {
+      "source": "/assets/jaeger/jaeger-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/32cbf587a05ae06a69f2f01fb4ede5fed44a50b98a6f1360f829663b5f876411/jaeger-en.vtt"
+    },
+    {
+      "source": "/assets/jaeger/jaeger-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/8c310d5bcd1d823faa1c42172fd495f937ecdd80e2c7882d31bbdfbd94fb4291/jaeger-zh.vtt"
+    },
+    {
       "source": "/assets/labs/aws-v2.zip",
       "destination": "https://nexusfox88.github.io/iso-topology/files/a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658/aws-v2.zip"
     },
