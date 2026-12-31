@@ -399,6 +399,17 @@ class DownloadAuditTest(unittest.TestCase):
                 self.assertEqual(report["passed"], passed, report)
                 self.assertEqual(calls, [url])
 
+    def test_generated_service_map_downloads_match_the_build(self):
+        for relative in ("service-map.zip", "service-map/service.isotopo.json"):
+            url = "https://nexusfox88.github.io/iso-topology/" + relative
+            for data in (b"built", b"stale"):
+                with self.subTest(path=relative, data=data):
+                    report, calls = self.run_downloads(f'<a href="{url}">Download</a>',
+                        {"dist/playground/" + relative: b"built"},
+                        {url: (url, {"Content-Type": "application/octet-stream"}, data)})
+                    self.assertEqual(calls, [url])
+                    self.assertEqual(report["passed"], data == b"built", report)
+
     def test_cross_origin_caption_type_and_cors(self):
         url = "https://nexusfox88.github.io/iso-topology/captions.vtt"
         data = b"WEBVTT\n"

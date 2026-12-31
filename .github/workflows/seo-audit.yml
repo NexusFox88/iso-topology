@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild service map downloads from the checked-out sources
+        run: python3 integrations/examples/service-map/build.py
       - name: Audit pages, discovery endpoints, and owned downloads
         run: python3 tools/seo_audit.py --output tmp/seo-audit.json
       - uses: actions/upload-artifact@v4

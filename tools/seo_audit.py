@@ -3,9 +3,9 @@
 
 Run after a deployment, not during a PR build. Emits a JSON evidence report and
 exits nonzero on incomplete checks, inconsistent metadata, or broken owned downloads.
-Downloads are checked against this checkout, so run at the deployed revision.
-It does not measure
-rankings, indexing, browser performance, or AI recommendations.
+Downloads are checked against this checkout. At the deployed revision, first run
+python3 integrations/examples/service-map/build.py to recreate the Pages downloads.
+The audit does not measure rankings, indexing, browser performance, or AI recommendations.
 """
 
 import argparse
@@ -303,7 +303,7 @@ JSDELIVR_DOCS = re.compile(r"^/gh/NexusFox88/iso-topology@[0-9a-f]{40}/docs/(.+)
 def download_source(address, base, docs_root):
     """Map only owned, explicit public file locations to a checkout source.
 
-    Pages downloads use a digest manifest. Other Pages media belongs to playground/.
+    Pages downloads use a digest manifest, a generated example or playground/.
     A missing mapped file is an error, not a reason to silently skip its URL.
     """
     u = urlsplit(address)
@@ -325,6 +325,8 @@ def download_source(address, base, docs_root):
         root, relative = docs_root, JSDELIVR_DOCS.fullmatch(path).group(1)
     elif u.scheme == "https" and u.netloc.lower() == "nexusfox88.github.io" and path.startswith("/iso-topology/"):
         root, relative = docs_root.parent / "playground", path.removeprefix("/iso-topology/")
+        if relative in {"service-map.zip", "service-map/service.isotopo.json"}:
+            root = docs_root.parent / "dist/playground"
     else:
         return None
     root = root.resolve()
