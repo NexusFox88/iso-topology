@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "format": "json",
+  "source": "{\n  \"canvas\": {\n    \"background\": \"#F7F9FC\",\n    \"padding\": 42,\n    \"aspectRatio\": -1\n  },\n  \"nodes\": {\n    \"scene\": {\n      \"shape\": \"composite\",\n      \"parts\": [\n        {\n          \"id\": \"solar\",\n          \"label\": \"Solar\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 0,\n            \"wy\": 0,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 195,\n            \"d\": 130,\n            \"h\": 54\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#FFBB36\",\n              \"left\": \"#37516C\",\n              \"right\": \"#192D48\"\n            },\n            \"text\": {\n              \"family\": \"sans-serif\",\n              \"size\": 28,\n              \"color\": \"#12243D\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"faceSplit\": false,\n              \"cornerRadius\": 0\n            }\n          }\n        },\n        {\n          \"id\": \"grid\",\n          \"label\": \"Grid\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 350,\n            \"wy\": -330,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 195,\n            \"d\": 130,\n            \"h\": 54\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#AFD9FF\",\n              \"left\": \"#37516C\",\n              \"right\": \"#192D48\"\n            },\n            \"text\": {\n              \"family\": \"sans-serif\",\n              \"size\": 28,\n              \"color\": \"#12243D\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"faceSplit\": false,\n              \"cornerRadius\": 0\n            }\n          }\n        },\n        {\n          \"id\": \"home\",\n          \"label\": \"Home\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 350,\n            \"wy\": 0,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 195,\n            \"d\": 130,\n            \"h\": 54\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#58DEC7\",\n              \"left\": \"#37516C\",\n              \"right\": \"#192D48\"\n            },\n            \"text\": {\n              \"family\": \"sans-serif\",\n              \"size\": 28,\n              \"color\": \"#12243D\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"faceSplit\": false,\n              \"cornerRadius\": 0\n            }\n          }\n        },\n        {\n          \"id\": \"battery\",\n          \"label\": \"Battery\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 700,\n            \"wy\": 0,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 195,\n            \"d\": 130,\n            \"h\": 54\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#AEA0FC\",\n              \"left\": \"#37516C\",\n              \"right\": \"#192D48\"\n            },\n            \"text\": {\n              \"family\": \"sans-serif\",\n              \"size\": 28,\n              \"color\": \"#12243D\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"faceSplit\": false,\n              \"cornerRadius\": 0\n            }\n          }\n        }\n      ],\n      \"connectors\": [\n        {\n          \"from\": \"solar.port-right\",\n          \"to\": \"home.port-left\",\n          \"routing\": \"straight\",\n          \"arrow\": \"none\",\n          \"stroke\": {\n            \"width\": 5,\n            \"color\": \"#9EAEC0\"\n          }\n        },\n        {\n          \"from\": \"grid.port-bottom\",\n          \"to\": \"home.port-top\",\n          \"routing\": \"straight\",\n          \"arrow\": \"none\",\n          \"stroke\": {\n            \"width\": 5,\n            \"color\": \"#9EAEC0\"\n          }\n        },\n        {\n          \"from\": \"home.port-right\",\n          \"to\": \"battery.port-left\",\n          \"routing\": \"straight\",\n          \"arrow\": \"none\",\n          \"stroke\": {\n            \"width\": 5,\n            \"color\": \"#9EAEC0\"\n          }\n        }\n      ]\n    }\n  }\n}\n",
+  "layout_state": {
+    "version": 1,
+    "positions": {
+      "solar": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 195,
+        "d": 130,
+        "h": 54
+      },
+      "grid": {
+        "x": 350,
+        "y": -330,
+        "z": 0,
+        "w": 195,
+        "d": 130,
+        "h": 54
+      },
+      "home": {
+        "x": 350,
+        "y": 0,
+        "z": 0,
+        "w": 195,
+        "d": 130,
+        "h": 54
+      },
+      "battery": {
+        "x": 700,
+        "y": 0,
+        "z": 0,
+        "w": 195,
+        "d": 130,
+        "h": 54
+      }
+    }
+  }
+}

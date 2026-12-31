@@ -1,0 +1,36 @@
+{
+  "title": "Home meter replay",
+  "schemaVersion": 40,
+  "panels": [
+    {
+      "type": "nexusfox88-isotopology-panel",
+      "title": "Grid exchange",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 17
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "csv_content",
+          "refId": "A",
+          "csvContent": "time,edge,power,unit\n2026-06-14T12:00:00Z,solar,850,W\n2026-06-14T12:00:00Z,grid,900,W\n2026-06-14T12:00:00Z,battery,310,W\n2026-06-14T12:00:15Z,solar,1200,W\n2026-06-14T12:00:15Z,grid,0,W\n2026-06-14T12:00:15Z,battery,0,W\n2026-06-14T12:00:30Z,solar,1200,W\n2026-06-14T12:00:30Z,grid,-450,W\n2026-06-14T12:00:30Z,battery,10,W\n2026-06-14T12:00:45Z,solar,0,W\n2026-06-14T12:00:45Z,grid,500,W\n2026-06-14T12:00:45Z,battery,-750,W\n"
+        }
+      ]
+    }
+  ],
+  "time": {
+    "from": "2026-06-14T11:59:45Z",
+    "to": "2026-06-14T12:00:45Z"
+  }
+}

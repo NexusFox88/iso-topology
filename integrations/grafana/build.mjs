@@ -1,3 +1,4 @@
+import { routes } from '../energy/power.mjs'
 import { build } from 'esbuild'
 import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -40,6 +41,7 @@ const drawing = {
   nodes,
   labels,
   anchor,
+  lines: process.argv[4] ? routes(result, JSON.parse(await readFile(process.argv[4], 'utf8'))) : [],
 }
 const code = await build({
   entryPoints: [join(here, 'panel.js')],
@@ -60,7 +62,9 @@ const plugin = {
   type: 'panel',
   name: 'iso-topology',
   info: {
-    description: 'Read-only office network status from node, status and time fields.',
+    description: drawing.lines.length
+      ? 'Read-only power flows from edge, time, power and unit fields.'
+      : 'Read-only office network status from node, status and time fields.',
     author: { name: 'NexusFox88' },
     version: '0.1.0',
     updated: '2026-12-26',

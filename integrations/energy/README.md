@@ -1,0 +1,31 @@
+# Is the battery charging?
+
+The home project has three metered connections. Positive solar and grid readings point toward Home. Positive battery power points to storage. Negative values reverse the direction. A reading within one watt of zero stays still. Missing, conflicting, stale and unsupported samples have no flow.
+
+## Home Assistant
+
+From the preview, open index.html locally to try day, night, grid export, idle and offline. To install, copy only iso-energy.js to your Home Assistant www directory and add /local/iso-energy.js as a dashboard JavaScript module. Add a manual card with your own sensor IDs.
+
+```yaml
+type: custom:iso-energy
+sensors:
+  solar: sensor.solar_power
+  grid: sensor.grid_import_power
+  battery: sensor.storage_charge_power
+```
+
+Use sensors in W or kW matching the signs above. After two minutes without a reading, a value becomes unknown. A last_updated timestamp is required. The card reads three state entries. It has no device controls. Remove the card, its resource entry and the file to uninstall.
+
+## Build a different layout
+
+From the iso-topology checkout use Node 24, `npm ci --prefix integrations` and an isotopo 0.32.0 executable. The project stays in Studio. Give every meter one directed endpoint pair in mapping.json. Use neutral connectors with no fixed arrowheads. Parallel and segmented paths are rejected when the mapping cannot uniquely identify one path.
+
+```sh
+ISOTOPO_BINARY="$(command -v isotopo)" node integrations/energy/build.mjs new-demo \
+  integrations/energy/home.isotopo.json integrations/energy/mapping.json
+node --test integrations/energy/test.mjs
+```
+
+## Grafana
+
+Use the optional power build in the Grafana example. Set the TestData data source UID to `testdata` and import dashboard.json into an isolated instance. Inspect a 60-second window ending at the first or last sample. The same battery should switch from charging to discharging. The flow follows the diagram's stored path. If a static dashboard connection is enough, use Canvas and avoid installing the development panel. The unsigned build is for isolated testing only. Apache-2.0.

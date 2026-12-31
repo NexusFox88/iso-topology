@@ -1,3 +1,4 @@
+import { observePower, motion, rail } from '../energy/power.mjs'
 import { observe } from './status.js'
 
 const marks = {
@@ -7,7 +8,7 @@ const marks = {
 }
 export function createPanel(React, drawing) {
   const el = React.createElement
-  return function Diagram({ data, width, height }) {
+  return function Diagram({ data, width, height, timeRange }) {
     const [now, tick] = React.useState(Date.now)
     React.useEffect(() => {
       const timer = setInterval(() => tick(Date.now()), 1000)
@@ -22,10 +23,50 @@ export function createPanel(React, drawing) {
         ),
       [data, now],
     )
+    const power = drawing.lines?.length > 0
     const compact = width < 650
     const layers = [],
       rows = []
-    for (const { id, state, stamp, stale } of records) {
+    if (power) {
+      const end = Number(timeRange?.to)
+      const live = typeof timeRange?.raw?.to === 'string' && timeRange.raw.to === 'now'
+      const at = live || !Number.isFinite(end) ? now : end
+      const frames = data.error || data.errors?.length || data.state === 'Error' ? [] : data.series
+      const lines = observePower(drawing.lines, frames, at, {
+        deadband: 1,
+        since: Number(timeRange?.from) || 0,
+      })
+      layers.push(el('style', { key: 'motion' }, motion))
+      for (const row of lines) {
+        rows.push(
+          el(
+            'p',
+            {
+              key: row.id,
+              style: { display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap' },
+            },
+            row.label,
+            el('b', null, row.value),
+          ),
+        )
+        if (row.direction) {
+          const props = rail(row)
+          layers.push(
+            el('path', {
+              key: row.id,
+              d: row.d,
+              fill: 'none',
+              stroke: props.stroke,
+              strokeWidth: 7,
+              strokeLinecap: 'round',
+              strokeDasharray: '9 27',
+              className: props.class,
+            }),
+          )
+        }
+      }
+    }
+    for (const { id, state, stamp, stale } of power ? [] : records) {
       const [glyph, title, color] = marks[state]
       const point = drawing.anchor[id]
       if (point)
@@ -94,7 +135,9 @@ export function createPanel(React, drawing) {
           viewBox: drawing.box,
           width: '100%',
           role: 'img',
-          'aria-label': 'Network status. See device list for sample times.',
+          'aria-label': power
+            ? 'Power flow. Directions in the readings.'
+            : 'Network status. See device list for sample times.',
           style: { display: 'block' },
         },
         el('image', {
@@ -109,7 +152,7 @@ export function createPanel(React, drawing) {
       el(
         'div',
         { style: { font: '14px/1.35 system-ui' } },
-        el('strong', null, 'Device status'),
+        el('strong', null, power ? 'Power flow' : 'Device status'),
         el('div', { style: { fontSize: 12, marginTop: 2 } }, 'Samples expire after 60 seconds.'),
         ...rows,
       ),

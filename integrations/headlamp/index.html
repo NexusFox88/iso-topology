@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout resources</title><style>body{margin:3%;font:16px system-ui;color:#18314e}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:2rem}output{overflow-wrap:anywhere}button,summary{font:inherit;cursor:pointer;margin:8px 4px}section{min-width:0}</style>
+<h1>Checkout resources</h1><main><section></section><section></section></main>
+<script type="module">
+import {mount} from './viewer.mjs'
+import {snapshots} from './demo.mjs'
+for(const [i,container] of Array.from(document.querySelectorAll('section')).entries())mount(container,snapshots[i])
+</script></html>

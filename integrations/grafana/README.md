@@ -22,3 +22,14 @@ Select **iso-topology** as the visualization. Use table data with three columns 
 Send one row per device. The example includes `fw`, `core_a`, `core_b`, `sw_a`, `sw_b`, `rack_a`, `rack_b`, `nas` and `build`. The newest valid timestamp wins. Omit `nas` and set `build` to 1 to see a missing reading and an alarm together. Stop updates for a minute. Every badge should show a question mark. Query errors, conflicting readings at the same instant and unsupported values also produce an unknown state. Historical samples expire against the viewer's clock.
 
 For a different small network, pass a project path after a fresh output directory. Review the baked-in SVG, node IDs and labels before sharing. Anyone able to fetch the plugin bundle can read them, including people outside a dashboard's access list. This panel is for shareable diagrams only. Check badge positions on your own layout.
+
+## Check charging and grid export
+
+For a disposable power dashboard, run this variant from the repository root. Install it instead of the office demo under the same plugin ID. Back up any existing dashboard and plugin first.
+
+```sh
+ISOTOPO_BINARY="$PWD/isotopo" node integrations/grafana/build.mjs dist/energy \
+  integrations/energy/home.isotopo.json integrations/energy/mapping.json
+```
+
+Use the [energy example](../energy/README.md) with `edge`, `time` (Unix ms), `power` (signed number) and `unit` (W or kW) in one frame. For a historical window, the reading is taken at the end of the selected interval. The sample uses a one-watt deadband. Keep the normal build for node status. Restore the saved plugin and dashboard to roll back. This is an unsigned development build.

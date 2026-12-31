@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid exchange</title><style>:root{color-scheme:light dark}body{margin:4vw auto;max-width:670px;font:16px/1.5 system-ui;padding:0 12px}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}button{padding:7px 10px;background:transparent;color:inherit;border:1px solid #8896ac;font:inherit}button[aria-pressed=true]{background:#17334d;color:white}</style>
+<h1>Grid exchange</h1><nav></nav><iso-energy></iso-energy><script src="iso-energy.js"></script>
+<script>
+const card=document.querySelector('iso-energy'), keys=['solar','grid','battery']
+card.setConfig({sensors:Object.fromEntries(keys.map(k=>[k,'sensor.'+k]))})
+for(const [label,values]of Object.entries({Day:[3.2,0,1800],Night:[0,920,-600],Export:[5,-2400,1700],Idle:[0,0,0],Offline:[null,null,null]})){
+const button=document.createElement('button')
+button.textContent=label
+button.onclick=()=>{
+ card.hass={states:Object.fromEntries(keys.map((k,i)=>['sensor.'+k,{state:values[i]===null?'unavailable':String(values[i]),last_updated:new Date().toISOString(),attributes:{unit_of_measurement:i?'W':'kW'}}]))}
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button))
+}
+document.querySelector('nav').append(button)
+}
+document.querySelector('button').click()
+</script></html>

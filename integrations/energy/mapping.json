@@ -1,0 +1,5 @@
+{
+ "solar": ["solar","home"],
+ "grid": ["grid","home"],
+ "battery": ["home","battery"]
+}
