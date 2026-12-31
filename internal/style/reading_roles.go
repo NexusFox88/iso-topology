@@ -37,6 +37,14 @@ func StyleReadingRoles(d *model.Document) {
 				continue
 			}
 			if paper {
+				if model.UsesAutomaticPorts(d.Canvas) && p.Icon == "" {
+					switch {
+					case p.Shape == "cylinder":
+						readingSurface(p, "#DFF0E5", "#B7DBCD", "#609685", "#8AB5A6", "#326856", "#193B37")
+					case in[p.ID] == 0 && out[p.ID] > 0:
+						readingSurface(p, "#F8DFD1", "#EAB29A", "#AA6F53", "#C88C6D", "#83472B", "#402719")
+					}
+				}
 				if p.Role == "hero" && p.Shape == "rectangle" {
 					readingSurface(p, "#FFD480", "#F8B64C", "#B36E28", "#D19042", "#B87C3E", "#29231A")
 				}
@@ -47,10 +55,13 @@ func StyleReadingRoles(d *model.Document) {
 			}
 			a, b := in[p.ID], out[p.ID]
 			hint := neutralGlyph(p.Label)
-			if hint == "browser" || hint == "user" {
+			// A reply does not turn the client into a processing step.
+			// Use degree only as a fallback when the role is unknown.
+			stableRole := !model.UsesAutomaticPorts(d.Canvas) || (clean && p.Role != "hero")
+			if stableRole && (hint == "browser" || hint == "user") {
 				a, b = 0, 1
 			}
-			if hint == "model" || hint == "chart" {
+			if stableRole && (hint == "model" || hint == "chart") {
 				a, b = 1, 0
 			}
 			long := len([]rune(p.Label)) > 10
@@ -90,12 +101,17 @@ func StyleReadingRoles(d *model.Document) {
 					default:
 						readingSurface(p, "#FFFFFF", "#DBE9FF", "#93AED2", "#B6CCE9", "#94ABCB", "#17375D")
 					}
+				} else if isGlass && p.Icon == "" && model.UsesAutomaticPorts(d.Canvas) {
+					glassCard(p, a, b)
 				} else if isGlass && p.Icon == "" {
 					readingSurface(p, "#294E81", "#122B54", "#0D1A38", "#193564", "#44668F", "#F1F7FF")
 				}
 			}
 			if hint != "" && p.Shape == "rectangle" {
 				glyph = hint
+			}
+			if model.UsesAutomaticPorts(d.Canvas) && clean && p.Icon == "" && p.Shape == "rectangle" && p.Role == "hero" {
+				p.Style.Text.Weight = "700"
 			}
 			if p.Icon == "" && glyph != "" && !long && d.Canvas.IconMode == "" && !*model.NoReadingMark(p) {
 				color := strings.TrimPrefix(p.Style.Text.Color, "#")

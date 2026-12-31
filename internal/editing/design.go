@@ -76,7 +76,7 @@ func DesignSceneContext(ctx context.Context, doc *model.Document, opts DesignOpt
 	if purpose == "" && opts.Previous != nil {
 		purpose = opts.Previous.Purpose
 	}
-	if purpose == "" && opts.Width == 0 && opts.Previous != nil && opts.Previous.Presentation == layout.ReadingPresentation && opts.Previous.DisplayWidth == 0 && len(opts.Previous.Positions) == 0 && layout.ReadingPartCount(doc.Scene()) > 14 {
+	if purpose == "" && opts.Width == 0 && opts.Previous != nil && layout.ModernReading(opts.Previous.Presentation) && opts.Previous.DisplayWidth == 0 && len(opts.Previous.Positions) == 0 && layout.ReadingPartCount(doc.Scene()) > 14 {
 		purpose = "deployment"
 	}
 	if purpose == "" {
@@ -279,6 +279,9 @@ func DesignSceneContext(ctx context.Context, doc *model.Document, opts DesignOpt
 	var baseline quality.VisualDefects
 	extra := 0
 	for _, spec := range specs {
+		if err := ctx.Err(); err != nil {
+			return DesignResult{}, err
+		}
 		chosenBase := base
 		name := strings.TrimPrefix(spec.name, "readable-")
 		if name != spec.name {
@@ -351,6 +354,9 @@ func DesignSceneContext(ctx context.Context, doc *model.Document, opts DesignOpt
 			}
 		}
 		drawn, report := evaluate(candidate)
+		if err := ctx.Err(); err != nil {
+			return DesignResult{}, err
+		}
 		if len(drawn.Errors) > 0 {
 			if renderFailure == nil {
 				renderFailure = fmt.Errorf("design render failed: %s", drawn.Errors[0].Message)
@@ -561,6 +567,9 @@ func designBetter(a, b *designCandidate, width float64) bool {
 }
 
 func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
+	return projectDefaults(doc, preserveWords, false)
+}
+func projectDefaults(doc *model.Document, preserveWords, automatic bool) *model.Document {
 	out := scene.CloneDocParts(doc)
 	// Copy style records before materializing inherited typography/geometry.
 	var copyStyles func([]*model.CompositePart)
@@ -605,7 +614,11 @@ func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 			}
 		}
 	}
-	if preserveWords {
+	if automatic && doc.Theme != nil && doc.Theme.Use == "" {
+		// A custom palette already defines the material. Do not mix in an
+		// unrelated theme's sizing, decorations and paint masks.
+		style.ApplyRoleDefaults(out)
+	} else if preserveWords {
 		style.ApplyReadableDesignProfile(out)
 	} else {
 		style.ApplyDesignProfile(out)
@@ -654,7 +667,7 @@ func DesignViewDocument(r DesignResult, projection string) *model.Document {
 	if projection != "" {
 		cv.Projection = projection
 	}
-	if cv.Projection == "top" && r.State.Presentation == layout.ReadingPresentation {
+	if cv.Projection == "top" && layout.ModernReading(r.State.Presentation) {
 		model.UseReadingPlan(&cv)
 	}
 	doc.Canvas = &cv

@@ -164,11 +164,23 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			Content: p.Content,
 		}
 		shape, opts := style.Flatten(sub, theme)
-		if model.UsesReadingGrid(canvas) && *model.CompositePartInferredCard(p) {
+		if model.UsesReadingGrid(canvas) && (*model.CompositePartInferredCard(p) || model.UsesAutomaticPorts(canvas)) {
 			if opts.Icon != "" {
 				opts.IconScale = .34
+				if model.UsesAutomaticPorts(canvas) {
+					opts.IconScale = .27
+					if strings.ContainsAny(opts.Label, "（\n") {
+						opts.IconScale = .21
+					}
+				}
 				if *model.ReadingMark(p) && len([]rune(opts.Label)) >= 4 {
 					opts.IconScale = .25
+				}
+			}
+			if model.UsesAutomaticPorts(canvas) && shape == "cylinder" && opts.Icon != "" {
+				if caption, ok := style.BalanceDiskLabel(opts.Label, p.Geom.W, opts.FontSize); ok {
+					opts.Label = caption
+					opts.IconScale = .19
 				}
 			}
 			if strings.Contains(opts.Label, "（") && !strings.Contains(opts.Label, "\n") {

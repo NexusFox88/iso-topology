@@ -96,6 +96,11 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	var reader *routing.ReadingRouter
 	if model.UsesReadingGrid(canvas) {
 		reader = routing.NewReadingRouter(infos, tx, ty)
+		if model.UsesAutomaticPorts(canvas) {
+			reader.ReserveCaptions(paths.CaptionRegions())
+			reader.PlanPorts(conns)
+			reader.PreferRoutes(conns, model.CanvasRoutePreferences(canvas))
+		}
 	}
 	paintIndexes := map[string]int{}
 	for i, p := range infos {
@@ -144,8 +149,14 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			bodyRegions = append(bodyRegions, routing.PartBodyRegion(p, tx, ty))
 		}
 	}
+	if model.UsesAutomaticPorts(canvas) {
+		// A group floor can carry labels, but its title is occupied ink.
+		bodyRegions = append(bodyRegions, paths.CaptionRegions()...)
+	}
 	var segRects []geometry.ScreenRect
 	var placedPills []geometry.ScreenRect
+	var labelExclusions []geometry.ScreenRect
+	var wires []bridgeWire
 	var legacyLabels []func()
 	var measuredLabels []routing.ConnectorTextRequest
 	var measuredRecords []routing.ConnectorLabelRecord
@@ -373,6 +384,13 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			)
 			stroke = "url(#" + gradID + ")"
 		}
+		if model.UsesAutomaticPorts(canvas) && !curved && len(submittedPoints) >= 2 {
+			wire := bridgeWire{ci, routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort, infos), width, submittedPoints}
+			if dashAttr == "" {
+				wire.separate(&sb, wires, canvas.Background, c.LabelFontSize/13)
+			}
+			wires = append(wires, wire)
+		}
 		fmt.Fprintf(&sb,
 			`<path data-connector="%d" data-from="%s" data-to="%s"%s d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"%s/>`,
 			ci, svgdoc.EscAttr(fromID), svgdoc.EscAttr(toID), routeAttr, d.String(), svgdoc.EscAttr(stroke), width, dashAttr,
@@ -395,6 +413,9 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			markerWidth := width
 			if reader != nil {
 				markerWidth = max(width, 3.55*width-6)
+				if model.UsesAutomaticPorts(canvas) {
+					markerWidth = max(markerWidth, c.LabelFontSize*.54-6)
+				}
 			}
 			triangle := geometry.ConnectorArrowTriangle(end, prev, markerWidth)
 			tipX, tipY := triangle[0][0], triangle[0][1]
@@ -406,6 +427,9 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 				trackInk(svgdoc.MinSvgRect{MinX: p[0] - 1, MinY: p[1] - 1, MaxX: p[0] + 1, MaxY: p[1] + 1})
 				arrowBounds.X0, arrowBounds.Y0 = math.Min(arrowBounds.X0, p[0]), math.Min(arrowBounds.Y0, p[1])
 				arrowBounds.X1, arrowBounds.Y1 = math.Max(arrowBounds.X1, p[0]), math.Max(arrowBounds.Y1, p[1])
+			}
+			if model.UsesAutomaticPorts(canvas) {
+				labelExclusions = append(labelExclusions, arrowBounds)
 			}
 			if measureLabels {
 				labelObstacles = append(labelObstacles, routing.ConnectorTextObstacle{Owner: -1, Rect: arrowBounds})
@@ -506,11 +530,28 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 				if nx, ny, ok := routing.NearbyIsoLabel(visibleRoute, textW, mx, my, bodyRegions, placedPills, otherStrokes...); ok {
 					mx, my = nx, ny
 				}
+				lines := []string{c.Label}
 				h := 20.0
 				if reader != nil {
 					h = max(20, math.Ceil(lfs*1.25))
-					if rx, ry, found := routing.ReadingLabel(visibleRoute, textW, max(20, lfs*1.25), bodyRegions, placedPills, otherStrokes); found {
+					taken := placedPills
+					if model.UsesAutomaticPorts(canvas) {
+						// Match the measured four-pixel caption clearance. The
+						// font tracks viewBox scale in the automatic presentation.
+						taken = labelExclusions[:len(labelExclusions):len(labelExclusions)]
+						for _, pill := range placedPills {
+							taken = append(taken, pill.Inflate(max(0, lfs/3-2)))
+						}
+					}
+					if rx, ry, found := routing.FitReadingLabel(visibleRoute, textW, max(20, lfs*1.25), bodyRegions, taken, otherStrokes, model.UsesAutomaticPorts(canvas)); found {
 						mx, my = rx, ry
+					} else if model.UsesAutomaticPorts(canvas) {
+						if split := typography.DivideCaption(c.Label); len(split) == 2 {
+							w := max(typography.TextWidthPx(split[0], lfs, textmetrics.NarrowConnectorLabel), typography.TextWidthPx(split[1], lfs, textmetrics.NarrowConnectorLabel)) + 12
+							if x, y, ok := routing.FitReadingLabel(visibleRoute, w, 2*h, bodyRegions, taken, otherStrokes, true); ok {
+								lines, mx, my, textW, h = split, x, y, w, 2*h
+							}
+						}
 					}
 				}
 				if collected != nil && !rc.PreClipOnly {
@@ -528,10 +569,19 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 					mx-textW/2, my-h/2, textW, h, svgdoc.EscAttr(bg),
 				)
 				family, weight := routing.ConnectorFont(c)
-				fmt.Fprintf(&overlay,
-					`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
-					mx, my, svgdoc.EscAttr(family), lfs, svgdoc.EscAttr(weight), svgdoc.EscAttr(ink), svgdoc.EscapeXML(c.Label),
-				)
+				if len(lines) > 1 {
+					fmt.Fprintf(&overlay, `<g aria-label="%s">`, svgdoc.EscAttr(c.Label))
+				}
+				for row, line := range lines {
+					y := my + (float64(row)-float64(len(lines)-1)/2)*h/float64(len(lines))
+					fmt.Fprintf(&overlay,
+						`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
+						mx, y, svgdoc.EscAttr(family), lfs, svgdoc.EscAttr(weight), svgdoc.EscAttr(ink), svgdoc.EscapeXML(line),
+					)
+				}
+				if len(lines) > 1 {
+					overlay.WriteString("</g>")
+				}
 			})
 		}
 	}

@@ -45,13 +45,15 @@ Start with the [command guide](/reference/cli) for positional inputs and exit co
 
 | Option | Effect |
 |---|---|
-| `--section KEY` | Choose quickstart or full (default). |
+| `--section KEY` | Choose quickstart, full (default), or icons, shapes and themes for a query. |
+| `--query NAMES` | Look up up to 48 comma-separated names in the selected catalog. |
 
 ## design
 
 | Option | Effect |
 |---|---|
-| `--state FILE` | Load a previous layout-state.json. |
+| `--state FILE` | Reuse the layout from layout-state.json or a saved .isotopo.json project. |
+| `--extract-source` | Copy the editable source from a project to a new file. Existing files are protected. |
 | `--purpose MODE` | Choose overview, explanation or deployment. |
 | `--width PX` | Set the target reading width in pixels. |
 | `--readable` | Use the reading layout for an automatic isometric scene. |

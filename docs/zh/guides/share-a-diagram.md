@@ -25,7 +25,27 @@ isotopo design --deliver agent.isotopo.json handoff
 2. 点击 **Plan** 切换到平面图，刚才选中的连线会保留。再选 **results**，沿反方向回到 Coding Agent。
 3. 点 **Overview** 回到全图。在手机上也可以从图下方的列表选择一条连接，放大查看沿途节点。
 
+点击 **1×**，可在 1 倍、1.5 倍和 2 倍之间切换。聚焦图面后，按 **←** 和 **→** 沿线移动，按 **Esc** 回到全图。刷新时，阅读页会从网址恢复视图、连线、阅读位置和缩放倍数。
+
 把这一版的整个目录发给同事。读图页会加载旁边的两份 SVG。要继续改图，直接在 [Studio](/zh/guides/preserve-diagram-layout) 中打开 `project.isotopo.json`。
+
+## 两条线交叉时，数据去了哪里？
+
+沿着「商品服务 → 指标库」的绿色连线走，它会跨过「订单服务 → 日志库」的棕色连线。交点处，棕线留出了一小段空隙。这里没有分支，两条线各自通向原来的目的地。
+
+![商品服务发往指标库的连线，从订单服务写入日志库的连线上方跨过。](/assets/reading/telemetry-zh.png)
+
+[可编辑工程](/assets/reading/telemetry-zh.isotopo.json) · [等距大图](/assets/reading/telemetry-zh.svg) · [平面图](/assets/reading/telemetry-zh-plan.svg) · [平面 PNG](/assets/reading/telemetry-zh-plan.png)
+
+把这份工程保存为 `telemetry.isotopo.json`，在同一目录运行下面的命令。
+
+```sh
+isotopo design --deliver telemetry.isotopo.json signals
+```
+
+打开新版本中的 `read.html`，在「沿连线阅读」里选择「商品服务 → 指标库」，再切到「平面」。线路的走法可能改变，起点和终点保持一致。`report.json` 用 `route-bridge` 标记已经桥接的交点。遇到 `route-crossing` 时，再逐条检查线路。
+
+试着在工程副本里只删除「商品服务 → 指标库」。图里应该还剩 8 条连接，其中包括「订单服务 → 日志库」。
 
 ## 在 Studio 里改一次
 
@@ -35,7 +55,7 @@ isotopo serve agent.isotopo.json
 
 把 Terminal 改名为 **Test runner** 并保存。确认两条箭头仍然各走各的方向。打开文件名菜单，选择 **检查并导出版本**。Studio 会在工程旁边生成一个以 `.exports` 结尾的目录。
 
-如果你手上是自己的 YAML，先运行 `isotopo design --readable architecture.yaml preview`。给 README 配图可以加 `--width 960`，宽屏演示可以加 `--width 1600`。遇到字号告警时，先确认图片实际展示的宽度。页面很窄时，可以把复杂的图拆成几个局部视图。
+用自己的 YAML 新建一张图时，先运行 `isotopo design architecture.yaml preview`。给 README 配图可以加 `--width 960`，宽屏演示可以加 `--width 1600`。按读者实际看到的宽度检查文字。已有坐标或手工布线时，参见[场景设计](/zh/guides/scene-design)。
 
 ## 订单发出后，谁来更新库存？
 
@@ -76,4 +96,4 @@ isotopo design --deliver --review-title "Order processing" --review-summary "Whi
 
 ### 英文标注的工程
 
-[订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json)
+[订单系统](/assets/reading/orders.isotopo.json) · [知识库问答](/assets/reading/knowledge-base.isotopo.json) · [增加内容审核](/assets/reading/answer-review.isotopo.json) · [服务监控](/assets/reading/telemetry.isotopo.json)

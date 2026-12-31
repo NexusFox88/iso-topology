@@ -14,6 +14,7 @@ import (
 	"github.com/NexusFox88/iso-topology/cmd/internal/delivery"
 	"github.com/NexusFox88/iso-topology/cmd/internal/reading"
 	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/layout"
 )
 
 // designCommand keeps generated placement beside the untouched source. Explicit
@@ -22,7 +23,8 @@ func designCommand(args []string) error {
 	fs := flag.NewFlagSet("design", flag.ContinueOnError)
 	clone := fs.String("clone", "", "copy a group or comma-separated sibling IDs with internal links")
 	reconnect := fs.String("reconnect", "", "with --clone, also connect the copy to these zero-based external edge indices")
-	statePath := fs.String("state", "", "previous layout-state.json; saved separately from source")
+	extract := fs.Bool("extract-source", false, "copy a saved project's editable source into a new file")
+	statePath := fs.String("state", "", "previous project.isotopo.json or layout-state.json; saved separately from source")
 	width := fs.Float64("width", 0, "intended display width in pixels (160–10000)")
 	purpose := fs.String("purpose", "", "overview, explanation or deployment; retained in saved projects")
 	deliver := fs.Bool("deliver", false, "publish a checked revision via current.json")
@@ -42,6 +44,38 @@ func designCommand(args []string) error {
 		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>")
 	}
 	in, out := fs.Arg(0), fs.Arg(1)
+	if *extract {
+		if fs.NFlag() != 1 || !isStudioProject(in) {
+			return fmt.Errorf("usage: isotopo design --extract-source project.isotopo.json new-file.yaml")
+		}
+		content, err := os.ReadFile(in)
+		if err != nil {
+			return err
+		}
+		project, err := isotopo.ParseDesignProject(content)
+		if err != nil {
+			return err
+		}
+		lang, _ := classifyInput(out)
+		if lang != project.Format {
+			return fmt.Errorf("choose a .%s output file", project.Format)
+		}
+		f, err := os.OpenFile(out, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+		if err != nil {
+			return err
+		}
+		_, writeErr := io.WriteString(f, project.Source)
+		closeErr := f.Close()
+		if writeErr != nil || closeErr != nil {
+			os.Remove(out)
+			if writeErr != nil {
+				return writeErr
+			}
+			return closeErr
+		}
+		fmt.Fprintf(os.Stderr, "Source copied to %s. After editing, run isotopo design --deliver --state %q %q <new-output-dir>\n", out, in, out)
+		return nil
+	}
 	var tx *delivery.Transaction
 	var expected []byte
 	var prep error
@@ -92,9 +126,20 @@ func designCommand(args []string) error {
 		if err != nil {
 			return fmt.Errorf("read layout state: %w", err)
 		}
-		opts.Previous = &isotopo.LayoutState{}
-		if err := json.Unmarshal(encoded, opts.Previous); err != nil {
-			return fmt.Errorf("parse layout state: %w", err)
+		if isStudioProject(*statePath) {
+			p, e := isotopo.ParseDesignProject(encoded)
+			if e != nil {
+				return fmt.Errorf("parse previous project: %w", e)
+			}
+			if p.Format != lang {
+				return fmt.Errorf("previous project uses %s, input uses %s", p.Format, lang)
+			}
+			opts.Previous = &p.State
+		} else {
+			opts.Previous = &isotopo.LayoutState{}
+			if err := json.Unmarshal(encoded, opts.Previous); err != nil {
+				return fmt.Errorf("parse layout state: %w", err)
+			}
 		}
 	}
 	if *readable || *deliver {
@@ -120,7 +165,7 @@ func designCommand(args []string) error {
 			doc, err = isotopo.ParseYAML(data)
 		}
 	} else {
-		result, err = isotopo.DesignScene(doc, opts)
+		result, err = isotopo.DesignScene(doc, editing.NewProjectOptions(doc, opts))
 	}
 	if err != nil {
 		return err
@@ -146,13 +191,25 @@ func designCommand(args []string) error {
 	}
 	if tx != nil {
 		result.Issues = issues
+		if e := delivery.CheckSavedWidth(opts, result); e != nil {
+			return e
+		}
 		tx.Review = delivery.Review{Title: *title, Summary: *summaryText}
 		fmt.Fprintln(os.Stderr, "Checking the saved project and its connections…")
 		rev, err := tx.Commit(context.Background(), doc, result, lang, data, expected)
 		if err != nil {
-			return fmt.Errorf("blocked: %w", err)
+			if opts.Previous == nil && result.State.Presentation == "" && doc.Scene().Shape == "composite" {
+				if _, reason := layout.CheckReadingInput(doc.Scene()); reason != nil {
+					fmt.Fprintf(os.Stderr, "Automatic layout skipped: %v. For a new draft, omit unrequested place, position, offset and layout fields together. Keep all user constraints, labels and links.\n", reason)
+				}
+			}
+			return fmt.Errorf("blocked: %w (checked %d candidates at %.0f px, current.json unchanged). Save a separate draft with design without --deliver", err, result.Candidates, result.State.DisplayWidth)
+		}
+		if images := strings.Count(result.Scene.SVG, "<image "); images > 0 {
+			fmt.Fprintf(os.Stderr, "Rendered SVG contains %d images. Automatic symbols are resolved from component names at render time and need no icon field in the source.\n", images)
 		}
 		fmt.Fprintf(os.Stderr, "checked %s · %s · %d parts, %d links · %s\n", rev.Checked, rev.Revision, len(rev.Graph.Nodes), len(rev.Graph.Edges), filepath.Join(out, rev.Revision, "project.isotopo.json"))
+		fmt.Fprintf(os.Stderr, "SVG %s · %.0f px · %.2f px minimum type · %d bends · candidates checked: %d. Verified source and saved SVG on reopen.\nDelivery complete. The two paths above are ready to share. No further validation or file inspection is needed.\n", filepath.Join(out, rev.Revision, "topology.svg"), result.State.DisplayWidth, result.Report.Display.Targets[0].MinimumEmPX, result.Report.Readability.Bends, result.Candidates)
 		return nil
 	}
 	state, err := json.MarshalIndent(result.State, "", "  ")

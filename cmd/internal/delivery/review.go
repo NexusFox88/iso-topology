@@ -26,7 +26,7 @@ type pageSVG struct {
 // Only offer the second view when each directed edge has an unambiguous
 // path in it. Use exactly the emitted strokes, not projected iso coordinates.
 func planTraces(g Graph, r editing.DesignResult, files map[string][]byte) [][][2]float64 {
-	if r.State.Presentation != layout.ReadingPresentation || len(g.Edges) == 0 {
+	if !layout.ModernReading(r.State.Presentation) || len(g.Edges) == 0 {
 		return nil
 	}
 	view := editing.DesignViewDocument(r, "top")

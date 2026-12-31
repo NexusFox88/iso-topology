@@ -76,7 +76,7 @@ func studioHandler(in string) (http.Handler, error) {
 			return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: err.Error()}}}, nil
 		}
 		if options != nil {
-			design, e := engine.DesignSceneContext(ctx, doc, *options, nil)
+			design, e := engine.DesignSceneContext(ctx, doc, editing.NewProjectOptions(doc, *options), nil)
 			if e != nil {
 				return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: e.Error()}}}, nil
 			}
@@ -479,7 +479,7 @@ func studioHandler(in string) (http.Handler, error) {
 				if e != nil {
 					ferr = e
 				} else {
-					design, e := isotopo.DesignScene(doc, *options)
+					design, e := isotopo.DesignScene(doc, editing.NewProjectOptions(doc, *options))
 					if e != nil {
 						ferr = e
 					} else {

@@ -30,6 +30,7 @@ import (
 
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/cmd/internal/telemetry"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
 	"github.com/NexusFox88/iso-topology/internal/provider"
 )
 
@@ -248,9 +249,9 @@ func toolList() []map[string]any {
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
 				"template": map[string]any{"type": "string", "description": "With section=templates, omit to list or pass a listed name to get editable YAML."},
 				"official": map[string]any{"type": "boolean", "description": "For services, only return verified installed vendor artwork. Use section=official for supported ZIPs and installation status. Do not substitute generic icons if the user requested official ones."},
-				"query":    map[string]any{"type": "string", "description": "For section=services, match a service, abbreviation or alias. Use returned cloud:// references in icon fields."},
+				"query":    map[string]any{"type": "string", "description": "For icons, themes or shapes pass comma-separated names. For section=services, match a service, abbreviation or alias. Use returned cloud:// references in icon fields."},
 				"provider": map[string]any{"type": "string"}, "category": map[string]any{"type": "string"}, "offset": map[string]any{"type": "integer", "minimum": 0}, "limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 100},
-				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "official", "templates", "motion"}, "description": "Use motion for animation effects, constraints and an editable example. Use quickstart for first use; omitted or full preserves the complete inventory."},
+				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "official", "templates", "motion", "icons", "themes", "shapes"}, "description": "Use motion for animation effects, constraints and an editable example. Use quickstart for first use; omitted or full preserves the complete inventory."},
 			}},
 		},
 		{
@@ -337,12 +338,23 @@ func callToolContext(ctx context.Context, name string, args json.RawMessage) (te
 	case "iso_capabilities":
 		var a struct {
 			Section  string `json:"section"`
+			Query    string `json:"query"`
 			Template string `json:"template"`
 		}
 		if len(args) > 0 {
 			if err := json.Unmarshal(args, &a); err != nil {
 				return "capabilities: " + err.Error(), true
 			}
+		}
+		if a.Query != "" && (a.Section == "" || a.Section == "full" || a.Section == "quickstart") {
+			return "capabilities: query requires section icons, themes or shapes", true
+		}
+		if a.Section == "icons" || a.Section == "themes" || a.Section == "shapes" {
+			data, err := catalog.Lookup(a.Section, a.Query)
+			if err != nil {
+				return err.Error(), true
+			}
+			return data, false
 		}
 		if a.Section == "motion" {
 			return motionCapabilities(), false

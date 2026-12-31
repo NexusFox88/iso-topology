@@ -226,6 +226,10 @@ func planStrokeBox(s ConnectorTextStroke) geometry.ScreenRect {
 // hubs: common ownership alone must not exempt a long coincident segment.
 // Only the edge's own source/target contacts and own arrow are exempt.
 func PlanRouteSurfaceClear(e scene.PlanEdge, rects []geometry.PlanRect, edges []scene.PlanEdge, ox, oy float64) bool {
+	return planRouteSurfaceClear(e, rects, edges, ox, oy, false)
+}
+
+func planRouteSurfaceClear(e scene.PlanEdge, rects []geometry.PlanRect, edges []scene.PlanEdge, ox, oy float64, shortenedSpine bool) bool {
 	if geometry.RouteHitsRect(e.Pts, e.From) || geometry.RouteHitsRect(e.Pts, e.To) {
 		return false // no re-entry through an endpoint after its outward lead
 	}
@@ -267,6 +271,13 @@ func PlanRouteSurfaceClear(e scene.PlanEdge, rects []geometry.PlanRect, edges []
 			box := planStrokeBox(s) // candidate segments are orthogonal
 			for _, o := range otherStrokes {
 				if ConnectorTextStrokeShortfall(box, o) > 0 {
+					// Moving two docks inward only shortens the middle leg.
+					// Its existing proper crossings stay fixed in both axes.
+					if shortenedSpine && s.A == points[1] && s.B == points[2] {
+						if _, ok := geometry.SegInt(s.A, s.B, o.A, o.B); ok {
+							continue
+						}
+					}
 					return false
 				}
 			}
@@ -281,7 +292,16 @@ func PlanRouteSurfaceClear(e scene.PlanEdge, rects []geometry.PlanRect, edges []
 				}
 			}
 			if otherHasArrow && ConnectorTextRectShortfall(arrow, otherArrow) > 0 {
-				return false
+				if !shortenedSpine {
+					return false
+				}
+				// Two arrows on the same face can fit even when their full
+				// rotation envelopes intersect. Use the actual marker bounds
+				// including the six-unit gap from the crowding evaluator.
+				a, b := planCrowdingGeometry(e, ox, oy).arrow, planCrowdingGeometry(other, ox, oy).arrow
+				if len(a) != 1 || len(b) != 1 || geometry.SpatialBoundsOverlap(a[0], b[0]) {
+					return false
+				}
 			}
 		}
 	}

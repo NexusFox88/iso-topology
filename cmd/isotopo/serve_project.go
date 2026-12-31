@@ -99,7 +99,7 @@ func designStudioState(format string, source []byte, options iso.DesignOptions) 
 	if err != nil {
 		return iso.LayoutState{}, err
 	}
-	design, err := iso.DesignScene(doc, options)
+	design, err := iso.DesignScene(doc, editing.NewProjectOptions(doc, options))
 	if err != nil {
 		return iso.LayoutState{}, err
 	}

@@ -8,8 +8,10 @@ import "math"
 func UseReadingPlan(c *Canvas)       { c.readingPlan = true; c.IconMode = "face" }
 func UsesReadingPlan(c *Canvas) bool { return c != nil && c.readingPlan && c.Projection == "top" }
 
-func UseReadingGrid(c *Canvas)       { c.readingGrid = true }
-func UsesReadingGrid(c *Canvas) bool { return c != nil && c.readingGrid && c.Projection != "top" }
+func UseAutomaticPorts(c *Canvas)       { c.automaticPorts = true }
+func UsesAutomaticPorts(c *Canvas) bool { return UsesReadingGrid(c) && c.automaticPorts }
+func UseReadingGrid(c *Canvas)          { c.readingGrid = true }
+func UsesReadingGrid(c *Canvas) bool    { return c != nil && c.readingGrid && c.Projection != "top" }
 
 // RoutePreference is resolved project state, never an authored waypoint.
 // Keys include endpoint identity and parallel occurrence, not array index alone.

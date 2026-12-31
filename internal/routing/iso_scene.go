@@ -8,6 +8,9 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
+// CaptionRegions returns read-only projected title ink in the same viewport as the paths.
+func (r *IsoRouter) CaptionRegions() []geometry.ScreenRegion { return r.captionRegions }
+
 // IsoRouter owns one render pass's anchor promotion, fan-out channels, and
 // previously placed world routes. Resolve connectors in authored order; never
 // reuse this state across scenes or edit requests. No SVG is read or emitted.

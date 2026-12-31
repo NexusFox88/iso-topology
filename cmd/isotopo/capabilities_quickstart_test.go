@@ -3,10 +3,30 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+
 	iso "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/catalog"
-	"testing"
 )
+
+func TestQuickstartAutomaticDelivery(t *testing.T) {
+	var sample struct {
+		Automatic string `json:"automatic_yaml"`
+	}
+	if err := json.Unmarshal([]byte(catalog.QuickstartCapabilities()), &sample); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	in := filepath.Join(dir, "scene.yaml")
+	if err := os.WriteFile(in, []byte(sample.Automatic), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := designCommand([]string{"--deliver", in, filepath.Join(dir, "drawing")}); err != nil {
+		t.Fatal(err)
+	}
+}
 
 func TestCLICapabilitiesQuickstart(t *testing.T) {
 	var b bytes.Buffer

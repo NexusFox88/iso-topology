@@ -13,8 +13,23 @@ import (
 	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 )
+
+// CheckSavedWidth prevents a retry from claiming success by fitting a larger
+// display. Changing the target remains available as an explicit reflow.
+func CheckSavedWidth(opts isotopo.DesignOptions, r isotopo.DesignResult) error {
+	prev := opts.Previous
+	if prev == nil || prev.Presentation != "reading-v3" || len(prev.Positions) == 0 || prev.DisplayWidth == 0 || opts.Reflow || r.State.DisplayWidth <= prev.DisplayWidth {
+		return nil
+	}
+	d := r.Report.Display
+	if d == nil || len(d.Targets) == 0 || d.Targets[0].MinimumEmPX*prev.DisplayWidth < 12*r.State.DisplayWidth {
+		return fmt.Errorf("blocked: type would be below 12 px at the saved %.0f px width. Keep the existing target and save a separate draft", prev.DisplayWidth)
+	}
+	return nil
+}
 
 type Node struct {
 	ID     string `json:"id"`
@@ -101,7 +116,15 @@ func CheckInput(doc *isotopo.Document, expected []byte) error {
 		case strings.Contains(msg, "unknown anchor"):
 			msg += ". Use the bare child ID inside a group. Dots select anchors."
 		case strings.Contains(msg, "unknown built-in icon"):
-			msg += ". Omit icon to keep the name or choose an exact URI from iso_capabilities."
+			if _, rest, found := strings.Cut(msg, "\""); found {
+				uri, _, _ := strings.Cut(rest, "\"")
+				match := catalog.MatchIcon(uri)
+				if len(match.Values) > 0 {
+					msg += ". Check " + strings.Join(match.Values, " or ")
+				} else {
+					msg += ". " + match.Hint
+				}
+			}
 		case strings.Contains(msg, "unknown shape"):
 			msg += ". Use rectangle for a service, cylinder for storage, or group for children."
 		}
@@ -185,9 +208,12 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 			}
 			pendingPart = ""
 		}
+		screenLabel := false
 		var from, to, idx, d string
 		for _, a := range element.Attr {
 			switch a.Name.Local {
+			case "data-screen-label":
+				screenLabel = a.Value == "1"
 			case "data-part-id":
 				if element.Name.Local == "g" {
 					pendingPart = a.Value
@@ -201,6 +227,10 @@ func CheckScene(graph Graph, r isotopo.DesignResult) error {
 			case "d":
 				d = a.Value
 			}
+		}
+		// A screen-facing caption repeats its owner's ID for hit testing.
+		if screenLabel && element.Name.Local == "g" {
+			pendingPart = ""
 		}
 		if element.Name.Local == "path" && idx != "" {
 			i, err := strconv.Atoi(idx)

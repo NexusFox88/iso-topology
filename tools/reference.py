@@ -321,9 +321,11 @@ report|Write report.json alongside rendered output.|在输出目录写入 report
 compose|Also align nearby parts during repair.|修复时额外对齐邻近部件。
 write|Persist repair results. Omit for a dry run.|写回修复结果，省略时只预览。
 :diagnostics|capabilities|capabilities
-section KEY|Choose quickstart or full (default).|选择 quickstart 或 full（默认）。
+section KEY|Choose quickstart, full (default), or icons, shapes and themes for a query.|选择 quickstart、full（默认），或用 icons、shapes、themes 查询资源。
+query NAMES|Look up up to 48 comma-separated names in the selected catalog.|在所选目录里查询最多 48 个名称，用英文逗号分隔。
 :design|design|design
-state FILE|Load a previous layout-state.json.|读取上次布局状态。
+state FILE|Reuse the layout from layout-state.json or a saved .isotopo.json project.|沿用 layout-state.json 或 .isotopo.json 工程中的布局。
+extract-source|Copy the editable source from a project to a new file. Existing files are protected.|从工程提取可编辑源文件，不覆盖已有文件。
 purpose MODE|Choose overview, explanation or deployment.|选择 overview、explanation 或 deployment。
 width PX|Set the target reading width in pixels.|指定阅读宽度，单位为像素。
 readable|Use the reading layout for an automatic isometric scene.|按阅读宽度排列自动布局的等距图。

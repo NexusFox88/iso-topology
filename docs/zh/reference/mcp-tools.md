@@ -16,7 +16,7 @@ description: "逐项查看本地 stdio 服务的工具输入类型、约束与�
 | `offset` | `integer` | 否 | 跳过记录数 · ≥ `0` |
 | `provider` | `string` | 否 | 服务商命名空间 |
 | `query` | `string` | 否 | 按名称、缩写或别名查找 |
-| `section` | `string` | 否 | 要获取的能力范围 · `quickstart`, `full`, `services`, `official`, `templates`, `motion` |
+| `section` | `string` | 否 | 要获取的能力范围 · `quickstart`, `full`, `services`, `official`, `templates`, `motion`, `icons`, `themes`, `shapes` |
 | `template` | `string` | 否 | 模板名，省略时列出模板 |
 
 ## iso_design
@@ -45,7 +45,7 @@ description: "逐项查看本地 stdio 服务的工具输入类型、约束与�
 | `previous.positions.*.x` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.y` | `number` | 是 | 对应世界坐标轴上的位置 |
 | `previous.positions.*.z` | `number` | 是 | 对应世界坐标轴上的位置 |
-| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
+| `previous.presentation` | `string` | 否 | 标签排版 · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | 否 | 阅读用途与默认布局 · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | 是 | 布局状态版本 · `1` |
 | `purpose` | `string` | 否 | 目标阅读场景 · `overview`, `explanation`, `deployment` |

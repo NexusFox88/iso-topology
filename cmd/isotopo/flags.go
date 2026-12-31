@@ -105,7 +105,9 @@ func usage() {
   isotopo design --deliver [--expect-graph FILE] [--review-title TEXT [--review-summary TEXT]] <project.isotopo.json> <output-dir>
   isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|project.isotopo.json|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>
-  isotopo capabilities
+  isotopo design --extract-source project.isotopo.json new-source.yaml
+  isotopo design --deliver --state project.isotopo.json new-source.yaml <output-dir>
+  isotopo capabilities [--section icons|themes|shapes --query NAME[,NAME...]]
   isotopo appearance list
   isotopo appearance apply --node ID (--preset NAME | --assembly declaration.json) [--output file] <source|project.isotopo.json>
 

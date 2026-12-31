@@ -49,7 +49,11 @@ isotopo design --deliver preview/project.isotopo.json releases
 
 已有评审确认的关系清单时，加上 `--expect-graph expected.json`。文件格式可参考以前交付清单中的 `graph` 对象，预期变更需独立核对。节点包含 ID、所属组、名称、形状和可选的解析后图标 URI。连线包含带端口的起点和终点、标签及箭头。平行边逐条计数。没有预期清单时，只核对输入与成图是否一致。换字体后还需要按目标宽度目视检查。
 
-使用 MCP 时，先给 `iso_design` 传 `readable: true` 预览，再用相同源文和返回的布局作为 `previous`，加上 `deliver: true` 和可选的 `expected_graph`。这种布局支持嵌套分组，含组在内最多 32 个部件、48 条连线。已有布局的工程可在新目录用 `--reflow` 预览重排。带手动定位或布局锁的工程沿用原流程。
+新建等距图时，如果至少有 3 条连接，且没有指定坐标、端口或折弯，`isotopo design` 和 MCP 的 `iso_design` 可以自动按阅读宽度排版。已有工程优先使用保存的布局，手动指定的走线会保留。
+
+在这种布局里，分组图最多支持 32 个部件（含分组）和 48 条连线。新建的无分组图有 21 到 64 个部件时，自动模式最多支持 96 条连线。可以用[服务监控示例](/zh/guides/share-a-diagram)练习追踪交叉的线路。
+
+下一次修改时，用 `--state` 传入原工程。调用 MCP 时，提交修改后的源文，并将上次返回的布局作为 `previous`。用 `deliver: true` 检查新版本，也可以传入 `expected_graph` 核对预期关系。想尝试重新布局，用 `--reflow` 输出到另一个目录。
 
 ## 设计有反馈环的 Data + AI 系统
 

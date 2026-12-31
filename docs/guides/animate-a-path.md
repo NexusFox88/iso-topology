@@ -4,7 +4,7 @@ sidebarTitle: "Animate a path"
 description: "Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG."
 ---
 
-When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
+When does the agent first run the SQL? Open [the SQL walkthrough](https://nexusfox88.github.io/iso-topology/files/c53f8bb617e7bde72fbe400c76fe60a2fad4c1b1cd228c6c776b23731d280f0d/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
 
@@ -26,12 +26,12 @@ The project holds the source and layout. The score holds the sequence, durations
 
 | What to look for | Editable files | Watch |
 | --- | --- | --- |
-| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/ff993e9995a7740e5f43a6d529881ec34a70c3b0918ad5a693c355274adff714/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
-| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/a3c989d88d4c79db5815f6b766b62fbccc21f621d4f840752443de773324f320/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
-| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/4f5945941f80adc5c978aa202018c68f5dc776bd20b24265e487eb10ebd4a895/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
-| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/367e6eafc253325be9bbfe4c349b9addff1ed48020fb7ef9e77c5d616b466639/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
-| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/57f65ae76cc1f9457b51fa562787a755335f14b38dcf26bdefd579e721c3bb92/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
-| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/de1ed14011e00e9d02afb44928a82ed0581f7b4175ff95c0334928a3496acf5e/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/d7161f7b7a96e0730d4052ebd714138e514c2db694e827227bf512ddfb46f29b/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
+| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/cdafa132d938424f2ba49001576c92dac781a573400f04d4bb452ab8ce1e235d/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
+| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://nexusfox88.github.io/iso-topology/files/ad08f02234aa98f8527fd1ea8fabd5381960f09b85b1ba4b5733da642de35d63/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
+| At 4.40 s, which operation still has to wait? | [SQL agent](https://nexusfox88.github.io/iso-topology/files/c53f8bb617e7bde72fbe400c76fe60a2fad4c1b1cd228c6c776b23731d280f0d/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
+| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/718213ac122295dac2e555514e02fa3bb2b21f795282e8dc88ad03e131b999fc/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
+| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/78d30ceece528bc5671a74738098e43efb879057552686820af22627e172eaef/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
+| Which till changes switches? Compare the approved move with the [wrong till](https://nexusfox88.github.io/iso-topology/files/175a359d9fb2aa3d119668c3ceaef956cc26401274811ddbeff6fa6494d05b37/store-wrong.zip). | [Store revisions](https://nexusfox88.github.io/iso-topology/files/15f12564392d4a11f3f30c77ec94e1d2dd0e761144e63e50cb45334f8bf1026a/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
 
 ## Replay a change before approving it
 
@@ -44,7 +44,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 In the approved change, SW-01 gives up Till 2 and SW-02 takes it over. In the wrong version the same number of cables change but Till 1 moves. Ask your agent to run `iso_motion` with `action: changes`, the two projects as `baseline` and `project`, and the trusted `expect` object. Read `review.json` before accepting a change. Successful playback alone says nothing about approval.
 
-For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/b820da81e887c138a2041ccd8dd2a8c9e1c657d299d8cf01f5c2821622da6557/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
+For a change that adds a device, try [placing a queue between the API and worker](https://nexusfox88.github.io/iso-topology/files/fc1d9ec0edcb70e21bf081c6d63c761c75fca5eb155e82d0501e1b4be0de07ba/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
 
 ## Edit a rehearsal
 
@@ -59,13 +59,13 @@ Each row below describes one change you can ask an agent to make. To do it yours
 | Kubernetes | Add 300 ms to the ready step and raise `next.timeout_ms` to 4600. | The second request waits for readiness. |
 | Store | Compare the approved and rejected copies against the same policy. | Only the approved copy passes. The replay uses the saved projects directly. |
 
-[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/c79aaf025eb97269cf4ca1e5b15fcf43851cf245f996f1a12cd2a9b7e12a554b/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/f3abf7efa3f0f41a54d6549b3e6455bc82cbc9298c48930595e883d561a69185/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
+[Follow a tool call back to the model](https://nexusfox88.github.io/iso-topology/files/221a3cfabef08c8598e44de8398156ef65b70e92cd84283f1e0f241ac0f5cca2/tool-loop.zip) or [compare two webhook outcomes](https://nexusfox88.github.io/iso-topology/files/9473f63bdd7a468f2e78f81d46f2ba22c538a6052a827c2f9daf98db049decf9/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
 
-[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/75189ce66ab2c8184cf16957e1b6ff4946e62f8925de4e6d6fc56cf13b6a21f6/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/185a65af73e4e62dba963fc6fe5b7675db79459b3f86acac8c20155b2eb7c181/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/88bca05235ce5236b2071336e13de9cacd00771e3fab76f691eaca5abdee29aa/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
+[Rehearse a regional outage](https://nexusfox88.github.io/iso-topology/files/64ee22272021cc38afa19f943dadbdfdd88546d45410ae1787e5ffcee99605a3/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://nexusfox88.github.io/iso-topology/files/0363c5b287fdbfbef4a52603acfa872ce8e96585358421b10f22db3b9101e7fe/join.zip) before starting Dataflow. [Inspect the cylinder](https://nexusfox88.github.io/iso-topology/files/5486411d4577b3df927803506951f94f7d4410cdf19db4ed337529bc05f5797e/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
 
 ## Follow a connection through space
 
-In [the layer study](https://nexusfox88.github.io/iso-topology/files/0081d5afe2f257e2a410effc388d079e1d5a48613c5e0588ce274ded710758e2/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/a9b650f61aad61aafb8845f5a2ab93c34449e75ff59e6cf4e1f8125f2e0ecaff/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
+In [the layer study](https://nexusfox88.github.io/iso-topology/files/3095d6d28e6c41e25c77bee2f1d7def7c2483b9429a688e89534194015616a59/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://nexusfox88.github.io/iso-topology/files/8312d7b1781bc12574d872b09556856c9f9e760e511dd0eced2b1b7cb6e97db3/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
 
 For the store, [export both views](/guides/keep-diagram-views-consistent) and open `views.html`. Choose Till 2 and press →, then ←. Simple aligned box layouts can turn continuously. Other supported files switch between the original views.
 

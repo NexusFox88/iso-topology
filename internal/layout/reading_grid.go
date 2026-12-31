@@ -13,10 +13,11 @@ import (
 // ReadingGrid is a coarse arrangement of rigid lanes. Projected text and
 // actual connectors are evaluated separately on a shortlist of these grids.
 type ReadingGrid struct {
-	cells []gridCell
-	lanes []gridLane
-	links []gridLink
-	score float64
+	cells    []gridCell
+	lanes    []gridLane
+	links    []gridLink
+	score    float64
+	adaptive bool
 }
 type gridCell struct{ x, y float64 }
 type gridLane struct {
@@ -31,7 +32,18 @@ func (g ReadingGrid) clone() ReadingGrid {
 }
 
 func ReadingGrids(ctx context.Context, n *model.Node) []ReadingGrid {
+	return readingGrids(ctx, n, false)
+}
+
+// AutomaticGrids uses the same solver with additional lane shapes for
+// unconstrained groups. Only the shortlist is submitted for rendering.
+func AutomaticGrids(ctx context.Context, n *model.Node) []ReadingGrid {
+	return readingGrids(ctx, n, true)
+}
+
+func readingGrids(ctx context.Context, n *model.Node, adaptive bool) []ReadingGrid {
 	var g ReadingGrid
+	g.adaptive = adaptive
 	ids := map[string]int{}
 	for i, p := range n.Parts {
 		ids[p.ID] = len(g.cells)
@@ -62,14 +74,63 @@ func ReadingGrids(ctx context.Context, n *model.Node) []ReadingGrid {
 		}
 	}
 	var out []ReadingGrid
+	if adaptive && LargeFlat(n) {
+		return sweepGrids(ctx, g)
+	}
 	// Normalize away translations before running the expensive SVG pass.
-	seen := map[[32]gridCell]bool{}
-	for run := 0; run < 44; run++ {
+	seen := map[[64][4]int]bool{}
+	runs := 44
+	if adaptive {
+		runs = 112
+		if len(n.Connectors) >= 10 && len(g.cells) > len(g.lanes) {
+			runs = 216
+		}
+	}
+	for run := 0; run < runs; run++ {
 		if ctx.Err() != nil {
 			return nil
 		}
 		rng := rand.New(rand.NewPCG(uint64(1+run), 72))
 		current := g.clone()
+		if adaptive {
+			current.lanes = append([]gridLane(nil), g.lanes...)
+			y := 0
+			for i, l := range current.lanes {
+				p := n.Parts[i]
+				if (p.Layout == nil || p.Layout.Mode == "auto" || p.Layout.Mode == "") && l.count == 2 && p.Parts[0].Geom != nil && p.Parts[0].Geom.W > 1.4*p.Parts[0].Geom.D {
+					l.cols, l.rows, l.strip = 1, 2, false
+					current.lanes[i] = l
+				}
+				if (p.Layout == nil || p.Layout.Mode == "auto" || p.Layout.Mode == "") && l.count >= 4 && (run%3 != 0 || g.branched(l)) {
+					l.cols = int(math.Ceil(math.Sqrt(float64(l.count) + 1)))
+					if !g.branched(l) && (run+i)%4 == 0 {
+						l.cols = int(math.Ceil(math.Sqrt(float64(l.count))))
+					}
+					l.rows = (l.count + l.cols - 1) / l.cols
+					l.strip = false
+					current.lanes[i] = l
+				}
+				current.cells[l.start] = gridCell{0, float64(y)}
+				for j := 0; j < l.count; j++ {
+					row := j / l.cols
+					count := min(l.cols, l.count-row*l.cols)
+					offset := (l.cols - count) / 2
+					if (p.Layout == nil || p.Layout.Mode == "auto") && l.rows > 1 && count < l.cols {
+						switch run % 5 {
+						case 0:
+							offset = 0
+						case 1:
+							offset = l.cols - count
+						}
+					}
+					if run%4 >= 2 && l.rows > 1 && l.count%l.cols != 0 && (p.Layout == nil || p.Layout.Mode == "" || p.Layout.Mode == "auto") {
+						row = l.rows - 1 - row
+					}
+					current.cells[l.start+1+j] = gridCell{float64(j%l.cols + offset), float64(y + row)}
+				}
+				y += l.rows
+			}
+		}
 		current.score = current.cost()
 		best := current.clone()
 		// Fixed search budget. All indexing is by authored order, never by name.
@@ -103,10 +164,7 @@ func ReadingGrids(ctx context.Context, n *model.Node) []ReadingGrid {
 			}
 		}
 		if best.score < 1000 {
-			var key [32]gridCell
-			for j, v := range best.cells {
-				key[j] = gridCell{v.x - best.cells[0].x, v.y - best.cells[0].y}
-			}
+			key := best.Footprint()
 			if !seen[key] {
 				out = append(out, best)
 				seen[key] = true
@@ -114,7 +172,25 @@ func ReadingGrids(ctx context.Context, n *model.Node) []ReadingGrid {
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].score < out[j].score })
+
 	return out
+}
+
+// A hub with three local neighbours needs two axes. A single row
+// forces a route around another card and leaves no adjacent insertion site.
+func (g ReadingGrid) branched(l gridLane) bool {
+	for j := l.start + 1; j <= l.start+l.count; j++ {
+		count := 0
+		for _, e := range g.links {
+			if (e.a == j || e.b == j) && min(e.a, e.b) > l.start && max(e.a, e.b) <= l.start+l.count {
+				count++
+			}
+		}
+		if count >= 3 {
+			return true
+		}
+	}
+	return false
 }
 
 func (g ReadingGrid) cost() float64 {
@@ -135,7 +211,7 @@ func (g ReadingGrid) cost() float64 {
 	}
 	w, h := hi-lo, bot-top
 	for _, l := range g.lanes {
-		if !l.strip {
+		if !l.strip || g.adaptive {
 			continue
 		}
 		for j := l.start + 1; j <= l.start+l.count; j++ {
@@ -159,8 +235,16 @@ func (g ReadingGrid) cost() float64 {
 		x, y := b.x-a.x, b.y-a.y
 		d := math.Abs(x) + math.Abs(y)
 		cost += d*2.4 + .7*d*d
+		if g.adaptive {
+			if d == 1 {
+				cost -= 4
+			}
+			if x*y != 0 {
+				cost += 2
+			}
+		}
 		for _, lane := range g.lanes {
-			if lane.count == 0 && lane.start == e.a && len(g.lanes) < len(g.cells) {
+			if !g.adaptive && lane.count == 0 && lane.start == e.a && len(g.lanes) < len(g.cells) {
 				if y <= 0 {
 					cost += 24
 				}
@@ -194,6 +278,9 @@ func (g ReadingGrid) cost() float64 {
 				along := dx*x + dy*y
 				if along > 0 && along < x*x+y*y && math.Abs(dx*y-dy*x) < .46*d {
 					cost += 5
+					if g.adaptive {
+						cost += 14
+					}
 				}
 			}
 		}
@@ -202,6 +289,9 @@ func (g ReadingGrid) cost() float64 {
 			if (x*(c.y-a.y)-y*(c.x-a.x))*(x*(d.y-a.y)-y*(d.x-a.x)) < 0 &&
 				((d.x-c.x)*(a.y-c.y)-(d.y-c.y)*(a.x-c.x))*((d.x-c.x)*(b.y-c.y)-(d.y-c.y)*(b.x-c.x)) < 0 {
 				cost += 8
+				if g.adaptive {
+					cost += 22
+				}
 			}
 		}
 	}
@@ -254,6 +344,26 @@ func (g ReadingGrid) Apply(n *model.Node, pitch, laneGap float64) {
 		if l.count == 0 {
 			x += (pitch - p.Geom.W) / 2
 			y += (pitch - p.Geom.D) / 2
+			if g.adaptive && a.x == left && p.Geom.W > pitch*.65 {
+				for j, other := range g.lanes {
+					b := g.cells[other.start]
+					if i != j && other.count > 0 && b.x == a.x+1 && a.y >= b.y && a.y < b.y+float64(other.rows) {
+						x -= max(0, 80-(pitch-p.Geom.W)/2)
+						break
+					}
+				}
+			}
+			if g.adaptive && a.y == top {
+				// A large entry tile on the outer rim can borrow free space
+				// outside the grid without displacing the first lane.
+				for j, other := range g.lanes {
+					b := g.cells[other.start]
+					if j != i && other.count > 0 && b.y == a.y+1 && a.x >= b.x && a.x < b.x+float64(other.cols) {
+						y -= max(0, 96-(pitch-p.Geom.D)/2)
+						break
+					}
+				}
+			}
 		} else {
 			p.Layout = nil
 			p.Geom = &model.Geom{W: float64(l.cols)*pitch - 30, D: float64(l.rows)*pitch - 22, H: 12}
@@ -271,6 +381,13 @@ func (g ReadingGrid) Apply(n *model.Node, pitch, laneGap float64) {
 // ResumeReadingGrid proposes insertion sites but never translates an existing
 // part, including descendants of a locked group.
 func ResumeReadingGrid(n *model.Node, old *LayoutState, pitch float64, choice int) error {
+	return ResumeReadingGridWithSizes(n, old, pitch, choice, nil)
+}
+
+// ResumeReadingGridWithSizes also tracks cards that supplied their own paint
+// but left sizing to the presentation. A change in degree may otherwise
+// promote an existing card and shift its ports even though its origin is fixed.
+func ResumeReadingGridWithSizes(n *model.Node, old *LayoutState, pitch float64, choice int, autoSize map[*model.CompositePart]bool) error {
 	n.Layout = nil
 	var restore func([]*model.CompositePart, string) error
 	restore = func(parts []*model.CompositePart, parent string) error {
@@ -288,7 +405,8 @@ func ResumeReadingGrid(n *model.Node, old *LayoutState, pitch float64, choice in
 			}
 			p.Offset = &model.WorldPoint{WX: prev.X, WY: prev.Y, WZ: prev.Z}
 			// Label-only edits must not silently resize and reroute saved cards.
-			if old.Presentation == ReadingPresentation && len(p.Parts) == 0 && *model.CompositePartInferredCard(p) && prev.W > 0 && prev.D > 0 {
+			restoreSize := *model.CompositePartInferredCard(p) || old.Presentation == AutomaticPresentation && autoSize[p]
+			if ModernReading(old.Presentation) && len(p.Parts) == 0 && restoreSize && prev.W > 0 && prev.D > 0 {
 				p.Geom = &model.Geom{W: prev.W, D: prev.D, H: prev.H}
 			}
 			if len(p.Parts) > 0 {
@@ -314,7 +432,7 @@ func ResumeReadingGrid(n *model.Node, old *LayoutState, pitch float64, choice in
 			var sites []LayoutPosition
 			for _, q := range occupied {
 				dx, dy := pitch, pitch
-				if old.Presentation == ReadingPresentation {
+				if ModernReading(old.Presentation) {
 					// A single pitch from the centre can still be inside a wide
 					// or deep lane. Keep a routing channel beyond its rim.
 					dx = max(dx, (q.W+p.Geom.W)/2+max(16, pitch/4))
@@ -333,12 +451,32 @@ func ResumeReadingGrid(n *model.Node, old *LayoutState, pitch float64, choice in
 						}
 					}
 					if valid {
+						if old.Presentation == AutomaticPresentation {
+							for _, prev := range sites {
+								if math.Abs(prev.X-s.X) < .01 && math.Abs(prev.Y-s.Y) < .01 {
+									valid = false
+									break
+								}
+							}
+						}
+						if !valid {
+							continue
+						}
 						sites = append(sites, s)
 					}
 				}
 			}
 			if len(sites) == 0 {
 				return fmt.Errorf("no local space for %q without moving a neighbour", p.ID)
+			}
+			if old.Presentation == AutomaticPresentation && parent != "" {
+				// Fill internal holes first, then grow along the longer side.
+				slab := old.Positions[parent]
+				growth := func(s LayoutPosition) float64 {
+					return max(0, (s.X+s.W+24)/max(1, slab.W)-1) + max(0, (s.Y+s.D+54)/max(1, slab.D)-1)
+				}
+				sort.SliceStable(sites, func(i, j int) bool { return growth(sites[i]) < growth(sites[j]) })
+
 			}
 			s := sites[choice%len(sites)]
 			// Leave space beyond the last occupied column for a caption on the
@@ -361,9 +499,12 @@ func ResumeReadingGrid(n *model.Node, old *LayoutState, pitch float64, choice in
 }
 
 const ReadingPresentation = "reading-v2"
+const AutomaticPresentation = "reading-v3"
+
+func ModernReading(s string) bool { return s == ReadingPresentation || s == AutomaticPresentation }
 
 // V1 remains replayable with its original spacing, paint and saved positions.
-func IsReadingPresentation(s string) bool { return s == ReadingPresentation || s == "reading-v1" }
+func IsReadingPresentation(s string) bool { return ModernReading(s) || s == "reading-v1" }
 
 func ReadingPartCount(n *model.Node) int {
 	var size func([]*model.CompositePart) int
@@ -380,7 +521,19 @@ func ReadingPartCount(n *model.Node) int {
 }
 
 func CheckReadingInput(n *model.Node) (bool, error) {
-	if n.Shape != "composite" || len(n.Parts) == 0 || ReadingPartCount(n) > 32 || len(n.Connectors) > 48 {
+	return checkReadingInput(n, false)
+}
+
+func CheckAutomaticInput(n *model.Node) (bool, error) {
+	return checkReadingInput(n, true)
+}
+
+func checkReadingInput(n *model.Node, automatic bool) (bool, error) {
+	if automatic && LargeFlat(n) {
+		if n.Shape != "composite" || len(n.Parts) > 64 || len(n.Connectors) > 96 {
+			return false, fmt.Errorf("automatic flat layout supports up to 64 parts and 96 links")
+		}
+	} else if n.Shape != "composite" || len(n.Parts) == 0 || ReadingPartCount(n) > 32 || len(n.Connectors) > 48 {
 		return false, fmt.Errorf("reading grid supports automatic composites up to 32 parts and 48 links")
 	}
 	nested := false
@@ -407,4 +560,58 @@ func CheckReadingInput(n *model.Node) (bool, error) {
 	}
 	err := walk(n.Parts, 0)
 	return nested, err
+}
+
+// LocalRepairs explores a single swap or translation of a rigid lane.
+// Include unused cells on partly occupied rows, without adding any nodes.
+func (g ReadingGrid) LocalRepairs() []ReadingGrid {
+	var out []ReadingGrid
+	for _, lane := range g.lanes {
+		a := g.cells[lane.start]
+		for j := lane.start + 1; j <= lane.start+lane.count; j++ {
+			for k := 0; k < min(64, lane.cols*lane.rows); k++ {
+				pt := gridCell{a.x + float64(k%lane.cols), a.y + float64(k/lane.cols)}
+				peer := 0
+				for m := lane.start + 1; m <= lane.start+lane.count; m++ {
+					if pt == g.cells[m] {
+						peer = m
+						break
+					}
+				}
+				if peer != 0 && peer <= j {
+					continue
+				}
+				trial := g.clone()
+				if peer != 0 {
+					trial.cells[peer] = g.cells[j]
+				}
+				trial.cells[j] = pt
+				out = append(out, trial)
+			}
+		}
+		for _, dir := range []gridCell{{0, 1}, {0, -1}, {1, 0}, {-1, 0}} {
+			trial := g.clone()
+			for k := lane.start; k <= lane.start+lane.count; k++ {
+				trial.cells[k].x += dir.x
+				trial.cells[k].y += dir.y
+			}
+			if trial.cost() < 1000 {
+				out = append(out, trial)
+			}
+		}
+	}
+	return out
+}
+
+// Footprint identifies layouts up to translation. The grid input bound
+// is shared with CheckReadingInput. Include the dimensions of partial rows.
+func (g ReadingGrid) Footprint() [64][4]int {
+	var key [64][4]int
+	for j, v := range g.cells {
+		key[j] = [4]int{int(v.x - g.cells[0].x), int(v.y - g.cells[0].y)}
+	}
+	for _, l := range g.lanes {
+		key[l.start][2], key[l.start][3] = l.cols, l.rows
+	}
+	return key
 }

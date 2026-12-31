@@ -86,7 +86,7 @@ func ReadingDefects(n *model.Node, result render.SceneResult, display *DisplayRe
 			issues = append(issues, ReportDefect{Severity: "error", Location: fmt.Sprintf("connector[%d]", r.Index), Kind: kind, Message: msg})
 		}
 		if len(d.Coverage.UnresolvedParts) > 0 {
-			add("coverage", "Cannot establish route visibility. Inspect the overlapping shapes.")
+			add("coverage", fmt.Sprintf("Cannot establish route visibility at %v.", d.Coverage.UnresolvedParts))
 		}
 		if len(d.Arrow) == 3 {
 			a, b, c := d.Arrow[0], d.Arrow[1], d.Arrow[2]

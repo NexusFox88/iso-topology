@@ -175,14 +175,25 @@ func emitCapabilities(w io.Writer) error {
 // executable source example as MCP without loading the full icon inventory.
 func capabilitiesCommand(args []string, w io.Writer) error {
 	f := flag.NewFlagSet("capabilities", flag.ContinueOnError)
-	section := f.String("section", "full", "quickstart or full")
+	section := f.String("section", "full", "quickstart, full, icons, themes or shapes")
+	query := f.String("query", "", "comma-separated names for icons, themes or shapes")
 	if err := f.Parse(args); err != nil {
 		return err
 	}
 	if f.NArg() != 0 {
 		return fmt.Errorf("capabilities: unexpected arguments")
 	}
+	if *query != "" && *section != "icons" && *section != "themes" && *section != "shapes" {
+		return fmt.Errorf("capabilities: --query requires --section icons, themes or shapes. For the source grammar use --section quickstart")
+	}
 	switch *section {
+	case "icons", "themes", "shapes":
+		matches, err := catalog.Lookup(*section, *query)
+		if err != nil {
+			return err
+		}
+		_, err = fmt.Fprintln(w, matches)
+		return err
 	case "full":
 		return emitCapabilities(w)
 	case "quickstart":

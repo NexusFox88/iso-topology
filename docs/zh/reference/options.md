@@ -45,13 +45,15 @@ description: "按命令查找选项、参数格式和默认行为。"
 
 | 选项 | 用途 |
 |---|---|
-| `--section KEY` | 选择 quickstart 或 full（默认）。 |
+| `--section KEY` | 选择 quickstart、full（默认），或用 icons、shapes、themes 查询资源。 |
+| `--query NAMES` | 在所选目录里查询最多 48 个名称，用英文逗号分隔。 |
 
 ## design
 
 | 选项 | 用途 |
 |---|---|
-| `--state FILE` | 读取上次布局状态。 |
+| `--state FILE` | 沿用 layout-state.json 或 .isotopo.json 工程中的布局。 |
+| `--extract-source` | 从工程提取可编辑源文件，不覆盖已有文件。 |
 | `--purpose MODE` | 选择 overview、explanation 或 deployment。 |
 | `--width PX` | 指定阅读宽度，单位为像素。 |
 | `--readable` | 按阅读宽度排列自动布局的等距图。 |

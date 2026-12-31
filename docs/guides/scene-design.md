@@ -74,7 +74,11 @@ For a design review, add `--review-title "Order processing" --review-summary "Tr
 
 For a review against an agreed inventory, add `--expect-graph expected.json`. Use the `graph` object in a previous manifest as the format reference. Check the intended change independently. Each node has an ID, parent if grouped, label, shape and optional resolved icon URI. Each edge keeps both endpoints including ports, its label and arrow. Duplicate links count separately. Without that file the check covers the submitted source and drawing only. Inspect the result at the target width, especially after changing fonts.
 
-In MCP use `iso_design` with `readable: true` for the preview, then send the same source and returned `previous` state with `deliver: true` and optional `expected_graph`. The reading layout supports nested groups, up to 32 parts including groups and 48 links. For a project with a previous layout, preview `--reflow` in a separate folder. Keep the original workflow for manual placements and locked layouts.
+For a new isometric scene with at least three links, `isotopo design` and MCP `iso_design` can choose the reading layout automatically. Leave positions, ports and bends open to let the engine place them. A saved layout or explicit routing takes precedence.
+
+Grouped scenes support up to 32 parts including groups and 48 links in this layout. A new, ungrouped scene with 21–64 parts can use up to 96 links in automatic mode. Try the [nine-link monitoring example](/guides/share-a-diagram) to see how two paths cross.
+
+For a second edit, pass the saved project with `--state`. In MCP, pass the returned layout as `previous` with the updated source. Use `deliver: true` to check a revision and optionally supply `expected_graph`. Try `--reflow` in a separate directory if you want a new arrangement.
 
 ## Design a grouped Data + AI system
 

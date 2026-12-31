@@ -98,6 +98,8 @@ For HTML, use `<img src="out/topology.svg" alt="Service architecture" />`. Commi
 
 <span id="slides" />
 
+If a reviewer needs to trace a line through a crossing, [send an offline reader with both views](/guides/share-a-diagram) alongside the image.
+
 ## PNG for slides and visual review
 
 ```bash

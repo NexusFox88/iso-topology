@@ -1,9 +1,10 @@
 package routing
 
 import (
+	"math"
+
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/internal/scene"
-	"math"
 )
 
 // SpreadReadingPorts separates two common automatic routes in the companion
@@ -54,6 +55,11 @@ func SpreadReadingPorts(edges []scene.PlanEdge, rects []geometry.PlanRect) {
 					b.Pts[k][axis] -= gap
 				}
 			}
+		}
+	}
+	for i, e := range edges {
+		if auto(e) && planRouteAutomatic(e) && len(e.Pts) == 4 && !e.From.Container && !e.To.Container {
+			separateReadingBranch(edges, rects, i)
 		}
 	}
 	for i := range edges {
@@ -116,6 +122,56 @@ func SpreadReadingPorts(edges []scene.PlanEdge, rects []geometry.PlanRect) {
 				edges[i] = e
 			}
 		}
+	}
+
+}
+
+// A staircase may share its first or last leg with a straight route. Move
+// only the coincident docks towards the opposite node. The center segment
+// stays on its lane, so the move cannot introduce a crossing on that leg.
+func separateReadingBranch(edges []scene.PlanEdge, rects []geometry.PlanRect, i int) {
+	e := edges[i]
+	p := e.Pts
+	axis := 0
+	if p[1][0] == p[2][0] {
+		axis = 1
+	}
+	delta := p[2][axis] - p[1][axis]
+	if delta == 0 || p[1][1-axis] != p[2][1-axis] || p[0][axis] != p[1][axis] || p[2][axis] != p[3][axis] {
+		return
+	}
+	q := [4][2]float64{p[0], p[1], p[2], p[3]}
+	for end, r := range []geometry.PlanRect{e.From, e.To} {
+		port := 3 * end
+		for j, other := range edges {
+			if i == j || len(other.Pts) < 2 {
+				continue
+			}
+			if !(other.From.Id == r.Id && other.Pts[0] == p[port] || other.To.Id == r.Id && other.Pts[len(other.Pts)-1] == p[port]) {
+				continue
+			}
+			start, span := r.X, r.W
+			if axis == 1 {
+				start, span = r.Y, r.D
+			}
+			sign := math.Copysign(1, delta)
+			if end == 1 {
+				sign = -sign
+			}
+			room := span*.37 - sign*(p[port][axis]-start-span/2)
+			if room > 0 {
+				q[port][axis] += sign * min(room, math.Abs(delta)/3)
+				q[1+end][axis] = q[port][axis]
+			}
+			break
+		}
+	}
+	if q[0] == p[0] && q[3] == p[3] {
+		return
+	}
+	e.Pts = q[:]
+	if PlanAttachmentsValid(e.Pts, e.From, e.To) && PlanRouteLaneBordersClear(e, rects, 0, 0) && planRouteSurfaceClear(e, rects, edges, 0, 0, true) {
+		edges[i] = e
 	}
 }
 

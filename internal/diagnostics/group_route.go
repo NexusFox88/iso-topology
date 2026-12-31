@@ -8,6 +8,7 @@ import (
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
@@ -47,6 +48,13 @@ func GroupRouteDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 			continue
 		}
 		var ink geometry.ScreenRegion
+		// The opaque label backing can cover a title even if the line
+		// itself clears it. Compare both in projected world coordinates.
+		if model.UsesAutomaticPorts(canvas) && d.Label != nil {
+			b := routing.ConnectorLabelRect(*d.Label)
+			x, y := d.ProjectionOrigin[0], d.ProjectionOrigin[1]
+			ink = append(ink, [][2]float64{{b.X0 - x, b.Y0 - y}, {b.X1 - x, b.Y0 - y}, {b.X1 - x, b.Y1 - y}, {b.X0 - x, b.Y1 - y}})
+		}
 		for _, span := range d.Coverage.Spans {
 			if len(span.OpaqueParts) != 0 || span.Segment < 0 || span.Segment+1 >= len(d.Points) {
 				continue

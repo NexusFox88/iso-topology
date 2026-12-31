@@ -43,7 +43,7 @@ func designTool(dslProps map[string]any) map[string]any {
 			"reflow":           map[string]any{"type": "boolean", "default": false, "description": "Recompose unlocked nodes. Saved locks and explicit source placements remain constraints."},
 			"previous": map[string]any{"type": "object", "description": "Exact layout_state from the previous accepted source revision. Coordinates are parent-local.", "required": []string{"version", "positions"}, "properties": map[string]any{
 				"purpose":       map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}},
-				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words", "reading-v1", "reading-v2"}},
+				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words", "reading-v1", "reading-v2", "reading-v3"}},
 				"display_width": map[string]any{"type": "number", "minimum": 160, "maximum": 10000},
 				"version":       map[string]any{"type": "integer", "enum": []int{1}},
 				"positions":     map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "object", "properties": position, "required": []string{"x", "y", "z", "w", "d", "h"}}},
@@ -173,7 +173,7 @@ func callDesign(args json.RawMessage) (string, bool) {
 			doc, err = isotopo.ParseYAML(out)
 		}
 	} else {
-		result, err = isotopo.DesignScene(doc, options)
+		result, err = isotopo.DesignScene(doc, editing.NewProjectOptions(doc, options))
 	}
 	if err != nil {
 		return "design: " + err.Error(), true
@@ -182,6 +182,9 @@ func callDesign(args json.RawMessage) (string, bool) {
 		result.Issues = append(result.Issues, isotopo.UnknownKeyIssues([]byte(parsed.DSL))...)
 	}
 	if tx != nil {
+		if e := delivery.CheckSavedWidth(options, result); e != nil {
+			return e.Error(), true
+		}
 		tx.Review = delivery.Review{Title: edit.Title, Summary: edit.Summary}
 		rev, err := tx.Commit(context.Background(), doc, result, parsed.Format, []byte(parsed.DSL), edit.Expected)
 		if err != nil {

@@ -1205,6 +1205,30 @@
         "svg": "docs/assets/reading/orders-plan.svg",
         "png": []
       }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/telemetry.isotopo.json",
+      "svg": "docs/assets/reading/telemetry.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/reading/telemetry-plan.svg",
+        "png": []
+      }
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/reading/telemetry-zh.isotopo.json",
+      "svg": "docs/assets/reading/telemetry-zh.svg",
+      "png": [
+        "docs/assets/reading/telemetry-zh.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/reading/telemetry-zh-plan.svg",
+        "png": [
+          "docs/assets/reading/telemetry-zh-plan.png"
+        ]
+      }
     }
   ],
   "excluded": {

@@ -2251,5 +2251,15 @@
     "source": "docs/assets/reading/orders.isotopo.json",
     "before": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2],
     "max_bends": [0, 2, 2, 2, 2, 1, 0, 2, 0, 1, 0, 2]
+  },
+  {
+    "source": "docs/assets/reading/telemetry.isotopo.json",
+    "before": [0, 1, 0, 1, 0, 0, 2, 0, 2],
+    "max_bends": [0, 1, 0, 1, 0, 0, 2, 0, 2]
+  },
+  {
+    "source": "docs/assets/reading/telemetry-zh.isotopo.json",
+    "before": [0, 0, 1, 0, 0, 2, 2, 1, 0],
+    "max_bends": [0, 0, 1, 0, 0, 2, 2, 1, 0]
   }
 ]

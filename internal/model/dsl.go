@@ -600,6 +600,7 @@ type Canvas struct {
 	routePreferences    map[string]RoutePreference
 	routingDisplayWidth float64
 	readingGrid         bool
+	automaticPorts      bool
 	readingPlan         bool
 
 	Background string  `yaml:"background,omitempty" json:"background,omitempty"`

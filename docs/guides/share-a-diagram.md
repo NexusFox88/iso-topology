@@ -25,7 +25,27 @@ The command prints the path to the checked project. Open **read.html** beside it
 2. Switch to **Plan**. The same arrow stays selected. Choose **results** and follow it back to Coding Agent.
 3. Return to **Overview**. On a phone, pick a connection from the list below the diagram to read it at a larger scale.
 
-Send the whole revision folder, including both SVGs. The reader uses the files next to it. A teammate who wants to make changes can open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
+Use the **1×** button to cycle between 1×, 1.5× and 2×. With focus on the diagram, use **←** and **→** to follow the selected line. Press **Esc** to return to the overview. Reloading the page restores the view, connection, step and zoom from the URL.
+
+Send the whole revision folder so the reader can load both SVGs. To make a change, open `project.isotopo.json` in [Studio](/guides/preserve-diagram-layout).
+
+## Where do the two lines cross?
+
+[Open the isometric diagram](/assets/reading/telemetry.svg) and follow the blue line from **Payments** to **Monitor**. It crosses the green line from **Orders** to **Metrics**. The gap in the green line marks an overpass. Each service sends its own signal directly to its destination.
+
+![The Payments line passes over the Orders line. The two routes have separate endpoints.](/assets/reading/telemetry.svg)
+
+[Editable project](/assets/reading/telemetry.isotopo.json) · [Plan view](/assets/reading/telemetry-plan.svg)
+
+Save the project as `telemetry.isotopo.json` and run this command beside it.
+
+```sh
+isotopo design --deliver telemetry.isotopo.json signals
+```
+
+Open `read.html` in the new revision. Select **Payments → Monitor** and switch to **Plan**. The line may bend differently. Its endpoints stay the same. In `report.json`, `route-bridge` identifies a marked crossing. Check any `route-crossing` separately.
+
+Try removing only **Payments → Monitor** in a copy of the project. You should still see **Orders → Metrics** and eight connections in total.
 
 ## Edit a copy in Studio
 
@@ -35,7 +55,7 @@ isotopo serve agent.isotopo.json
 
 Rename Terminal to **Test runner** and save. Check that both arrows kept their direction. Open the filename menu and choose **Check and export revision**. Studio writes the result to a sibling folder ending in `.exports`.
 
-For your own YAML, start with `isotopo design --readable architecture.yaml preview`. Add `--width 960` for a README or `--width 1600` for a wide slide. If the check flags a small label, use the width your audience will actually see. Split a dense diagram into smaller views when the page is narrow.
+Start a new diagram with `isotopo design architecture.yaml preview`. Use `--width 960` for a README or `--width 1600` for a wide slide. Check the result at the width readers will see. [Choosing a layout](/guides/scene-design) covers saved positions and manual routes.
 
 ## Review an order event
 
@@ -77,4 +97,4 @@ For an automated handoff, point your script at `handoff/current.json`. Its `revi
 
 ### Projects with Chinese labels
 
-[Orders](/assets/reading/orders-zh.isotopo.json) · [Knowledge base](/assets/reading/knowledge-base-zh.isotopo.json) · [Answer review](/assets/reading/answer-review-zh.isotopo.json)
+[Orders](/assets/reading/orders-zh.isotopo.json) · [Knowledge base](/assets/reading/knowledge-base-zh.isotopo.json) · [Answer review](/assets/reading/answer-review-zh.isotopo.json) · [Service monitoring](/assets/reading/telemetry-zh.isotopo.json)

@@ -81,6 +81,8 @@ inkscape out/topology.svg --export-type=pdf --export-filename=out/topology.pdf
 
 <span id="readme-ci" />
 
+如果评审人需要沿着交叉的线路核对起点和终点，可以随图附上[支持两种视图的离线读图页](/zh/guides/share-a-diagram)。
+
 ## 持续检查 README
 
 可参考[实际 CI 示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example)。固定渲染器版本，在提交里同时审查图源和新图。需要追查差异时，先看[输出文件](/zh/reference/output-layout)，再做[质量检查](/zh/guides/quality)。

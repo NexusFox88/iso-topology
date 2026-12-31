@@ -11,8 +11,9 @@ without a concrete incompatibility.
 For a terminal, check `isotopo --version`, then `isotopo doctor`. Record the
 actual version in evaluation evidence. `doctor` checks the local runtime and
 MCP initialization; it does not prove a coding agent completed a drawing task.
-Use `isotopo capabilities --section quickstart` for a complete valid source
-example before authoring (available since 0.23.8). The default full report is a
+For additional syntax help use `isotopo capabilities --section quickstart`
+(available since 0.23.8). Prefer `automatic_yaml` when present. The original
+`example_yaml` demonstrates explicit geometry. The default full report is a
 large vocabulary catalog, not a source schema. On older engines that lack this
 section, use the official MCP quickstart or upgrade when needed; do not guess
 the document structure from an icon inventory. Use command help for the installed contract; do not
@@ -122,3 +123,11 @@ resvg --width 960 diagrams/architecture/topology.svg diagrams/architecture/revie
 Do not make a rasterizer, browser, full source checkout, style-library checkout,
 or external icon-search package a prerequisite for an SVG. Prefer built-in icons;
 if none fit, use a verified semantic icon or a label without an icon.
+
+### Headless clients
+
+If the client skips skill discovery in an isolated session, use the installed
+`draw-iso-diagram/SKILL.md` as the system prompt file. Claude Code supports
+`--bare --system-prompt-file /path/to/draw-iso-diagram/SKILL.md`. Run from
+the project directory with the local CLI on PATH. Allow workspace file tools
+and the CLI commands listed in the skill. Keep the normal permission checks.

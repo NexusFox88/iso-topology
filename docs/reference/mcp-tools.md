@@ -16,7 +16,7 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `offset` | `integer` | No | Number of records to skip · ≥ `0` |
 | `provider` | `string` | No | Service namespace |
 | `query` | `string` | No | Search by name, abbreviation or alias |
-| `section` | `string` | No | Capability subset · `quickstart`, `full`, `services`, `official`, `templates`, `motion` |
+| `section` | `string` | No | Capability subset · `quickstart`, `full`, `services`, `official`, `templates`, `motion`, `icons`, `themes`, `shapes` |
 | `template` | `string` | No | Template name, omit to list |
 
 ## iso_design
@@ -45,7 +45,7 @@ These rows come from `tools/list`. A nested requirement applies inside its paren
 | `previous.positions.*.x` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.y` | `number` | Yes | Position along this world axis |
 | `previous.positions.*.z` | `number` | Yes | Position along this world axis |
-| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2` |
+| `previous.presentation` | `string` | No | Label layout · `compact`, `whole-words`, `reading-v1`, `reading-v2`, `reading-v3` |
 | `previous.purpose` | `string` | No | Audience and layout defaults · `overview`, `explanation`, `deployment` |
 | `previous.version` | `integer` | Yes | Layout state version · `1` |
 | `purpose` | `string` | No | Target reading context · `overview`, `explanation`, `deployment` |

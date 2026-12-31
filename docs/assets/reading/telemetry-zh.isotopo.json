@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "theme: {use: clean-light}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: orders, shape: rectangle, label: 订单服务, icon: iso://glyph/doc/F7FCFF}\n      - {id: payments, shape: rectangle, label: 支付服务, icon: iso://glyph/shield/F7FCFF}\n      - {id: catalog, shape: rectangle, label: 商品服务, icon: iso://glyph/layers/F7FCFF}\n      - {id: metrics, shape: cylinder, label: 指标库, icon: iso://glyph/chart/0C3A47}\n      - {id: monitor, shape: rectangle, label: 监控, icon: iso://glyph/graph/F7FCFF}\n      - {id: logs, shape: cylinder, label: 日志库, icon: iso://glyph/database/0C3A47}\n    connectors:\n      - {from: orders, to: metrics, arrow: triangle}\n      - {from: orders, to: monitor, arrow: triangle}\n      - {from: orders, to: logs, arrow: triangle, stroke: {color: \"#974000\"}}\n      - {from: payments, to: metrics, arrow: triangle}\n      - {from: payments, to: monitor, arrow: triangle}\n      - {from: payments, to: logs, arrow: triangle, stroke: {color: \"#974000\"}}\n      - {from: catalog, to: metrics, arrow: triangle}\n      - {from: catalog, to: monitor, arrow: triangle}\n      - {from: catalog, to: logs, arrow: triangle, stroke: {color: \"#974000\"}}\n",
+  "layout_state": {
+    "routes": {
+      "199c3656284d879c0164435919c4ed85ecbe6310dccd687d4f67a4592ea13b9f-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "catalog",
+        "to": "monitor",
+        "projection": "iso",
+        "source_anchor": "catalog",
+        "target_anchor": "monitor",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            124,
+            818,
+            0
+          ],
+          [
+            124,
+            199,
+            0
+          ],
+          [
+            456,
+            199,
+            0
+          ]
+        ]
+      },
+      "35fcd1fbef864e4a1855f0e47e1b96633d99bdc161281b1f641ac7638db5ebd3-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "payments",
+        "to": "monitor",
+        "projection": "iso",
+        "source_anchor": "payments",
+        "target_anchor": "monitor",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            818,
+            154,
+            0
+          ],
+          [
+            531,
+            154,
+            0
+          ]
+        ]
+      },
+      "3e5425fed55d801ee30a114d4da8cd17208668e31e30aaf2882a0e7c0d37d4d3-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "payments",
+        "to": "logs",
+        "projection": "iso",
+        "source_anchor": "payments",
+        "target_anchor": "logs",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            818,
+            124,
+            0
+          ],
+          [
+            949,
+            124,
+            0
+          ],
+          [
+            949,
+            782,
+            0
+          ],
+          [
+            812,
+            782,
+            0
+          ]
+        ]
+      },
+      "828b107f774171af7cf8950faf73b8aadd932f9743898ffe2ccb020928ae1cb8-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "orders",
+        "to": "monitor",
+        "projection": "iso",
+        "source_anchor": "orders",
+        "target_anchor": "monitor",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            456,
+            0
+          ],
+          [
+            486,
+            124,
+            0
+          ]
+        ]
+      },
+      "b63a36252c7028220bc0a7364b41a9d5311684e407080298f723354cf65ebefb-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "orders",
+        "to": "logs",
+        "projection": "iso",
+        "source_anchor": "orders",
+        "target_anchor": "logs",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            456,
+            486,
+            0
+          ],
+          [
+            456,
+            767,
+            0
+          ],
+          [
+            782,
+            767,
+            0
+          ]
+        ]
+      },
+      "b9f5bf90abbedc912932830348d77e5de8d4202143a1a844113f9b195ecfb7b5-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "catalog",
+        "to": "logs",
+        "projection": "iso",
+        "source_anchor": "catalog",
+        "target_anchor": "logs",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            154,
+            845,
+            0
+          ],
+          [
+            812,
+            845,
+            0
+          ]
+        ]
+      },
+      "e77fd23f262335de8c4fcdf2acb33a75f097f95f21a9a8da41130e7086f4a835-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "orders",
+        "to": "metrics",
+        "projection": "iso",
+        "source_anchor": "orders",
+        "target_anchor": "metrics",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            486,
+            483,
+            0
+          ],
+          [
+            812,
+            483,
+            0
+          ]
+        ]
+      },
+      "e80c2a97607eec31f73f5a76eb311d699e9628cbb5c80929393600e7d752455c-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "payments",
+        "to": "metrics",
+        "projection": "iso",
+        "source_anchor": "payments",
+        "target_anchor": "metrics",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            845,
+            154,
+            0
+          ],
+          [
+            845,
+            480,
+            0
+          ]
+        ]
+      },
+      "eba5913788fd8dd0a5722965a08b592a4e8de1082ff1fadfc9ba227e398384c6-0": {
+        "scene_hash": "reading-plane-v1",
+        "from": "catalog",
+        "to": "metrics",
+        "projection": "iso",
+        "source_anchor": "catalog",
+        "target_anchor": "metrics",
+        "source_origin": [
+          0,
+          0,
+          0
+        ],
+        "target_origin": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          [
+            154,
+            818,
+            0
+          ],
+          [
+            667,
+            818,
+            0
+          ],
+          [
+            667,
+            571,
+            0
+          ],
+          [
+            812,
+            571,
+            0
+          ]
+        ]
+      }
+    },
+    "presentation": "reading-v3",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "catalog": {
+        "x": 71,
+        "y": 752,
+        "z": 0,
+        "w": 190,
+        "d": 156,
+        "h": 24
+      },
+      "logs": {
+        "x": 715,
+        "y": 715,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "metrics": {
+        "x": 715,
+        "y": 383,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 36
+      },
+      "monitor": {
+        "x": 403,
+        "y": 88,
+        "z": 0,
+        "w": 190,
+        "d": 156,
+        "h": 24
+      },
+      "orders": {
+        "x": 403,
+        "y": 420,
+        "z": 0,
+        "w": 190,
+        "d": 156,
+        "h": 24
+      },
+      "payments": {
+        "x": 735,
+        "y": 88,
+        "z": 0,
+        "w": 190,
+        "d": 156,
+        "h": 24
+      }
+    }
+  }
+}
