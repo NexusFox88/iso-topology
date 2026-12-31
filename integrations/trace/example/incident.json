@@ -1,0 +1,199 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "gateway"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000001",
+              "kind": 2,
+              "name": "request",
+              "startTimeUnixNano": "1798675200000000000",
+              "endTimeUnixNano": "1798675200350000000"
+            },
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000002",
+              "kind": 3,
+              "name": "request",
+              "startTimeUnixNano": "1798675200012000000",
+              "endTimeUnixNano": "1798675200319000000",
+              "parentSpanId": "0000000000000001"
+            },
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000005",
+              "kind": 3,
+              "name": "request",
+              "startTimeUnixNano": "1798675200018000000",
+              "endTimeUnixNano": "1798675200083000000",
+              "parentSpanId": "0000000000000001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "cart"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000003",
+              "kind": 2,
+              "name": "request",
+              "startTimeUnixNano": "1798675200014000000",
+              "endTimeUnixNano": "1798675200314000000",
+              "parentSpanId": "0000000000000002"
+            },
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000004",
+              "kind": 3,
+              "name": "request",
+              "startTimeUnixNano": "1798675200029000000",
+              "endTimeUnixNano": "1798675200304000000",
+              "parentSpanId": "0000000000000003",
+              "status": {
+                "code": 2,
+                "message": "deadline exceeded"
+              }
+            },
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000009",
+              "kind": 3,
+              "name": "request",
+              "startTimeUnixNano": "1798675200050000000",
+              "endTimeUnixNano": "1798675200097000000",
+              "parentSpanId": "0000000000000003",
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "payment"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000006",
+              "kind": 2,
+              "name": "request",
+              "startTimeUnixNano": "1798675200034000000",
+              "endTimeUnixNano": "1798675200304000000",
+              "parentSpanId": "0000000000000004",
+              "status": {
+                "code": 2,
+                "message": "timeout"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fulfill"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000007",
+              "kind": 2,
+              "name": "request",
+              "startTimeUnixNano": "1798675200022000000",
+              "endTimeUnixNano": "1798675200065000000",
+              "parentSpanId": "0000000000000005"
+            },
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "0000000000000008",
+              "kind": 3,
+              "name": "request",
+              "startTimeUnixNano": "1798675200031000000",
+              "endTimeUnixNano": "1798675200055000000",
+              "parentSpanId": "0000000000000007"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inventory"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "82828282828282828282828282828282",
+              "spanId": "000000000000000a",
+              "kind": 2,
+              "name": "request",
+              "startTimeUnixNano": "1798675200035000000",
+              "endTimeUnixNano": "1798675200053000000",
+              "parentSpanId": "0000000000000008"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

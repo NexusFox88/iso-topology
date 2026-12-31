@@ -10,6 +10,9 @@ Take the [office network](../docs/assets/office-network/office-network.isotopo.j
 
 | I want to… | Start here | Where edits go |
 | --- | --- | --- |
+| Trace an injection back to a REST resource | [Quarkus Dev UI](quarkus/) | Inspect CDI metadata in dev mode and save a local project. |
+| Animate arrows on a whiteboard | [Excalidraw](excalidraw/) | The original board stays untouched. Save a separate SVG replay. |
+| Send a failed request to a teammate | [Jaeger and OpenTelemetry](trace/) | Share an offline report with service aliases and source references. |
 | Follow one connection on a phone | [Offline diagram studies](design/) | Expand any route. Download the original project for Studio. |
 | Present a revision | [Offline handoff](export/) | Editable source, vector artwork, native shapes, slides, video and PDFs. |
 | Compare two snapshots in a notebook | [Jupyter](notebook/) | Saves a separate copy. Static PNGs travel with the notebook. |

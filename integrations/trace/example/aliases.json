@@ -1,0 +1,8 @@
+{
+  "gateway": "Gateway",
+  "cart": "Cart",
+  "payment": "Payment",
+  "fulfill": "Fulfillment",
+  "inventory": "Inventory",
+  "cache": "Cache"
+}
