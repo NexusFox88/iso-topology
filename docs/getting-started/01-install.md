@@ -6,7 +6,7 @@ description: "Install the CLI, build from source, or add the Go library to your 
 To draw in your editor, [install the VS Code extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [make your first connection](/integrations/vscode), or [open a project in Cursor](/integrations/cursor). The extension includes its renderer. The steps below set up terminal and agent workflows.
 
 {/* distribution:start */}
-## Install the stable release — v0.33.0
+## Install the stable release — v0.33.1
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -79,7 +79,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.33.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.33.0).
+[Download v0.33.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.33.1).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}

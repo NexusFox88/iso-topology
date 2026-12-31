@@ -234,7 +234,7 @@ Cloudflare receives the connection IP and forwards only [allowlisted operations]
 
 - `isotopo telemetry disable` removes the local ID. `isotopo telemetry reset` rotates it if enabled. Neither deletes past events.
 - Set `ISOTOPO_TELEMETRY=0`, `DO_NOT_TRACK=1`, `DNT=1` or `CI=true` to suppress reporting for a process. Environment variables alone cannot opt you in.
-- Delivery is best effort. Failed events are dropped without retries or disk queues.
+- The CLI hands one event to a short-lived copy of itself through a private pipe. It exits after delivery or within 12 seconds. A transient failure can trigger one retry with the same random event UUID. There is no resident service or queue on disk.
 
 ## Build with us
 

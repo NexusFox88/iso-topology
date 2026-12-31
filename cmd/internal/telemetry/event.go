@@ -3,8 +3,10 @@ package telemetry
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
 	_ "embed"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"regexp"
 	"runtime"
@@ -50,31 +52,68 @@ func payload(id, surface, operation, result, version string) []byte {
 	return b
 }
 
-// No retries, persistent queue, redirects or default HTTP client hooks.
+// One random UUID per event, never derived from a project or installation.
+func eventUUID() string {
+	var u [16]byte
+	rand.Read(u[:])
+	u[6] = (u[6] & 0x0f) | 0x40
+	u[8] = (u[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%x-%x-%x-%x-%x", u[:4], u[4:6], u[6:8], u[8:10], u[10:])
+}
+
+const deliveryBudget = 12 * time.Second
+
 var client = &http.Client{
 	Transport:     &http.Transport{Proxy: http.ProxyFromEnvironment, DisableCompression: true},
 	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 }
 
 func send(id string, b []byte, budget time.Duration) {
-	if len(b) == 0 || id != consent() {
+	if len(b) == 0 {
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), budget)
 	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(b))
-	if err != nil {
-		return
-	}
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "isotopo")
-	if resp, err := client.Do(req); err == nil {
-		resp.Body.Close()
+	uuid := eventUUID()
+	for attempt := 0; attempt < 2; attempt++ {
+		if attempt != 0 {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(250 * time.Millisecond):
+			}
+		}
+		if ctx.Err() != nil || id != consent() {
+			return
+		}
+		try, stop := context.WithTimeout(ctx, 5500*time.Millisecond)
+		req, err := http.NewRequestWithContext(try, http.MethodPost, endpoint, bytes.NewReader(b))
+		if err != nil {
+			stop()
+			return
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("User-Agent", "isotopo")
+		req.Header.Set("X-Isotopo-Event", uuid)
+		resp, err := client.Do(req)
+		if err == nil {
+			resp.Body.Close()
+			stop()
+			// Never retry a policy rejection or a rate limit.
+			if resp.StatusCode < 500 {
+				return
+			}
+		} else {
+			stop()
+		}
 	}
 }
 
-// CLI waits only for a short delivery attempt. Commands never depend on it.
 func CLI(op, version string, code int, failed bool) {
+	submit(op, version, code, failed, launch)
+}
+
+func submit(op, version string, code int, failed bool, dispatch func([]byte)) {
 	id := consent()
 	if id == "" {
 		return
@@ -85,7 +124,9 @@ func CLI(op, version string, code int, failed bool) {
 	} else if code != 0 {
 		result = "findings"
 	}
-	send(id, payload(id, "cli", op, result, version), 900*time.Millisecond)
+	if b := payload(id, "cli", op, result, version); len(b) > 0 {
+		dispatch(b)
+	}
 }
 
 // Bound background work in long-running servers. No project data is kept.
@@ -102,7 +143,7 @@ func Record(surface, operation, result, version string) {
 	}
 	select {
 	case slots <- struct{}{}:
-		go func() { defer func() { <-slots }(); send(id, b, 3*time.Second) }()
+		go func() { defer func() { <-slots }(); send(id, b, deliveryBudget) }()
 	default:
 	}
 }

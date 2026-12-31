@@ -7,8 +7,12 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
+	"time"
 )
 
 type transport func(*http.Request) (*http.Response, error)
@@ -93,15 +97,22 @@ func TestBoundary(t *testing.T) {
 	received := make(chan *http.Request, 5)
 	client.Transport = transport(func(r *http.Request) (*http.Response, error) {
 		received <- r
-		return nil, errors.New("offline")
+		return &http.Response{StatusCode: 202, Body: http.NoBody}, nil
 	})
 	CLI("render", "private", 0, false)
 	if err := Command([]string{"enable"}, "dev", io.Discard); err != nil {
 		t.Fatal(err)
 	}
 	id := consent()
-	CLI("customer-path", "dev", 0, false)
-	CLI("render", "1.2.3+private", 1, true)
+	var packet []byte
+	dispatch := func(b []byte) { packet = b }
+	submit("customer-path", "dev", 0, false, dispatch)
+	if packet != nil {
+		t.Fatal("unknown operation launched helper")
+	}
+	submit("render", "1.2.3+private", 1, true, dispatch)
+	Deliver(bytes.NewReader(append(packet, ' ')), "dev")
+	Deliver(bytes.NewReader(packet), "1.2.3+private")
 	if len(received) != 1 {
 		t.Fatalf("unexpected requests: %d", len(received))
 	}
@@ -128,7 +139,7 @@ func TestBoundary(t *testing.T) {
 	if err := Command([]string{"disable"}, "dev", io.Discard); err != nil {
 		t.Fatal(err)
 	}
-	send(id, b, 1)
+	send(id, b, deliveryBudget)
 	CLI("validate", "dev", 0, false)
 	if len(received) > 0 {
 		t.Fatal("sent after opt-out")
@@ -149,7 +160,7 @@ func TestServerUsesCurrentConsent(t *testing.T) {
 	client.Transport = transport(func(r *http.Request) (*http.Response, error) {
 		body, _ := io.ReadAll(r.Body)
 		events <- string(body)
-		return nil, errors.New("discarded")
+		return &http.Response{StatusCode: 202, Body: http.NoBody}, nil
 	})
 	record := func(surface, operation string) {
 		t.Helper()
@@ -176,4 +187,74 @@ func TestServerUsesCurrentConsent(t *testing.T) {
 	if len(events) != 2 || !strings.Contains(<-events, `"operation":"views"`) || !strings.Contains(<-events, `"operation":"save"`) {
 		t.Fatal("long-lived clients must recheck consent and filter tool names")
 	}
+}
+
+func TestTransientDelivery(t *testing.T) {
+	isolate(t)
+	old := client.Transport
+	defer func() { client.Transport = old }()
+	for _, tc := range []struct {
+		name     string
+		status   int
+		attempts int
+		disable  bool
+	}{
+		{"transport", 0, 2, false}, {"retry", 502, 2, false}, {"busy", 429, 1, false}, {"rejected", 400, 1, false}, {"reset", 503, 1, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := Command([]string{"enable"}, "dev", io.Discard); err != nil {
+				t.Fatal(err)
+			}
+			var ids []string
+			client.Transport = transport(func(r *http.Request) (*http.Response, error) {
+				ids = append(ids, r.Header.Get("X-Isotopo-Event"))
+				if tc.disable {
+					if err := Command([]string{"reset"}, "dev", io.Discard); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if tc.status == 0 {
+					return nil, errors.New("offline")
+				}
+				return &http.Response{StatusCode: tc.status, Body: http.NoBody}, nil
+			})
+			Deliver(bytes.NewReader(payload(consent(), "cli", "validate", "findings", "dev")), "dev")
+			if len(ids) != tc.attempts || ids[0] != ids[len(ids)-1] || !regexp.MustCompile("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$").MatchString(ids[0]) {
+				t.Fatal(ids)
+			}
+		})
+	}
+}
+
+// Exercise the same pipe and executable boundary without making an external request.
+func TestOneShot(t *testing.T) {
+	if name := os.Getenv("ISOTOPO_TEST_RECEIPT"); name != "" {
+		client.Transport = transport(func(r *http.Request) (*http.Response, error) {
+			body, _ := io.ReadAll(r.Body)
+			if err := os.WriteFile(name, body, 0600); err != nil {
+				t.Fatal(err)
+			}
+			return &http.Response{StatusCode: 202, Body: http.NoBody}, nil
+		})
+		Deliver(os.Stdin, "dev")
+		return
+	}
+	isolate(t)
+	if err := Command([]string{"enable"}, "dev", io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "receipt")
+	cmd := exec.Command(os.Args[0], "-test.run=^TestOneShot$")
+	cmd.Env = append(os.Environ(), "ISOTOPO_TEST_RECEIPT="+path)
+	b := payload(consent(), "cli", "render", "ok", "dev")
+	if err := start(cmd, b); err != nil {
+		t.Fatal(err)
+	}
+	for until := time.Now().Add(10 * time.Second); time.Now().Before(until); {
+		if got, err := os.ReadFile(path); err == nil && bytes.Equal(got, b) {
+			return
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	t.Fatal("child did not receive the event")
 }

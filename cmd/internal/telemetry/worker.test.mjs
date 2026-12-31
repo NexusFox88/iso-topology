@@ -42,3 +42,70 @@ test('rebuilds the capture envelope, drops client headers and suppresses profile
     ...fields, distinct_id:'isotopo-'+id, $process_person_profile:false, $geoip_disable:true, $ip:'0.0.0.0'
   }})
 })
+
+test('tracks only finite outcomes, checks upstream acknowledgements and retains the retry UUID', async t => {
+  const counts = []
+  const metrics = {
+    idFromName: name => name,
+    get: () => ({fetch: async (_, init) => {counts.push(JSON.parse(init.body));return new Response(null)}})
+  }
+  const bindings = {...env, COUNTERS:metrics}
+  const event = {...sample,id:'0'.repeat(31)+'1'}
+  const uuid='64a8778c-9c07-48b9-9491-1143ee74f2cf'
+  const post=t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:502}))
+  assert.equal((await send(event,{'X-Isotopo-Event':'user@example.org'},bindings)).status,400)
+  assert.equal((await send(event,{'X-Isotopo-Event':uuid},bindings)).status,502)
+  assert.equal(JSON.parse(post.mock.calls[0].arguments[1].body).uuid,uuid)
+  post.mock.mockImplementation(async()=>{throw new Error('private upstream error')})
+  assert.equal((await send(sample,{},bindings)).status,502)
+  post.mock.mockImplementation(async()=>new Response(null,{status:200}))
+  assert.equal((await send(event,{},bindings)).status,202)
+  assert.equal((await send(event,{}, {...bindings,LIMIT:{limit:()=>({success:false})}})).status,429)
+  assert.equal((await send(sample,{}, {...bindings,POSTHOG_PROJECT_TOKEN:''})).status,503)
+  assert.equal((await send(sample,{DNT:'1'},bindings)).status,403)
+  assert.deepEqual(counts,[
+    ['unclassified','rejected'], ['probe','upstream_failed'], ['usage','upstream_failed'],
+    ['probe','forwarded'], ['probe','limited'], ['usage','unavailable']
+  ])
+  assert.equal((await worker.fetch(new Request('https://example.org/health'), bindings,{})).status,404)
+})
+
+test('counter buckets roll over after 24 hours and keep no identifiers',async t=>{
+  const {DatabaseSync}=await import('node:sqlite')
+  const {RelayCounters}=await import('./worker.mjs')
+  const db=new DatabaseSync(':memory:')
+  t.after(()=>db.close())
+  const obj=new RelayCounters({storage:{sql:{exec:(sql,...args)=>db.prepare(sql).all(...args)}}})
+  const read=async()=> (await obj.fetch(new Request('https://counter/'))).json()
+  const write=async outcome=>obj.fetch(new Request('https://counter/',{method:'POST',body:JSON.stringify(['usage',outcome])}))
+  await write('forwarded')
+  await write('forwarded')
+  await write('upstream_failed')
+  await write('limited')
+  assert.equal((await write('private text')).status,400)
+  const first=await read()
+  assert.equal(first.totals.usage.received,4)
+  assert.equal(first.totals.usage.accepted,3)
+  assert.equal(first.totals.usage.forwarded,2)
+  t.mock.method(Date,'now',()=> (first.utcHour+24)*3600000)
+  assert.equal((await read()).hourly.length,0)
+  await write('forwarded')
+  assert.equal((await read()).totals.usage.received,1)
+})
+
+test('health is private, fails closed and cannot be authorized by URL', async t => {
+  const {timingSafeEqual} = await import('node:crypto')
+  // Node exposes this operation on node:crypto, Workers on SubtleCrypto.
+  Object.defineProperty(crypto.subtle,'timingSafeEqual',{configurable:true,value:timingSafeEqual})
+  t.after(()=>{delete crypto.subtle.timingSafeEqual})
+  const bindings = {HEALTH_KEY:'example',COUNTERS:{
+    idFromName:()=>1,get:()=>({fetch:()=>new Response('ok')})
+  }}
+  const get=(authorization, env=bindings, suffix='')=>worker.fetch(
+    new Request('https://example.org/health'+suffix,{headers:{authorization}}),env,{})
+  assert.equal((await get('Bearer example')).status,200)
+  assert.equal((await get('Bearer invalid')).status,404)
+  assert.equal((await get('Bearer example',{})).status,404)
+  assert.equal((await get('Bearer example',bindings,'?key=example')).status,404)
+  assert.equal((await get('Bearer example',{HEALTH_KEY:'example'})).status,503)
+})

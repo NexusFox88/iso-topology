@@ -33,6 +33,9 @@ func main() {
 	}
 	switch os.Args[1] {
 	case "telemetry":
+		if telemetry.RunChild(os.Args[2:], versionString()) {
+			return
+		}
 		if err := telemetry.Command(os.Args[2:], versionString(), os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(2)
