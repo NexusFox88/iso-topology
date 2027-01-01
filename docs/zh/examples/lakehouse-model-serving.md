@@ -34,4 +34,4 @@ isotopo validate lakehouse-serving.yaml
 isotopo serve lakehouse-serving.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/lakehouse-model-serving)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)

@@ -4,7 +4,7 @@ sidebarTitle: "增加队列，继续修改"
 description: "从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/edit-architecture-diagrams-with-ai" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 图已经在 Git 里了？[试着只换一根网线](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office)。切换平面图与等距图，再用[换线工单](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json)核对前后两份工程。
 

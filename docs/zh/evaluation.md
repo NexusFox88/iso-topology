@@ -24,7 +24,7 @@ python3 check.py queue ../mine/queue.isotopo.json
 
 ## 重放原版练习
 
-[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
+[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py)
 
 ![左图中 API 直接把任务交给 Worker，右图中任务经过 Queue。五个原有节点位置不变。](/assets/articles/queue-edit/comparison.svg)
 

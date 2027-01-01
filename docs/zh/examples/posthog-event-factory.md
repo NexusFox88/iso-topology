@@ -31,5 +31,3 @@ isotopo serve posthog-event-factory.yaml
 ## 用一条事件核对漏斗
 
 选取一个可识别的事件，检查客户端触发、摄取、存储和报表查询使用的事件名与身份。重复投递一次相同的标识，观察计数是否改变。将采集时间与处理时间分别记录，避免把延迟到达的事件当成当天新增行为。
-
-[English](/examples/posthog-event-factory)

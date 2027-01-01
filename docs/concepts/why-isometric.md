@@ -4,7 +4,7 @@ sidebarTitle: "Why isometric?"
 description: "Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review."
 ---
 
-If Availability Zone A goes offline, which Pricing service can Checkout B still call? [中文](/zh/concepts/why-isometric)
+If Availability Zone A goes offline, which Pricing service can Checkout B still call?
 
 Download [the AWS source file](/assets/cases/aws-failure-domains.json). Run both commands in the same folder and open each output directory’s `topology.svg`. When a dependency changes, edit this one file and rerun both commands.
 

@@ -4,7 +4,7 @@ sidebarTitle: "在 CI 中检查架构图"
 description: "用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/verify-architecture-diagram-changes" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 评审一张读写分流图时，同事说只把报表查询切到了副本。图里还是四个节点、三条连线。放大看才发现，订单写入也跟着去了副本。
 

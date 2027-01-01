@@ -40,11 +40,12 @@ class SiteParity(unittest.TestCase):
 
     def test_language_links(self):
         pages = {"guides/a", "zh/guides/a", "agent/MCP", "zh/agent/MCP"}
-        site.check_links("zh/guides/a", "guides/a", "[English](/guides/a)", pages)
+        for link in ('[English](/guides/a)', '<a href="/guides/a" hrefLang="en">English</a>'):
+            with self.assertRaisesRegex(ValueError, "language switching"):
+                site.check_links("zh/guides/a", "guides/a", link, pages)
+        site.check_links("zh/guides/a", "guides/a", '<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/a" />', pages)
         with self.assertRaisesRegex(ValueError, "leaves this language"):
             site.check_links("zh/guides/a", "guides/a", "[MCP](../../agent/MCP.md)", pages)
-        with self.assertRaisesRegex(ValueError, "missing edition"):
-            site.check_links("zh/guides/a", "guides/a", 'mode: "custom"', pages)
 
     def test_review(self):
         with tempfile.TemporaryDirectory() as temp:

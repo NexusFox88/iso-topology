@@ -215,7 +215,6 @@ isotopo studio out/project.isotopo.json
 
 查看[完整请求参数、工程模式与版本冲突处理](/zh/reference/http)。
 
-[English](/guides/studio)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />

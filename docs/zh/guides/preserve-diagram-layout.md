@@ -89,5 +89,3 @@ isotopo review "$rescue/before.isotopo.json" diagrams/service.isotopo.json
 ## 可下载的对照文件
 
 [练习压缩包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip) · [基线图纸](/assets/readme-starter.svg)
-
-[English](/guides/preserve-diagram-layout)

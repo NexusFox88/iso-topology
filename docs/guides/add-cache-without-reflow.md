@@ -6,7 +6,7 @@ description: "Catch a missing Kubernetes Service, ask an agent to add one cache 
 
 The deployment now includes Redis. The architecture drawing still shows the orders API with no cache. The team has spent time arranging the diagram, so the change request allows one new node and one new connection.
 
-[Download the before and after projects, inputs and replay](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [View the files on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [中文](/zh/guides/add-cache-without-reflow)
+[Download the before and after projects, inputs and replay](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [View the files on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)
 
 ![The new Redis cache takes the open space next to API. The existing services keep their positions.](/assets/handoffs/cache.png)
 

@@ -37,4 +37,4 @@ isotopo render data-pipeline.yaml ./out-pipeline
 isotopo serve data-pipeline.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/data-pipeline)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)

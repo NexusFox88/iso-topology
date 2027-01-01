@@ -35,5 +35,3 @@ isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
 ## 用一次回答核对两条路径
 
 打开[完整图源](/assets/cases/rag-glass.json)，从文档向索引追踪切分、向量化与写入，再从问题向模型追踪召回与回答。把同一个片段的版本记录在检索返回与模型输入里，检查中间有没有过滤或截断。[用四个对照样本排查](/zh/examples/google-cloud-rag-evaluation)。
-
-[English](/examples/rag-pipeline)

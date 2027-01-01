@@ -71,18 +71,12 @@
     if (content.querySelector('[data-home-path]')) return;
     if (searchable.test(path) && !content.querySelector('tbody tr')) return;
     const zh = path !== url;
-    const post = content.querySelector('.iso-post-meta');
-    const bar = document.createElement('div');
-    bar.className = 'iso-reference not-prose';
-    const alternate = document.createElement('a');
-    // These two long-lived integration URLs predate the paired navigation.
-    alternate.href = url === '/agent/clients' ? '/zh/guides/agent-clients'
-      : url === '/zh/guides/agent-clients' ? '/agent/clients'
-      : zh ? path : '/zh' + path;
-    alternate.hreflang = alternate.lang = zh ? 'en' : 'zh';
-    alternate.textContent = zh ? 'Read in English' : '阅读中文版';
-    bar.append(alternate);
-    if (searchable.test(path)) addFilter(bar, content, zh, path);
+    if (searchable.test(path)) {
+      const bar = document.createElement('div');
+      bar.className = 'iso-reference not-prose';
+      addFilter(bar, content, zh, path);
+      content.prepend(bar);
+    }
     for (const table of content.querySelectorAll('table')) {
       const labels = Array.from(table.querySelectorAll('thead th'), cell => cell.textContent.trim());
       table.dataset.columns = labels.length;
@@ -91,7 +85,6 @@
       }
     }
     content.dataset.edition = url;
-    if (!post) content.prepend(bar);
   }
 
   // Mintlify can swap only the article on client navigation.

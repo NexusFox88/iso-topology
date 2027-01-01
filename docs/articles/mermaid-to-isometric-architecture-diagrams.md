@@ -11,7 +11,7 @@ canonical: "https://iso-topology.beauty/articles/mermaid-to-isometric-architectu
 "og:image:height": "1240"
 ---
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 You have a Mermaid diagram that explains the system. Now you need a version for a README, a design review or a presentation, with more deliberate composition and visual hierarchy.
 

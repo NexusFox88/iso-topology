@@ -4,7 +4,7 @@ sidebarTitle: "为什么使用等距视图？"
 description: "用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。"
 ---
 
-如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？[English](/concepts/why-isometric)
+如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？
 
 下载[这份 AWS 架构源文件](/assets/cases/aws-failure-domains.json)。在同一个目录运行两条命令，分别打开两个输出目录中的 `topology.svg`。以后改一次源文件，重新跑这两条命令就能更新两张图。
 

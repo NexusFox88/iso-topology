@@ -10,7 +10,7 @@
   assert(editors.map(a => a.pathname.split('/').at(-2)).sort().join() === 'aws,azure,gcp,kubernetes,network',
     'Unexpected gallery editor destinations');
   const prints = [...gallery.querySelectorAll('.iso-print')];
-  assert(prints.length === 35, 'Incomplete gallery');
+  assert(prints.length === 36 && prints.some(card => card.querySelector('a[href$="/examples/neon-agent-debugging"]')), 'Incomplete gallery');
   const select = gallery.querySelector('.iso-filters select');
   const filters = [...select.options];
   for (const filter of filters.slice(1).concat(filters[0])) {

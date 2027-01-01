@@ -7,7 +7,7 @@ description: "Use a commerce catalog migration to explain current, canary and ta
 [Use this template with your agent](/guides/start-from-gallery#catalog-migration) · [Download editable source](/assets/gallery/catalog-migration.yaml) · [Gallery](/gallery)
 
 
-“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system. [中文](../zh/guides/current-and-target-architecture.md).
+“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system.
 
 A [roadmapping discussion](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/) asked for target-architecture views that management could use without learning a modeling notation. The three-stage teaching case below gives that audience a concrete decision at each step: what stays, what changes, and what evidence permits the next move.
 

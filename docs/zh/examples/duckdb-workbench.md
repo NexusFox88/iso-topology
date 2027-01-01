@@ -26,7 +26,7 @@ isotopo render duckdb-workbench.yaml ./out-duckdb-workbench
 isotopo serve duckdb-workbench.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ## 在工程副本中试一试
 

@@ -69,5 +69,3 @@ sed 's/label: RAG app/label: Prompt v2/' google.isotopo.json > google-test.isoto
 isotopo review google.isotopo.json google-test.isotopo.json --json
 isotopo design --purpose explanation --width 1680 google-test.isotopo.json rendered
 ```
-
-[English](/examples/google-cloud-rag-evaluation)

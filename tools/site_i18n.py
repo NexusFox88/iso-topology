@@ -84,12 +84,10 @@ def check_links(route, alternate, text, pages):
         target = target.removesuffix(".mdx").removesuffix(".md")
         if target == "zh":
             target = "zh/index"
-        if target in pages and target != alternate and route.startswith("zh/") != target.startswith("zh/"):
+        if target == alternate:
+            raise ValueError(f"{route}: keep language switching in the navigation")
+        if target in pages and route.startswith("zh/") != target.startswith("zh/"):
             raise ValueError(f"{route}: link {link} leaves this language")
-    if 'mode: "custom"' in text or 'className="iso-post-meta"' in text:
-        destination = {"index": "/", "zh/index": "/zh"}.get(alternate, "/" + alternate)
-        if f'href="{destination}" hrefLang=' not in body:
-            raise ValueError(f"{route}: missing edition link to {destination}")
 
 
 def check(write, reviewed):

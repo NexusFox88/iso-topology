@@ -4,7 +4,7 @@ sidebarTitle: "交换机迁移"
 description: "用一份工程生成接线图和交接图，再拿跳线表核对物理端口。样例中有一根线接错了插口。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/switch-migration-wiring-diagram" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 店长问早班能开哪台收银机，现场工程师问该拔哪根线。工单只批准把 **Till 2** 从 **SW-01** 迁到 **SW-02**。两台交换机已有上联，Till 1 和访客 AP 不动。
 

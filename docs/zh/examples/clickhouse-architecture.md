@@ -60,4 +60,4 @@ cp samples/topology/clickhouse-hub/input.yaml my-architecture.yaml
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/clickhouse-architecture)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)

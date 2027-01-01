@@ -37,5 +37,3 @@ GROUP BY c.category_name;
 [字段图源](/assets/cases/snowflake-schema-logical.json) · [查看练习 SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/snowflake-schema.sql)
 
 从事实表沿商品维度继续追踪到品类。检查每级的主键和外键，并在每一步对比事实行数与金额。遇到同一个下级成员对应多个上级成员时，先确认业务上的多重归属规则。 在隔离的练习数据库中查看示例定义后再运行。
-
-[English](/examples/snowflake-schema)

@@ -1253,6 +1253,19 @@
           "docs/assets/reading/uploads-zh-plan.png"
         ]
       }
+    },
+    {
+      "source": "docs/assets/plates/neon-avatar.isotopo.json",
+      "svg": "docs/assets/plates/neon-avatar.svg",
+      "png": [
+        "docs/assets/plates/neon-avatar.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/neon/plan.svg",
+        "png": [
+          "docs/assets/neon/plan.png"
+        ]
+      }
     }
   ],
   "excluded": {
@@ -1357,6 +1370,7 @@
     "eks/04-zone-a-down.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
     "eks/comparison.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
     "cloud-traces/azure.png": "Numbered overlay on native routes. Rebuild with tools/gen-doc-images/editorial/cloud-traces/film.py.",
-    "cloud-traces/google.png": "Numbered overlay on native routes. Rebuild with tools/gen-doc-images/editorial/cloud-traces/film.py."
+    "cloud-traces/google.png": "Numbered overlay on native routes. Rebuild with tools/gen-doc-images/editorial/cloud-traces/film.py.",
+    "neon/cover.png": "Editorial video poster for the Neon debugging walkthrough. The editable topology and both projections are tracked under plates/neon-avatar."
   }
 }

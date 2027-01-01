@@ -8,7 +8,7 @@ iso-topology 是一款开源架构图工具。编程 Agent 可以通过 CLI 或 
 
 以[机房网络](/zh/solutions/data-center-network)为例，两条上行路径共用一根接入线。用平面图能查清路径，用等距图能找到机柜。两张 SVG 都从同一份工程导出。让 Agent 改线后，用 `isotopo review` 对照 Git 中保存的上一版，就能核对变动的端口。
 
-[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/zh/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
+[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/zh/articles/edit-architecture-diagrams-with-ai)
 
 ![同一张架构图增加队列前后的变化](/assets/articles/queue-edit/comparison.svg)
 

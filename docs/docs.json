@@ -237,6 +237,7 @@
                   {
                     "group": "AI agents",
                     "pages": [
+                      "examples/neon-agent-debugging",
                       "examples/deepseek-tool-loop",
                       "examples/e2b-code-lab",
                       "examples/daytona-dev-workspace",
@@ -577,6 +578,7 @@
                   {
                     "group": "AI Agent",
                     "pages": [
+                      "zh/examples/neon-agent-debugging",
                       "zh/examples/deepseek-tool-loop",
                       "zh/examples/e2b-code-lab",
                       "zh/examples/daytona-dev-workspace",

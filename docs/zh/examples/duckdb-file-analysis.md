@@ -30,5 +30,3 @@ isotopo serve duckdb-analysis.yaml
 ## 区分数据文件和执行进程
 
 在空目录里只保留查询声明需要的文件。运行一次查询后替换一个输入分区，再看结果是否改变。检查输出路径有没有被通配符重新读入。若连续运行两次的行数翻倍，先核对读写目录和追加策略。
-
-[English](/examples/duckdb-file-analysis)

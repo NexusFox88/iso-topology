@@ -47,5 +47,3 @@ isotopo serve microservices.yaml
 [取回报表](/assets/cases/report-retrieve.svg) · [图源](/assets/cases/report-retrieve.json)
 
 换一个用户查询同一任务 ID，检查返回范围。对照状态查询与结果下载两条路径，它们都要校验调用者和任务的归属。
-
-[English](/examples/microservices)

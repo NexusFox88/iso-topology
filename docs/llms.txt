@@ -61,6 +61,7 @@
 - [Layered infrastructure diagram](https://iso-topology.beauty/examples/layered-platform.md): A reproducible layered infrastructure diagram with complete source, rendering commands, and practical modifications.
 - [Generate a report without holding the request open](https://iso-topology.beauty/examples/microservices.md): An editable asynchronous report workflow: durable job submission, a PDF worker, publication ordering, status polling and signed downloads. Three views with reusable source.
 - [Multi-tenant SaaS: shared entry, separate tenant data](https://iso-topology.beauty/examples/multi-tenant-saas.md): An editable SaaS architecture with a shared identity and routing layer, dedicated tenant workloads and databases, and concrete cross-tenant access checks.
+- [Neon Branching · One upload, two execution paths](https://iso-topology.beauty/examples/neon-agent-debugging.md): Follow an agent from a failed Postgres write in production to a successful replay on an isolated Neon branch.
 - [PostHog event factory](https://iso-topology.beauty/examples/posthog-event-factory.md): Separate analytics events, replay storage and feature flags.
 - [RAG: indexing and answering in two glass layers](https://iso-topology.beauty/examples/rag-pipeline.md): An editable RAG diagram with separate indexing and query paths, translucent gradient surfaces, a preparation ramp and an embedding array.
 - [Regional recovery: draw the normal and failover states](https://iso-topology.beauty/examples/regional-disaster-recovery.md): Compare a primary region and warm standby before and after a fenced failover. Editable diagrams show asynchronous replication, writer promotion and traffic redirection.
@@ -195,6 +196,7 @@
 - [用高度区分平台层次](https://iso-topology.beauty/zh/examples/layered-platform.md): 把平台拆成上下几层，同一层的服务横向排列。图中的高度用于区分职责，不能用来推断设备尺寸。
 - [异步生成报表 · 任务什么时候才可以标成完成？](https://iso-topology.beauty/zh/examples/microservices.md): 提交请求和生成 PDF 分属两个时段。任务获准执行时文件还不存在。如果先把状态改成完成，再写文件，下载者会遇到空窗期。
 - [多租户 SaaS · 共用一个入口，怎样避免读错租户的数据？](https://iso-topology.beauty/zh/examples/multi-tenant-saas.md): 从网关沿租户 A 的请求追到数据库，再以租户 B 的身份重复一遍。入口可以共用，数据连接要分开。图上分区表达了设计意图，实际隔离还需要用权限和访问测试确认。
+- [Neon 后端分支：一次头像上传，两条执行路径](https://iso-topology.beauty/zh/examples/neon-agent-debugging.md): 生产环境写入 Postgres 超时，Agent 在隔离分支重放成功。用一张等距图对照两边的路径。
 - [PostHog 事件分析 · 为什么看得见事件却看不到会话回放？](https://iso-topology.beauty/zh/examples/posthog-event-factory.md): 沿着一次点击跟踪分析事件，再回到浏览器追踪回放数据。事件计数增长只能说明分析链路可用。回放有自己的采集与存储，功能开关还有独立的求值过程。
 - [文档检索与回答 · 回答过时，先查文档更新还是在线检索？](https://iso-topology.beauty/zh/examples/rag-pipeline.md): 文档变化时，沿分块、嵌入和写入索引追踪版本。收到问题时，从检索结果反查本次请求使用了哪些片段。两条链在索引相遇，更新时间可能不同。
 - [区域故障恢复 · 切换写入前，如何确认旧主库已经停止接收写入？](https://iso-topology.beauty/zh/examples/regional-disaster-recovery.md): 正常运行时，写入集中到主区域，备用侧接收异步复制。切换时必须处理旧写入端和复制滞后。图中的第二条路径只能说明备用侧存在，不能证明所有新数据都已经同步。

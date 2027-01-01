@@ -31,5 +31,3 @@ isotopo serve langchain-agent-loop.yaml
 ## 在工具返回处中断一次
 
 检查点分别记录会话标识、上次完成的步骤与尚未交回模型的工具结果。让流程在工具调用完成后暂停，再从最近检查点恢复。先核对有没有重复执行已经成功的工具，再检查模型是否读到了同一个调用的返回值。对有副作用的操作应另外设置去重和人工确认。
-
-[English](/examples/langchain-agent-loop)

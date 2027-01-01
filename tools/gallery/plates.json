@@ -120,6 +120,26 @@
     "task": "handoff"
   },
   {
+    "id": "neon-avatar",
+    "title": "Neon · Avatar upload",
+    "group": "AI",
+    "alt": "A debugging agent follows a failed Postgres write and tests the same upload on a branch.",
+    "guide": "/examples/neon-agent-debugging",
+    "change": {
+      "en": "Rename Logs to Branch logs and leave both upload paths intact.",
+      "zh": "把 Logs 改成分支日志，保留两条上传路径。"
+    },
+    "action": {
+      "en": "Neon Branching · One upload, two execution paths",
+      "zh": "Neon 后端分支：一次头像上传，两条执行路径"
+    },
+    "check": {
+      "en": "Compare the failed write with the replay on a test branch.",
+      "zh": "对照生产分支写入失败和测试分支重放成功的路径。"
+    },
+    "task": "failure"
+  },
+  {
     "id": "langchain",
     "title": "LangChain · Agent application",
     "group": "AI",

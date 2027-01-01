@@ -4,7 +4,7 @@ sidebarTitle: "Add a queue, keep the drawing"
 description: "A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project."
 ---
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/edit-architecture-diagrams-with-ai" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 Already have a diagram in Git? [Try a one-cable change](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office). Switch between plan and isometric views, then compare the [ticket](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json) with the two saved projects.
 

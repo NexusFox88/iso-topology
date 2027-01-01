@@ -53,7 +53,6 @@
   display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:16px;
   margin-block:-10px 24px;border-bottom:1px solid var(--iso-line);color:var(--iso-muted);font-size:14px;
 }
-#content .iso-post-meta a:last-child {margin-left:auto}
 #content :is(.iso-post-meta,.iso-next-post) a {color:var(--iso-brand);border:0;text-decoration:none;font-weight:500}
 #content :is(.iso-post-meta,.iso-next-post) a:hover {text-decoration:underline}
 #content .iso-next-post {margin-top:52px;padding-top:22px;border-top:1px solid var(--iso-line)}
@@ -1065,14 +1064,12 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 /* A lone language switch belongs with the intro. Keep the full filter bar separate. */
 #content:has(> .iso-reference > a:only-child) {margin-top:8px}
 #content .iso-reference:has(> a:only-child) {margin-bottom:16px}
-#content :is(.iso-reference,.iso-post-meta) a {display:inline-flex;align-items:center;min-height:32px}
-#content :is(.iso-reference,.iso-post-meta) a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#content .iso-post-meta a {display:inline-flex;align-items:center;min-height:32px}
+#content .iso-post-meta a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 #content .iso-reference {
   display:flex;align-items:center;gap:16px;flex-wrap:wrap;
   font-size:13px;line-height:1.6;color:var(--iso-muted);margin:0 0 24px;
 }
-#content .iso-reference a {color:var(--iso-brand);text-decoration:none;font-weight:500;border:none}
-#content .iso-reference a:hover {text-decoration:underline}
 .iso-reference input {
   min-width:0;flex:1 1 230px;text-overflow:ellipsis;padding:9px 12px;border:1px solid var(--iso-line);
   border-radius:5px;color:var(--iso-ink);background:var(--iso-panel);font:inherit;font-size:14px;
@@ -1095,7 +1092,6 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
   #content[data-edition] :is(h2,h3) code {font-size:min(.875em,1rem)}
   #content .iso-reference {gap:10px}
   .iso-reference input {flex-basis:100%;font-size:16px}
-  #content .iso-reference output+a {margin-left:auto}
   #content[data-edition] :is(td,th) {font-size:13px;padding-inline:6px}
   #content[data-edition] :is(td,th) code {font-size:12px}
 }

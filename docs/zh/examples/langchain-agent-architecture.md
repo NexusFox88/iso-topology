@@ -58,5 +58,3 @@ cp samples/topology/langchain-app/input.yaml my-architecture.yaml
 ```bash
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
-
-[English](/examples/langchain-agent-architecture)

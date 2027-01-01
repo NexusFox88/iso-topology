@@ -34,4 +34,4 @@ isotopo validate webhook-recovery.yaml
 isotopo serve webhook-recovery.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/webhook-failure-handling)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)

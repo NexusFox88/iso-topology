@@ -15,7 +15,7 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day.
 
 ## Can a reviewer check the same diagram you present?
 

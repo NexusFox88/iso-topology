@@ -36,4 +36,4 @@ isotopo validate tenant-isolation.yaml
 isotopo serve tenant-isolation.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/multi-tenant-saas)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)

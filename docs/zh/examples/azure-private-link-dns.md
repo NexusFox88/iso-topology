@@ -76,5 +76,3 @@ sed 's/label: Vault PE/label: Vault test/' azure.isotopo.json > azure-test.isoto
 isotopo review azure.isotopo.json azure-test.isotopo.json --json
 isotopo design --purpose explanation --width 1680 azure-test.isotopo.json rendered
 ```
-
-[English](/examples/azure-private-link-dns)

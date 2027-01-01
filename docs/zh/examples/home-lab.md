@@ -38,6 +38,6 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 
 [换成自己的设备图标](/zh/examples/custom-logos) · [分开画 DNS 查询和应用流量](/zh/examples/hybrid-tunnel)
 
-[English](/examples/home-lab) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [哪座机柜会失去最后一条路径？](/zh/solutions/data-center-network)

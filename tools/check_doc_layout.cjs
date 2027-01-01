@@ -40,11 +40,17 @@ async function measure({dark, scroll}) {
 
 async function checkLayout(page, origin, resize) {
   const paths = ['/start', '/zh/start', '/integrations/vscode', '/zh/reference/fields',
-    '/guides/cloud-services', '/reference/shapes-geometry'];
+    '/guides/cloud-services', '/reference/shapes-geometry', '/examples/neon-agent-debugging'];
   for (const path of paths) {
     await page.goto(origin + path);
     await page.waitForFunction(() => document.querySelector('#content[data-edition]') &&
       document.querySelector('#page-title'));
+    const languages = await page.evaluate(() => ({
+      inline: document.querySelectorAll('#content a[hreflang], #content .iso-reference a').length,
+      filters: document.querySelectorAll('#content .iso-reference input').length,
+    }));
+    assert.equal(languages.inline, 0, path + ' repeats the language switch in the article');
+    assert.equal(languages.filters, path === '/zh/reference/fields' ? 1 : 0, path + ' table filter');
     for (const width of [320, 390, 1023, 1024, 1279, 1280, 1412]) {
       await resize(width, 799);
       for (const scroll of [false, true]) {
@@ -60,7 +66,7 @@ async function checkLayout(page, origin, resize) {
         } else {
           check(m.gutter >= 32, 'sidebar too close to content');
           check(m.top >= -1 && m.nav >= 8, 'navigation collision');
-          if (width >= 1280 && !path.startsWith('/integrations/')) {
+          if (width >= 1280 && !path.startsWith('/integrations/') && path !== '/examples/neon-agent-debugging') {
             check(m.right >= 24, 'missing or crowded table of contents');
           }
           if (scroll && path.endsWith('/start')) check(m.sidebarScroll > 0, 'sidebar did not scroll');

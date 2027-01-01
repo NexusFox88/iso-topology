@@ -1789,8 +1789,6 @@ For a new project the agent uses `isotopo design`; for manual refinement it uses
 
 These are version-specific client formats, checked against their official documentation: [Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
 
-[简体中文](/zh/guides/agent-clients)
-
 ---
 
 ## Which agents can use the drawing skill?
@@ -2066,7 +2064,7 @@ Move the model and wait for the file to save. Ask your agent to reread the proje
 
 The skill and renderer use the Apache-2.0 license. Rendering runs locally. To switch agents, bring the latest project and the complete [skill folder](https://github.com/NexusFox88/iso-topology-skills).
 
-[Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
+[Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery)
 
 ---
 
@@ -2316,7 +2314,7 @@ Source: https://iso-topology.beauty/articles/architecture-diagram-from-text
 
 Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/architecture-diagram-from-text" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 You know how your app works. Explaining it to someone else usually takes a drawing.
 
@@ -2453,7 +2451,7 @@ Source: https://iso-topology.beauty/articles/clickhouse-two-views
 
 Trace ingestion and query paths in a flat diagram, then export an isometric briefing from the same ClickHouse source in VS Code.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/clickhouse-two-views" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 On call, you want to know which systems query ClickHouse and which feed it. In a design review, you want to explain what lives inside the analytics platform. Using the same export for both makes one of those conversations harder.
 
@@ -2490,7 +2488,7 @@ Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 
 A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/edit-architecture-diagrams-with-ai" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 Already have a diagram in Git? [Try a one-cable change](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office). Switch between plan and isometric views, then compare the [ticket](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json) with the two saved projects.
 
@@ -2835,7 +2833,7 @@ Source: https://iso-topology.beauty/articles/editable-data-architecture
 
 Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical workflow to keep editable source and rendered output in sync.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/editable-data-architecture" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 Project disclosure: This article is part of iso-topology’s project materials. AI was used to draft and edit the text and author the diagram sources and composition script.
 
@@ -2936,7 +2934,7 @@ Source: https://iso-topology.beauty/articles/kubernetes-diagram-vscode
 
 Follow a Kubernetes Service to two Pods in VS Code, jump to the YAML and make a label change you can check in both projections.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/kubernetes-diagram-vscode" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 A teammate asks whether Pod B depends on Pod A. On a slide the two sit close together. The lines give a more useful answer. In this example the Service has a separate link to each Pod. There is no A-to-B hop.
 
@@ -2977,7 +2975,7 @@ Source: https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-d
 
 Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 You have a Mermaid diagram that explains the system. Now you need a version for a README, a design review or a presentation, with more deliberate composition and visual hierarchy.
 
@@ -3198,7 +3196,7 @@ Source: https://iso-topology.beauty/articles/pipeline-diagram-diff
 
 Compare two editable data pipeline diagrams in VS Code. Find the one changed upstream that sends raw events to reporting and risk features.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/pipeline-diagram-diff" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 The diagram still has a quality gate. Rejected records still reach quarantine. The morning revenue report is now reading unchecked events. How could all three be true?
 
@@ -3250,7 +3248,7 @@ Source: https://iso-topology.beauty/articles/sql-agent-diagram-review
 
 Give a coding agent a one-label edit. Compare a correct rename with a revision that lets generated SQL reach execution directly.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/sql-agent-diagram-review" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 “Make the SQL check more specific” sounds harmless. It leaves two decisions open. What should the label say? Is the agent allowed to change the path to execution?
 
@@ -3299,7 +3297,7 @@ Source: https://iso-topology.beauty/articles/switch-migration-wiring-diagram
 
 Move one cash register to a new switch. Review the cable change in Git, then give the store manager a 2.5D view from the same editable project.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/switch-migration-wiring-diagram" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 “Which checkout can I keep open?”
 
@@ -3454,7 +3452,7 @@ Source: https://iso-topology.beauty/articles/verify-architecture-diagram-changes
 
 Compare two saved architecture diagrams, catch a write sent to a replica and reproduce the failure in a pull request.
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/verify-architecture-diagram-changes" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 Four services. Three arrows. Every label is spelled correctly. An approved change moves reporting queries to a read replica. In the proposed diagram, **Orders also writes to the replica**.
 
@@ -3603,7 +3601,7 @@ Field notes on drawing systems, reviewing changes and testing what a diagram act
 <a href="/articles/clickhouse-two-views"><span>One ClickHouse project for on-call and design review</span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/gallery">Explore the gallery →</a><a href="/integrations">Choose an integration →</a><a href="/zh/blog" hrefLang="zh" lang="zh">简体中文</a></div>
+<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/gallery">Explore the gallery →</a><a href="/integrations">Choose an integration →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/blog" />
@@ -3727,7 +3725,7 @@ iso-topology is an open-source architecture diagram tool. Your coding agent can 
 
 In the [leaf-spine network](/solutions/data-center-network), two upstream paths share a single cable. Use the flat view to trace them and the isometric view to locate the rack. Both SVGs come from one project. Compare the saved revision in Git with your agent’s edit using `isotopo review` to see which ports changed.
 
-[Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai) · [中文](/zh/concepts/what-is-iso-topology)
+[Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai)
 
 ![An existing service diagram before and after adding a queue](/assets/articles/queue-edit/comparison.svg)
 
@@ -3797,7 +3795,7 @@ Source: https://iso-topology.beauty/concepts/why-isometric
 
 Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 
-If Availability Zone A goes offline, which Pricing service can Checkout B still call? [中文](/zh/concepts/why-isometric)
+If Availability Zone A goes offline, which Pricing service can Checkout B still call?
 
 Download [the AWS source file](/assets/cases/aws-failure-domains.json). Run both commands in the same folder and open each output directory’s `topology.svg`. When a dependency changes, edit this one file and rerun both commands.
 
@@ -3884,7 +3882,7 @@ Run `python3 check.py` to replay two solutions and three counterexamples. This n
 
 ## Replay the original exercises
 
-[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
+[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py)
 
 ![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
 
@@ -3984,7 +3982,7 @@ isotopo studio aws-confluence.isotopo.json
 
 The [draw.io AWS tutorial](https://www.drawio.com/docs/diagram-types/aws-diagrams/) uses overlapping group shapes and fixed or floating connectors. In these two independently drawn views, a group holds the subnet members and a scope marks the scaling policy across groups. A bare node ID lets the router choose an endpoint. A port such as `writer.port-left-70` pins it to a side. The arrows above document the request path chosen for this example.
 
-[中文](/zh/examples/aws-confluence) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+[Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 [Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
 
@@ -4039,7 +4037,7 @@ In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leav
 
 [Run this edit with an agent](/guides/start-from-gallery#azure-jobs) · [Copy a recovery region with one external link](/guides/cloud-services#copy-a-region)
 
-[中文](/zh/examples/azure-jobs) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+[Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
 
@@ -4313,7 +4311,7 @@ The delivery team has a new logo. You have the dispatch diagram. Your colleague 
 
 ![Orders and Depot feed the lime Kite Hub. The hub assigns Fleet and writes Ledger. Fleet updates Tracking.](/assets/kite/kite.svg)
 
-[Watch the 34-second demo](#replace-the-dispatch-mark) · [Full-size SVG](/assets/kite/kite.svg) · [PNG](/assets/kite/kite.png) · [Before the edit](/assets/kite/draft.isotopo.json) · [中文](/zh/examples/custom-logos)
+[Watch the 34-second demo](#replace-the-dispatch-mark) · [Full-size SVG](/assets/kite/kite.svg) · [PNG](/assets/kite/kite.png) · [Before the edit](/assets/kite/draft.isotopo.json)
 
 ## Start with a folder of logos
 
@@ -4760,7 +4758,7 @@ Pause at the first frame. Count the orange layers above the **four nodes outside
 <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
-[Watch the 25-second recording](/assets/eks/placement.mp4) · [Open the first project](/assets/eks/01-concentrated.isotopo.json) · [中文](/zh/examples/eks-failure-domains)
+[Watch the 25-second recording](/assets/eks/placement.mp4) · [Open the first project](/assets/eks/01-concentrated.isotopo.json)
 
 ## Read the placement
 
@@ -4937,7 +4935,7 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 
 [Try the rename with an agent](/guides/start-from-gallery#gcp-sensors) · [Follow a local MQTT message](/examples/home-lab)
 
-[中文](/zh/examples/gcp-sensors) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+[Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
 
@@ -5120,7 +5118,7 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 
 [Use your own device logos](/examples/custom-logos) · [Separate DNS from application traffic](/examples/hybrid-tunnel)
 
-[中文](/zh/examples/home-lab) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+[Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 [Which rack loses its last path?](/solutions/data-center-network)
 
@@ -5175,7 +5173,7 @@ Look for one removed connection and four preserved ones. If a gateway disappeare
 
 The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/network-diagrams/) covers physical and logical views. Here the isometric sites show ownership while the two line styles separate traffic by purpose. [Have an agent make the failure diagram](/guides/start-from-gallery#hybrid-tunnel).
 
-[中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+[Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
 
@@ -5191,7 +5189,7 @@ Draw Kubernetes Service, Deployment, ReplicaSet, and Pod relationships in two ed
 [Use this template with your agent](/guides/start-from-gallery#kubernetes-routing) · [Download editable source](/assets/gallery/kubernetes-routing.yaml) · [Gallery](/gallery)
 
 
-Draw a Kubernetes architecture diagram around one question at a time: **where can a request go, or which object manages these Pods?** Keeping those views separate avoids drawing a Deployment as a network hop. This tutorial provides two small, editable diagrams of the same illustrative application. [中文](../zh/examples/kubernetes-architecture.md).
+Draw a Kubernetes architecture diagram around one question at a time: **where can a request go, or which object manages these Pods?** Keeping those views separate avoids drawing a Deployment as a network hop. This tutorial provides two small, editable diagrams of the same illustrative application.
 
 The example assumes one ordinary selector-based Service and a Deployment with two Pod replicas in one namespace. It is an authored teaching model, not a cluster scan or an observed production deployment. The YAML downloads are **iso-topology diagram documents, not Kubernetes manifests**; do not pass them to `kubectl apply`.
 
@@ -5867,6 +5865,34 @@ Use the [local installation guide](/getting-started/01-install) first if the com
 
 ---
 
+## Neon Branching · One upload, two execution paths
+Source: https://iso-topology.beauty/examples/neon-agent-debugging
+
+Follow an agent from a failed Postgres write in production to a successful replay on an isolated Neon branch.
+
+<div className="iso-playback">
+<video controls playsInline muted loop preload="none" width="100%" poster="/assets/neon/cover.png" aria-label="An upload times out in production. An agent reads the logs, branches the backend and repeats the upload successfully.">
+  <source src="/assets/neon/avatar.mp4" type="video/mp4" />
+</video>
+<button type="button" className="iso-watch" hidden>Play · 13s</button>
+</div>
+
+[Download the editable project](/assets/plates/neon-avatar.isotopo.json) · [Isometric SVG](/assets/plates/neon-avatar.svg) · [Plan SVG](/assets/neon/plan.svg) · [MP4](/assets/neon/avatar.mp4)
+
+In [Neon’s avatar example](https://neon.com/blog/debug-your-neon-backend-with-your-agent), the photo uploads but the profile update times out. The agent checks the logs, creates a branch and tests an index there. The green path shows the successful replay.
+
+## Draw the same path twice
+
+[![Two parallel upload paths with Logs, Agent and Branch between them.](/assets/neon/plan.png)](/assets/neon/plan.svg)
+
+1. In [Studio](/guides/studio), open the project in plan view. Read the left column from the bucket up to Postgres.
+2. Follow the middle column down. The dashed arrows mark where the agent starts investigating and where the replay begins.
+3. Rename **Logs** to **Branch logs**. Switch to the isometric view and check that matching services still line up across the two branches.
+
+The animation adds branch labels, platforms and a moving marker to the same eight connections.
+
+---
+
 ## PostHog event factory
 Source: https://iso-topology.beauty/examples/posthog-event-factory
 
@@ -6184,7 +6210,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-filters">
 
-<input type="search" aria-label="Find a project" placeholder="Find a project" /><label aria-label="Category"><select><option value="All">All categories</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><label aria-label="Task"><select><option value="All">All tasks</option><option value="trace">Trace a path</option><option value="change">Change a connection</option><option value="failure">Check a failure</option><option value="handoff">Explain a design</option></select></label><button type="button">Reset</button><span aria-live="polite">35 projects</span>
+<input type="search" aria-label="Find a project" placeholder="Find a project" /><label aria-label="Category"><select><option value="All">All categories</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><label aria-label="Task"><select><option value="All">All tasks</option><option value="trace">Trace a path</option><option value="change">Change a connection</option><option value="failure">Check a failure</option><option value="handoff">Explain a design</option></select></label><button type="button">Reset</button><span aria-live="polite">36 projects</span>
 
 </div>
 
@@ -6305,6 +6331,26 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 <div className="iso-print-actions">
 
 <a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Snowflake" aria-live="polite">Copy edit</button><a href="/guides/styling#edit-snowflake">Guide →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI" data-task="failure" data-name="Neon · Avatar upload neon-avatar">
+
+<a className="iso-case-art" href="/assets/plates/neon-avatar.svg" style={{ background: "#000000" }}><img src="/assets/plates/neon-avatar.png" alt="A debugging agent follows a failed Postgres write and tests the same upload on a branch." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/examples/neon-agent-debugging">Neon Branching · One upload, two execution paths ↗</a></h3>
+
+</div>
+
+<p className="iso-change">Rename Logs to Branch logs and leave both upload paths intact.</p><p className="iso-check">Compare the failed write with the replay on a test branch.</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/neon-avatar.isotopo.json" download="neon-avatar.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Neon · Avatar upload" aria-live="polite">Copy edit</button><a href="/examples/neon-agent-debugging">Guide →</a>
 
 </div>
 
@@ -7446,7 +7492,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-collection-footer">
 
-<a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a><a href="/zh/gallery" hrefLang="zh" lang="zh">简体中文</a>
+<a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a>
 
 </div>
 
@@ -7698,7 +7744,6 @@ The Go module cache for d2 / dependencies lives under
 → [`02-first-scene.md`](./02-first-scene.md) — render your first
 multi-element architecture diagram.
 
-[简体中文](/zh/getting-started/01-install)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
@@ -8197,7 +8242,7 @@ Catch a missing Kubernetes Service, ask an agent to add one cache and reject cha
 
 The deployment now includes Redis. The architecture drawing still shows the orders API with no cache. The team has spent time arranging the diagram, so the change request allows one new node and one new connection.
 
-[Download the before and after projects, inputs and replay](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [View the files on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [中文](/zh/guides/add-cache-without-reflow)
+[Download the before and after projects, inputs and replay](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [View the files on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)
 
 ![The new Redis cache takes the open space next to API. The existing services keep their positions.](/assets/handoffs/cache.png)
 
@@ -8627,7 +8672,7 @@ Turn repository evidence into an editable architecture diagram. Trace a request,
 
 Ask your agent to trace one request through your repository, then turn the components and calls into an editable diagram. Keep a short note of the files it used so you can update the diagram when the code changes.
 
-The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
+The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review.
 
 ## Catch a Service that landed without a diagram change
 
@@ -8785,7 +8830,7 @@ Source: https://iso-topology.beauty/guides/choose-architecture-view
 
 Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 
-Choose an architecture view by the question it answers. Use a system context view for people and neighboring systems, a container view for applications and data stores, a deployment view for instances in a named environment, and a dynamic or sequence view for one ordered interaction scenario. **Isometric and top-down describe presentation, not these meanings.** [中文](../zh/guides/choose-architecture-view.md).
+Choose an architecture view by the question it answers. Use a system context view for people and neighboring systems, a container view for applications and data stores, a deployment view for instances in a named environment, and a dynamic or sequence view for one ordered interaction scenario. **Isometric and top-down describe presentation, not these meanings.**
 
 Use the examples below to separate logical applications from their deployment instances. If you need a shared C4 model across many views, [Structurizr DSL](https://docs.structurizr.com/dsl) provides that model; these examples use independently authored YAML.
 
@@ -8962,7 +9007,7 @@ A shipping label appears on disk, but the job history is empty. Where would you 
 
 The first ten seconds show a session excerpt and the first render. The Studio recording uses a copy with larger labels, icons and room for a queue. The last frame is a proposed change.
 
-[Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
+[Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4)
 
 To check both writes offline, [download the shipping label exercise](https://nexusfox88.github.io/iso-topology/files/bf2e918679ade888702c6a286454b321866447f5ed1726df1e29fdbd86c1813b/claude-labels-v1.zip). With Python 3.10+ and [iso-topology](/getting-started/01-install) installed, unpack it and run `python3 check.py`. It generates a label in a temporary directory, checks the SQLite row and reopens four projects using the recorded output. No model account is required for this replay.
 
@@ -9240,7 +9285,6 @@ Keep `services.d2` in version control. Embed the generated SVG in your README:
 - [ClickHouse analytics diagram](/examples/clickhouse-architecture)
 - [LangChain agent diagram](/examples/langchain-agent-architecture)
 
-[简体中文](/zh/guides/cli-quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/cli-quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/cli-quickstart" />
@@ -9257,7 +9301,7 @@ Which instances scale together? In this deployment, **Web A** and **Web B** shar
 <img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
 <img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
 
-[Open the SVG](/assets/cloud/aws-dual-az.svg) · [Download the project](/assets/cloud/aws-dual-az.isotopo.json) · [中文](/zh/guides/cloud-services)
+[Open the SVG](/assets/cloud/aws-dual-az.svg) · [Download the project](/assets/cloud/aws-dual-az.isotopo.json)
 
 ## Move one connection
 
@@ -9581,7 +9625,7 @@ Use a commerce catalog migration to explain current, canary and target states. I
 [Use this template with your agent](/guides/start-from-gallery#catalog-migration) · [Download editable source](/assets/gallery/catalog-migration.yaml) · [Gallery](/gallery)
 
 
-“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system. [中文](../zh/guides/current-and-target-architecture.md).
+“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system.
 
 A [roadmapping discussion](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/) asked for target-architecture views that management could use without learning a modeling notation. The three-stage teaching case below gives that audience a concrete decision at each step: what stays, what changes, and what evidence permits the next move.
 
@@ -9698,7 +9742,7 @@ Draw the inbound, outbound and deployment paths of a private Azure App Service p
 [Use this template with your agent](/guides/start-from-gallery#azure-private-app) · [Download editable source](/assets/gallery/azure-private-app.yaml) · [Gallery](/gallery)
 
 
-A private database connection is only one part of a private web app. Your reviewer also needs to see how staff reach the app and how a build reaches its deployment endpoint. Draw those paths before choosing Terraform resources. [中文](../zh/guides/design-architecture-before-terraform.md).
+A private database connection is only one part of a private web app. Your reviewer also needs to see how staff reach the app and how a build reaches its deployment endpoint. Draw those paths before choosing Terraform resources.
 
 In [this Azure design discussion](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/), reviewers spotted an easy mistake: VNet Integration was being read as private inbound access. They also asked how deployment would work once public access was disabled. The two drawings below are a new teaching proposal built around those questions.
 
@@ -9788,7 +9832,7 @@ Watch an actual agent-to-editor-to-agent source handoff, download all four YAML 
 
 An AI-generated architecture diagram remains editable when you retain its authoring document and give the next editor the current version. This demonstration follows one YAML file through generation, a cache addition, a browser label edit and another agent change.
 
-[Start in local Studio](/quickstart) · [中文说明](../zh/guides/edit-ai-generated-diagrams.mdx)
+[Start in local Studio](/quickstart)
 
 Need to retain **manual placement** as well as labels? Use the current [source-and-layout handoff](./preserve-diagram-layout.md). The recorded walkthrough below demonstrates source continuity; its YAML downloads do not include project layout state.
 
@@ -10172,7 +10216,7 @@ If the nodes and connections stay the same, keep **one project**. Render it with
 
 For a handoff between operations and management, [move one cash register to a new switch](/articles/switch-migration-wiring-diagram). Review the wiring in a pull request and put the isometric view in the change brief.
 
-If the arrows mean different things in each diagram, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
+If the arrows mean different things in each diagram, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind.
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
@@ -10350,7 +10394,7 @@ Source: https://iso-topology.beauty/guides/local-rendering-and-data
 
 Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files.
 
-Render locally with the CLI or Studio, using your source files and bundled icons. To work offline, install the tools and download any external assets first. If you use a hosted coding agent, check how that client handles the source you give it. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
+Render locally with the CLI or Studio, using your source files and bundled icons. To work offline, install the tools and download any external assets first. If you use a hosted coding agent, check how that client handles the source you give it.
 
 ## Which part handles the source?
 
@@ -10486,7 +10530,6 @@ Press **Ctrl+C** in the terminal when you are finished. This stops the local edi
 - [Write D2 and render from the command line](/guides/cli-quickstart).
 - [Explore architecture examples](/gallery).
 
-[简体中文](/zh/guides/manual-quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/manual-quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/manual-quickstart" />
@@ -10509,7 +10552,7 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day.
 
 ## Can a reviewer check the same diagram you present?
 
@@ -12455,7 +12498,6 @@ the file. Only `/api/save` persists the pair.
 
 For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/CONTRIBUTING.md#before-submitting).
 
-[简体中文](/zh/guides/studio)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
@@ -12547,7 +12589,7 @@ Find the server that loses its only uplink, trace a patch panel and give an inst
 
 **Build 02 will lose its only link.** Build 01 and Storage will still have a path, with less redundancy. The backup appliance already uses Access B. Moving one end of C17 before shutting down Access A changes that answer.
 
-[Download the rack drawings, port list and PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [中文](/zh/guides/switch-shutdown)
+[Download the rack drawings, port list and PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip)
 
 Extract the ZIP. Open `index.html` offline and click **Play move**. Watch Build 02 during the middle step. Even the approved move interrupts the link.
 
@@ -12824,7 +12866,6 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 
 `isotopo capabilities` output as an attachment never hurts.
 
-[简体中文](/zh/guides/troubleshooting)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />
@@ -12920,7 +12961,7 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
       <div className="iso-plate-note"><span className="iso-plate-caption">Follow a request from a Service to its Pods.</span></div>
       <div className="iso-system-bar"><strong>Kubernetes</strong><a className="iso-carousel-edit" href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div>
     </section>
-    <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
+    <a className="iso-view-all" href="/gallery">Explore 36 diagrams ↗</a>
   </div>
 <section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
 <div className="iso-route-art">
@@ -13087,7 +13128,7 @@ Check the routes and labels. Show me the SVG and link to the editable project.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Open source · Apache-2.0</span></p><nav aria-label="Product resources"><a href="/integrations">Integrations</a><a href="/gallery">Gallery</a><a href="/reference">Reference</a><a href="/blog">Engineering blog</a><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a><a href="/zh" hrefLang="zh" lang="zh">简体中文</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Open source · Apache-2.0</span></p><nav aria-label="Product resources"><a href="/integrations">Integrations</a><a href="/gallery">Gallery</a><a href="/reference">Reference</a><a href="/blog">Engineering blog</a><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -13150,7 +13191,7 @@ Install one drawing skill for your coding agent. Review the saved project in VS 
 <a className="iso-text-link" href="/reference"><span><strong>Technical reference</strong><small>Look up options, project files and tool parameters.</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/agent/skill-handoff">Continue in another agent →</a><a href="/gallery">Browse projects →</a><a href="/zh/integrations" hrefLang="zh" lang="zh">简体中文</a></div>
+<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/agent/skill-handoff">Continue in another agent →</a><a href="/gallery">Browse projects →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />
@@ -13276,7 +13317,6 @@ For your own file, omit `--aliases aliases.json` to mask names. A sheet groups u
 
 Send only the reviewed HTML or SVGs. Raw span IDs, attributes and status messages stay out of the report. Service aliases, timing and dependencies can still identify a system. Keep the original file and alias map private. The graph describes one request. Other routes may exist.
 
-[中文说明](/zh/integrations/jaeger)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />
@@ -18229,7 +18269,6 @@ Trace a request, a payment or a physical link. Each walkthrough includes a plan,
 
 <a className="iso-study-footer" href="/gallery">Browse all editable projects ↗</a>
 
-<div className="iso-index-end"><a href="/zh/solutions" hrefLang="zh" lang="zh">简体中文</a></div>
 </div>
 
 ---
@@ -20216,7 +20255,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 渲染器和 Skill 按 Apache-2.0 发布。安装后可以在本地渲染。更换客户端时，带上最新的工程文件和完整的 [Skill 目录](https://github.com/NexusFox88/iso-topology-skills)。
 
-[手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/zh/gallery) · [English](/agent/skill)
+[手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/zh/gallery)
 
 ---
 
@@ -20227,7 +20266,7 @@ Source: https://iso-topology.beauty/zh/agent/skill-handoff
 
 Codex 画了一套文档检索系统，同事在 Studio 里移动了监控节点。现在让 Claude Code 修改评估节点，怎样知道手动调整还在？关键是把最新的工程文件交给下一位编辑者。
 
-这次记录使用本地 CLI、完整的 [draw-iso-diagram](/zh/agent/skill) 和 iso-topology 0.23.8。Claude Code 2.1.284 在这次运行中使用 MiniMax-M3。[英文记录和测试范围](/agent/skill-handoff)。
+这次记录使用本地 CLI、完整的 [draw-iso-diagram](/zh/agent/skill) 和 iso-topology 0.23.8。Claude Code 2.1.284 在这次运行中使用 MiniMax-M3。
 
 ## 从人工保存的文件继续
 
@@ -20355,8 +20394,6 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 [当前请求 TXT](https://nexusfox88.github.io/iso-topology/files/bd1d62fd2476d5cf01cbe973c9e2b59d30d4148b7f236771ddc33000d6387ab4/current-request.txt) · [交接请求 TXT](https://nexusfox88.github.io/iso-topology/files/e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt) · [请求 TXT](https://nexusfox88.github.io/iso-topology/files/f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171/request.txt)
 
-[English](/agent/skill-session)
-
 ---
 
 ## 让 Agent 接着改 Studio 里调好的图
@@ -20455,7 +20492,7 @@ Source: https://iso-topology.beauty/zh/articles/architecture-diagram-from-text
 
 从一条请求的去向开始，画出五个组件。再把同步写库改成后台任务，比较两次导出的 SVG。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/architecture-diagram-from-text" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 第一次接手一个项目，你可能只想知道一件事：用户发出请求后，谁会接触数据库？先画出回答这个问题需要的五个组件。
 
@@ -20536,7 +20573,7 @@ Source: https://iso-topology.beauty/zh/articles/clickhouse-two-views
 
 从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/clickhouse-two-views" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 值班时，同事需要查清谁在查询 ClickHouse，谁在送入数据。设计评审时，大家更关心分析平台内部有哪些能力。一张截图很难同时回答这两个问题。
 
@@ -20573,7 +20610,7 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/edit-architecture-diagrams-with-ai" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 图已经在 Git 里了？[试着只换一根网线](https://nexusfox88.github.io/claude-code-architecture-diagrams/#office)。切换平面图与等距图，再用[换线工单](https://github.com/NexusFox88/claude-code-architecture-diagrams/blob/main/docs/office/ticket.json)核对前后两份工程。
 
@@ -20863,7 +20900,7 @@ Source: https://iso-topology.beauty/zh/articles/editable-data-architecture
 
 用 DuckDB、Databricks 和 Snowflake 分别讨论执行位置、模型交付和数据访问边界，再做一次只读 Agent 接入评审。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/editable-data-architecture" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 评审数据平台时，先把最容易引发分歧的问题写下来。查询跑在哪里？谁发布模型？新增的消费者能读哪些表？这三个问题分别决定了下面三张图里哪些连线值得留下。
 
@@ -20924,7 +20961,7 @@ Source: https://iso-topology.beauty/zh/articles/kubernetes-diagram-vscode
 
 在 VS Code 中沿 Service 找到两个 Pod，从图上跳到 YAML，改一个名字并核对两张图。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/kubernetes-diagram-vscode" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 同事看着演示图问，Pod B 要经过 Pod A 才能收到请求吗？它们在图上挨得很近。沿线看，这个例子里 Service 分别连向两个 Pod，A 和 B 之间没有直连。
 
@@ -20965,7 +21002,7 @@ Source: https://iso-topology.beauty/zh/articles/mermaid-to-isometric-architectur
 
 对照 API、RAG 和 DuckDB 三组真实渲染结果，核对每条有向连接，再下载源文件复现。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/mermaid-to-isometric-architecture-diagrams" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 一张架构图换了布局，怎样知道它还在说同一件事？先把图上的颜色、图标和坐标放到一边，逐条记录“起点 → 终点”。同一对节点有多条关系时，每条都要记下来。
 
@@ -21101,7 +21138,7 @@ Source: https://iso-topology.beauty/zh/articles/pipeline-diagram-diff
 
 用 VS Code 对照两份数据管道工程，找出让原始事件绕过检查、同时影响收入报表和风控特征的一次改线。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/pipeline-diagram-diff" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 图中有质量检查节点，拒收的数据仍会进隔离区，可是早上的收入报表却读到了未经检查的记录。这三件事怎么同时发生？
 
@@ -21153,7 +21190,7 @@ Source: https://iso-topology.beauty/zh/articles/sql-agent-diagram-review
 
 把一次改名交给编程 Agent。对比正确的改名和绕过检查直接执行 SQL 的提案。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/sql-agent-diagram-review" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 “把 SQL 检查写得更明确一点。”这句话漏了两件事。名称要改成什么？允许改变执行路径吗？
 
@@ -21202,7 +21239,7 @@ Source: https://iso-topology.beauty/zh/articles/switch-migration-wiring-diagram
 
 用一份工程生成接线图和交接图，再拿跳线表核对物理端口。样例中有一根线接错了插口。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/switch-migration-wiring-diagram" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 店长问早班能开哪台收银机，现场工程师问该拔哪根线。工单只批准把 **Till 2** 从 **SW-01** 迁到 **SW-02**。两台交换机已有上联，Till 1 和访客 AP 不动。
 
@@ -21335,7 +21372,7 @@ Source: https://iso-topology.beauty/zh/articles/verify-architecture-diagram-chan
 
 用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/verify-architecture-diagram-changes" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 评审一张读写分流图时，同事说只把报表查询切到了副本。图里还是四个节点、三条连线。放大看才发现，订单写入也跟着去了副本。
 
@@ -21488,7 +21525,7 @@ Source: https://iso-topology.beauty/zh/blog
 <a href="/zh/articles/clickhouse-two-views"><span>同一份 ClickHouse 工程怎样用于值班和评审？</span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/gallery">浏览图库 →</a><a href="/zh/integrations">选择集成 →</a><a href="/blog" hrefLang="en" lang="en">English</a></div>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/gallery">浏览图库 →</a><a href="/zh/integrations">选择集成 →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/blog" />
@@ -21575,7 +21612,7 @@ iso-topology 是一款开源架构图工具。编程 Agent 可以通过 CLI 或 
 
 以[机房网络](/zh/solutions/data-center-network)为例，两条上行路径共用一根接入线。用平面图能查清路径，用等距图能找到机柜。两张 SVG 都从同一份工程导出。让 Agent 改线后，用 `isotopo review` 对照 Git 中保存的上一版，就能核对变动的端口。
 
-[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/zh/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
+[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/zh/articles/edit-architecture-diagrams-with-ai)
 
 ![同一张架构图增加队列前后的变化](/assets/articles/queue-edit/comparison.svg)
 
@@ -21645,7 +21682,7 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 
-如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？[English](/concepts/why-isometric)
+如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？
 
 下载[这份 AWS 架构源文件](/assets/cases/aws-failure-domains.json)。在同一个目录运行两条命令，分别打开两个输出目录中的 `topology.svg`。以后改一次源文件，重新跑这两条命令就能更新两张图。
 
@@ -21731,7 +21768,7 @@ python3 check.py queue ../mine/queue.isotopo.json
 
 ## 重放原版练习
 
-[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
+[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py)
 
 ![左图中 API 直接把任务交给 Worker，右图中任务经过 Queue。五个原有节点位置不变。](/assets/articles/queue-edit/comparison.svg)
 
@@ -21831,7 +21868,7 @@ isotopo studio aws-confluence.isotopo.json
 
 [draw.io 的 AWS 教程](https://www.drawio.com/docs/diagram-types/aws-diagrams/)用重叠的分组框表达归属，并讲解了固定和浮动连接点。这里把同类场景重新绘成两张等距图，用分组承载子网内的节点，用范围标记跨子网的伸缩策略。只写节点 ID 可让路由器选择端点，写成 `writer.port-left-70` 则指定边和位置。图中的箭头按本例选定的请求路径补画。
 
-[English](/examples/aws-confluence) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
 
@@ -21886,7 +21923,7 @@ isotopo review production/project.isotopo.json staging/project.isotopo.json --js
 
 让 Agent 复查时，要求它列出所有从新组指向生产服务的连接。预期为空。[继续练习仅复制数据库同步关系](/zh/guides/cloud-services)。
 
-[English](/examples/azure-jobs) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 ## 在工程副本中试一试
 
@@ -21994,8 +22031,6 @@ isotopo review azure.isotopo.json azure-test.isotopo.json --json
 isotopo design --purpose explanation --width 1680 azure-test.isotopo.json rendered
 ```
 
-[English](/examples/azure-private-link-dns)
-
 ---
 
 ## ClickHouse 分析平台 · 数据写入和报表查询分别由谁发起？
@@ -22059,7 +22094,7 @@ cp samples/topology/clickhouse-hub/input.yaml my-architecture.yaml
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/clickhouse-architecture)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ---
 
@@ -22074,7 +22109,7 @@ Source: https://iso-topology.beauty/zh/examples/custom-logos
 
 ![订单和仓库扫码汇入中央的 Kite Hub，再派车、写入运单库。车队向右侧的追踪服务上报位置。](/assets/kite/kite.svg)
 
-[看 34 秒录屏](#在-studio-换上正式标志) · [放大查看 SVG](/assets/kite/kite.svg) · [下载 PNG](/assets/kite/kite.png) · [精修前的项目](/assets/kite/draft.isotopo.json) · [English](/examples/custom-logos)
+[看 34 秒录屏](#在-studio-换上正式标志) · [放大查看 SVG](/assets/kite/kite.svg) · [下载 PNG](/assets/kite/kite.png) · [精修前的项目](/assets/kite/draft.isotopo.json)
 
 ## 让 Agent 读取品牌目录
 
@@ -22169,7 +22204,7 @@ isotopo render data-pipeline.yaml ./out-pipeline
 isotopo serve data-pipeline.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/data-pipeline)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ---
 
@@ -22206,8 +22241,6 @@ isotopo serve daytona-dev-workspace.yaml
 
 记录启动镜像、仓库版本和工作区标识。写入临时文件后分别执行重启和重建，比较哪些文件还在。把必须交付的代码和构建产物放进明确的持久化路径，避免下一次会话依赖上次进程中的状态。
 
-[English](/examples/daytona-dev-workspace)
-
 ---
 
 ## DeepSeek 工具调用 · 模型提出调用请求之后，谁真正执行工具？
@@ -22242,8 +22275,6 @@ isotopo serve deepseek-tool-loop.yaml
 ## 分开记录决定和执行
 
 为每次模型返回的工具调用保留调用标识，在应用侧按标识记录参数校验、执行和结果回传。模型给出调用建议后，运行时仍要核查权限。测试时让工具返回一次失败，再检查失败结果有没有被关联到原调用。若重试会产生副作用，先核实幂等条件和终止规则。
-
-[English](/examples/deepseek-tool-loop)
 
 ---
 
@@ -22298,8 +22329,6 @@ isotopo render --no-repair --report duckdb.yaml ./out-duckdb
 isotopo studio duckdb.yaml
 ```
 
-[English](/examples/duckdb-analytics-ecosystem)
-
 ---
 
 ## DuckDB 文件分析 · 一条本地查询依赖哪些源文件？
@@ -22334,8 +22363,6 @@ isotopo serve duckdb-analysis.yaml
 
 在空目录里只保留查询声明需要的文件。运行一次查询后替换一个输入分区，再看结果是否改变。检查输出路径有没有被通配符重新读入。若连续运行两次的行数翻倍，先核对读写目录和追加策略。
 
-[English](/examples/duckdb-file-analysis)
-
 ---
 
 ## DuckDB 工作台 · 本地文件与对象存储在哪里汇合？
@@ -22365,7 +22392,7 @@ isotopo render duckdb-workbench.yaml ./out-duckdb-workbench
 isotopo serve duckdb-workbench.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ## 在工程副本中试一试
 
@@ -22416,8 +22443,6 @@ isotopo serve e2b-code-lab.yaml
 
 第一次运行保留沙箱标识、输入文件摘要、退出状态与输出文件。第二次使用新环境重跑同样的输入。若第二次缺少依赖或数据，说明第一轮使用了未声明的环境状态。再模拟超时，确认控制端能终止执行并记录失败，下载的结果仍能对应原请求。
 
-[English](/examples/e2b-code-lab)
-
 ---
 
 ## EKS 一个可用区失效，还剩多少个 Pod？
@@ -22435,7 +22460,7 @@ Source: https://iso-topology.beauty/zh/examples/eks-failure-domains
 <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
-[查看 25 秒录屏](/assets/eks/placement.mp4) · [下载第一张图的项目](/assets/eks/01-concentrated.isotopo.json) · [English](/examples/eks-failure-domains)
+[查看 25 秒录屏](/assets/eks/placement.mp4) · [下载第一张图的项目](/assets/eks/01-concentrated.isotopo.json)
 
 ## 从图里读出故障范围
 
@@ -22612,7 +22637,7 @@ isotopo studio gcp-sensors.isotopo.json
 
 [继续追踪家庭网络里的 MQTT 消息](/zh/examples/home-lab)
 
-[English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [归档里有电表读数，为什么报表里没有？](/zh/solutions/industrial-iot)
 
@@ -22703,8 +22728,6 @@ isotopo review google.isotopo.json google-test.isotopo.json --json
 isotopo design --purpose explanation --width 1680 google-test.isotopo.json rendered
 ```
 
-[English](/examples/google-cloud-rag-evaluation)
-
 ---
 
 ## 家庭实验室里的摄像头、MQTT 和 VLAN 怎么画
@@ -22746,7 +22769,7 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 
 [换成自己的设备图标](/zh/examples/custom-logos) · [分开画 DNS 查询和应用流量](/zh/examples/hybrid-tunnel)
 
-[English](/examples/home-lab) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [哪座机柜会失去最后一条路径？](/zh/solutions/data-center-network)
 
@@ -22801,7 +22824,7 @@ isotopo review hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json --json
 
 [draw.io 的网络基础设施教程](https://www.drawio.com/docs/diagram-types/network-diagrams/)讨论了物理和逻辑视图。这个版本用两块等距底板区分站点，用线型区分查询和应用访问。
 
-[English](/examples/hybrid-tunnel) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [分支办公室通过哪个入口访问 SQL？](/zh/solutions/azure-hub-spoke)
 
@@ -22816,7 +22839,6 @@ Source: https://iso-topology.beauty/zh/examples/kubernetes-architecture
 
 在[可编辑模板](/assets/gallery/kubernetes-routing.yaml)中把服务选择器、Deployment 和 Pod 分开检查。先确定入口把请求交给哪个 Service，再核实哪些 Pod 实际满足选择条件。
 
-[English](../../examples/kubernetes-architecture.md)。
 
 示例假设一个普通的、使用 selector 的 Service，以及一个有两个 Pod 副本的 Deployment；它们位于同一 namespace。这是人为编写的教学模型，没有扫描集群，也不是生产部署实测。下载的 YAML 是 **iso-topology 图表文档，不是 Kubernetes 资源清单**，不要交给 `kubectl apply`。
 
@@ -22958,7 +22980,7 @@ isotopo validate lakehouse-serving.yaml
 isotopo serve lakehouse-serving.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/lakehouse-model-serving)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ---
 
@@ -23022,8 +23044,6 @@ cp samples/topology/langchain-app/input.yaml my-architecture.yaml
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-[English](/examples/langchain-agent-architecture)
-
 ---
 
 ## LangChain 与检查点 · 工具返回结果后，谁来决定下一步？
@@ -23058,8 +23078,6 @@ isotopo serve langchain-agent-loop.yaml
 ## 在工具返回处中断一次
 
 检查点分别记录会话标识、上次完成的步骤与尚未交回模型的工具结果。让流程在工具调用完成后暂停，再从最近检查点恢复。先核对有没有重复执行已经成功的工具，再检查模型是否读到了同一个调用的返回值。对有副作用的操作应另外设置去重和人工确认。
-
-[English](/examples/langchain-agent-loop)
 
 ---
 
@@ -23266,7 +23284,6 @@ isotopo studio draft/project.isotopo.json
 
 [检查连线与端口](/zh/guides/connections) · [保留手动布局](/zh/guides/preserve-diagram-layout)
 
-[English](/examples/layered-platform)
 
 ## 复现这张图
 
@@ -23336,8 +23353,6 @@ isotopo serve microservices.yaml
 
 换一个用户查询同一任务 ID，检查返回范围。对照状态查询与结果下载两条路径，它们都要校验调用者和任务的归属。
 
-[English](/examples/microservices)
-
 ---
 
 ## 多租户 SaaS · 共用一个入口，怎样避免读错租户的数据？
@@ -23377,7 +23392,35 @@ isotopo validate tenant-isolation.yaml
 isotopo serve tenant-isolation.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/multi-tenant-saas)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
+
+---
+
+## Neon 后端分支：一次头像上传，两条执行路径
+Source: https://iso-topology.beauty/zh/examples/neon-agent-debugging
+
+生产环境写入 Postgres 超时，Agent 在隔离分支重放成功。用一张等距图对照两边的路径。
+
+<div className="iso-playback">
+<video controls playsInline muted loop preload="none" width="100%" poster="/assets/neon/cover.png" aria-label="生产环境上传头像时写库超时。Agent 查日志，创建测试分支，重新上传后写入成功。">
+  <source src="/assets/neon/avatar.mp4" type="video/mp4" />
+</video>
+<button type="button" className="iso-watch" hidden>播放 · 13 秒</button>
+</div>
+
+[下载工程](/assets/plates/neon-avatar.isotopo.json) · [等距 SVG](/assets/plates/neon-avatar.svg) · [平面 SVG](/assets/neon/plan.svg) · [MP4](/assets/neon/avatar.mp4)
+
+在 [Neon 的头像上传案例](https://neon.com/blog/debug-your-neon-backend-with-your-agent)里，照片上传成功，更新用户资料却超时了。Agent 查完日志，创建分支，在分支上验证新索引。绿色路径表示同一张照片再次上传后写入成功。
+
+## 把同一条路径画两次
+
+[![左右两列分别是生产和测试分支的上传路径，中间一列是日志、Agent 和分支操作。](/assets/neon/plan.png)](/assets/neon/plan.svg)
+
+1. 用 [Studio](/zh/guides/studio) 打开工程，切到平面图。沿左列从存储桶往上读到 Postgres。
+2. 沿中间一列向下读。两条虚线分别标出 Agent 从哪里开始排查、从哪里重新发起上传。
+3. 把 **Logs** 改成 **分支日志**，再切到等距图，检查两边相同的服务是否依然对齐。
+
+动画在这 8 条连线的基础上增加了分支名称、底板和移动标记。
 
 ---
 
@@ -23413,8 +23456,6 @@ isotopo serve posthog-event-factory.yaml
 ## 用一条事件核对漏斗
 
 选取一个可识别的事件，检查客户端触发、摄取、存储和报表查询使用的事件名与身份。重复投递一次相同的标识，观察计数是否改变。将采集时间与处理时间分别记录，避免把延迟到达的事件当成当天新增行为。
-
-[English](/examples/posthog-event-factory)
 
 ---
 
@@ -23454,8 +23495,6 @@ isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
 ## 用一次回答核对两条路径
 
 打开[完整图源](/assets/cases/rag-glass.json)，从文档向索引追踪切分、向量化与写入，再从问题向模型追踪召回与回答。把同一个片段的版本记录在检索返回与模型输入里，检查中间有没有过滤或截断。[用四个对照样本排查](/zh/examples/google-cloud-rag-evaluation)。
-
-[English](/examples/rag-pipeline)
 
 ---
 
@@ -23502,8 +23541,6 @@ isotopo serve regional-recovery.yaml
 
 [下载切换后图源](/assets/cases/regional-recovery-failover.json)。圈出唯一能写入的数据库。从每个客户端开始走一遍，确认没有请求回到旧主库。实际切换还要核对复制位置、旧主库隔离记录和应用写入测试。
 
-[English](/examples/regional-disaster-recovery)
-
 ---
 
 ## 雪花模型 · 从销售追到品类，需要几次连接？
@@ -23545,8 +23582,6 @@ GROUP BY c.category_name;
 
 从事实表沿商品维度继续追踪到品类。检查每级的主键和外键，并在每一步对比事实行数与金额。遇到同一个下级成员对应多个上级成员时，先确认业务上的多重归属规则。 在隔离的练习数据库中查看示例定义后再运行。
 
-[English](/examples/snowflake-schema)
-
 ---
 
 ## 星型模型 · 同一笔销售由哪些维度描述？
@@ -23587,8 +23622,6 @@ GROUP BY p.category_name;
 
 先确认事实表一行代表什么，再检查外键能否唯一对应每个维度成员。按日期和商品分别汇总，核对连接前后的订单数与金额，防止重复计入。 在隔离的练习数据库中查看示例定义后再运行。
 
-[English](/examples/star-schema)
-
 ---
 
 ## Webhook 失败处理 · 签名错误和重试耗尽应该去同一个地方吗？
@@ -23626,7 +23659,7 @@ isotopo validate webhook-recovery.yaml
 isotopo serve webhook-recovery.yaml
 ```
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/webhook-failure-handling)
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver)
 
 ---
 
@@ -23647,7 +23680,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-filters">
 
-<input type="search" aria-label="搜索工程" placeholder="搜索工程" /><label aria-label="分类"><select><option value="All">全部分类</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><label aria-label="任务"><select><option value="All">全部任务</option><option value="trace">追踪路径</option><option value="change">改动连接</option><option value="failure">验证故障</option><option value="handoff">交付方案</option></select></label><button type="button">重置</button><span aria-live="polite">35 个项目</span>
+<input type="search" aria-label="搜索工程" placeholder="搜索工程" /><label aria-label="分类"><select><option value="All">全部分类</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><label aria-label="任务"><select><option value="All">全部任务</option><option value="trace">追踪路径</option><option value="change">改动连接</option><option value="failure">验证故障</option><option value="handoff">交付方案</option></select></label><button type="button">重置</button><span aria-live="polite">36 个项目</span>
 
 </div>
 
@@ -23768,6 +23801,26 @@ Source: https://iso-topology.beauty/zh/gallery
 <div className="iso-print-actions">
 
 <a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Snowflake" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling#edit-snowflake">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI" data-task="failure" data-name="Neon · 头像上传 neon-avatar">
+
+<a className="iso-case-art" href="/assets/plates/neon-avatar.svg" style={{ background: "#000000" }}><img src="/assets/plates/neon-avatar.png" alt="Neon · 头像上传 架构图" loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/neon-agent-debugging">Neon 后端分支：一次头像上传，两条执行路径 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">把 Logs 改成分支日志，保留两条上传路径。</p><p className="iso-check">对照生产分支写入失败和测试分支重放成功的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/neon-avatar.isotopo.json" download="neon-avatar.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Neon · 头像上传" aria-live="polite">复制修改要求</button><a href="/zh/examples/neon-agent-debugging">相关案例 →</a>
 
 </div>
 
@@ -24903,7 +24956,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div role="navigation" className="iso-collection-footer" aria-label="继续探索">
 
-<a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a><a href="/gallery" hrefLang="en" lang="en">English</a>
+<a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a>
 
 </div>
 
@@ -25113,7 +25166,6 @@ rm -i "$bin/isotopo"
 
 [快速开始](/zh/quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [手动编辑](/zh/guides/manual-quickstart)
 
-[English](/getting-started/01-install)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
@@ -25449,7 +25501,7 @@ Source: https://iso-topology.beauty/zh/guides/add-cache-without-reflow
 
 部署清单里已经有 Redis，架构图里的订单 API 还没连上缓存。团队刚排好这张图，这次只允许增加一个节点和一条线。
 
-[下载前后两个工程、清单和回放脚本](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [在 GitHub 查看源文件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [English](/guides/add-cache-without-reflow)
+[下载前后两个工程、清单和回放脚本](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [在 GitHub 查看源文件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)
 
 ![红色的 Redis 放在 API 旁的空位，周围服务保留原位置](/assets/handoffs/cache.png)
 
@@ -25963,7 +26015,7 @@ Source: https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code
 
 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，跟随代码变化更新图源。
 
-让 Agent 沿着仓库中的一个请求，找出处理它的服务、存储和调用关系，再画成可编辑的架构图。把参考过的文件记在图源旁，后续代码变化时就能找到需要更新的部分。[English](../../guides/architecture-diagrams-from-code.md)。
+让 Agent 沿着仓库中的一个请求，找出处理它的服务、存储和调用关系，再画成可编辑的架构图。把参考过的文件记在图源旁，后续代码变化时就能找到需要更新的部分。
 
 Agent 负责读代码并编写图源，iso-topology 负责验证和渲染。先选一个你熟悉、能够核对的子系统。
 
@@ -26134,7 +26186,7 @@ Source: https://iso-topology.beauty/zh/guides/choose-architecture-view
 
 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
 
-先确定这张架构图要回答什么问题：系统上下文图解释使用者与相邻系统，容器图解释应用和数据存储，部署图解释某个环境中的实例放在哪里，动态或时序视图解释一次具体交互的顺序。**等距和俯视是画面的呈现方式，不决定这些语义。** [English](../../guides/choose-architecture-view.md)。
+先确定这张架构图要回答什么问题：系统上下文图解释使用者与相邻系统，容器图解释应用和数据存储，部署图解释某个环境中的实例放在哪里，动态或时序视图解释一次具体交互的顺序。**等距和俯视是画面的呈现方式，不决定这些语义。**
 
 下面用两份 YAML 分别画逻辑应用和部署实例。如果你需要让多张视图共享一个 C4 模型，可以使用 [Structurizr DSL](https://docs.structurizr.com/dsl)；本例的两张图由作者分别维护。
 
@@ -26303,7 +26355,7 @@ isotopo verify docs/cloud/studio.isotopo.json mine.isotopo.json --expect docs/cl
 
 前 10 秒展示会话摘录和首次渲染结果。Studio 实录用的是调过字号、图标和间距的副本，最后一帧是加队列的改造提案。
 
-[直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
+[直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4)
 
 想先看看这两条写入能否复现？[下载运单练习包](https://nexusfox88.github.io/iso-topology/files/bf2e918679ade888702c6a286454b321866447f5ed1726df1e29fdbd86c1813b/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
 
@@ -26541,7 +26593,6 @@ isotopo render services.d2 ./out
 
 [继续学习布局](/zh/guides/build) · [让 Agent 修改图](/zh/getting-started/00-onboarding)
 
-[English](/guides/cli-quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/cli-quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/cli-quickstart" />
@@ -26558,7 +26609,7 @@ Source: https://iso-topology.beauty/zh/guides/cloud-services
 <img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
 <img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
 
-[查看 SVG](/assets/cloud/aws-dual-az.svg) · [下载项目](/assets/cloud/aws-dual-az.isotopo.json) · [English](/guides/cloud-services)
+[查看 SVG](/assets/cloud/aws-dual-az.svg) · [下载项目](/assets/cloud/aws-dual-az.isotopo.json)
 
 ## 挪开一条连线
 
@@ -26839,8 +26890,6 @@ canvas:
   routing: negotiated
 ```
 
-[English](/guides/connections)
-
 ---
 
 ## 用三张架构图讲清一次迁移
@@ -26972,7 +27021,6 @@ Source: https://iso-topology.beauty/zh/guides/design-architecture-before-terrafo
 
 [可编辑模板](/assets/gallery/azure-private-app.yaml)
 
-[English](../../guides/design-architecture-before-terraform.md)。
 
 在[这次 Azure 设计讨论](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/)中，评审者指出了一个常见误读：把 VNet Integration 当成私网入站访问；另一个追问是，关闭公网后 CI 如何部署。下面围绕这两个问题重新设计一个教学方案。
 
@@ -27061,7 +27109,7 @@ Source: https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams
 
 保留可编辑图源，并让下一位编辑者读取它的最新版本，AI 生成的架构图就可以继续修改。这个例子让一份 YAML 依次经历生成、添加缓存、浏览器改名，再交给 Agent 增加节点。
 
-[在本地 Studio 开始](/zh/quickstart) · [English](../../guides/edit-ai-generated-diagrams.mdx)
+[在本地 Studio 开始](/zh/quickstart)
 
 ## 观看 65 秒交接演示
 
@@ -27368,7 +27416,7 @@ Source: https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent
 
 如果两张图的节点和连线完全相同，只需维护**一份工程**。用 `--projection top` 导出平面图，用 `--projection iso` 导出等距图。[用机房网络试一次](/zh/solutions/data-center-network)，还能在 Git 里核对改动的端口。
 
-如果两张图的箭头含义不同，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
+如果两张图的箭头含义不同，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
@@ -27533,7 +27581,7 @@ Source: https://iso-topology.beauty/zh/guides/local-rendering-and-data
 
 说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 
-CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安装工具并下载外部素材；使用云端 Coding Agent 时，另行确认客户端如何处理你提供的图源。[English](../../guides/local-rendering-and-data.md)。
+CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安装工具并下载外部素材；使用云端 Coding Agent 时，另行确认客户端如何处理你提供的图源。
 
 ## 图源在哪处理？
 
@@ -27669,7 +27717,6 @@ isotopo studio website.yaml
 - [编写 D2 并从命令行出图](/zh/guides/cli-quickstart)。
 - [查看架构图示例](/zh/gallery)。
 
-[English](/guides/manual-quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/manual-quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/manual-quickstart" />
@@ -27692,7 +27739,7 @@ Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-t
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
 - **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](/zh/agent/MCP) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用 Axoview、FossFLOW 和 iso-topology 测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
+本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用 Axoview、FossFLOW 和 iso-topology 测试了项目交接，次日又在干净环境中重开了导出的文件。
 
 ## 汇报用等距图，评审用平面图，要维护两份吗？
 
@@ -27905,8 +27952,6 @@ isotopo review "$rescue/before.isotopo.json" diagrams/service.isotopo.json
 ## 可下载的对照文件
 
 [练习压缩包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip) · [基线图纸](/assets/readme-starter.svg)
-
-[English](/guides/preserve-diagram-layout)
 
 ---
 
@@ -28890,7 +28935,6 @@ isotopo studio out/project.isotopo.json
 
 查看[完整请求参数、工程模式与版本冲突处理](/zh/reference/http)。
 
-[English](/guides/studio)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
@@ -28956,7 +29000,6 @@ theme:
       stroke: {color: "#52635B", width: 1}
 ```
 
-[English](/guides/styling)
 
 ## 在工程副本中试一试
 
@@ -28981,7 +29024,7 @@ Source: https://iso-topology.beauty/zh/guides/switch-shutdown
 
 **Build 02 会断网。** Build 01 和存储各少一条备用路径，备份机原本就走 Access B。先移走 C17 的交换机端，再关 Access A，结果就不同了。
 
-[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [English](/guides/switch-shutdown)
+[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip)
 
 解压后离线打开 `index.html`，点 **Play move**。留意中间那一步，哪怕接对了端口，拔线期间 Build 02 也会中断。因此要等在跑的构建任务结束，再动这条线。
 
@@ -29145,7 +29188,6 @@ require github.com/NexusFox88/iso-topology v0.17.0
 
 [Studio 行为](/zh/guides/studio) · [CLI 参考](/zh/reference/cli)
 
-[English](/guides/troubleshooting)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />
@@ -29241,7 +29283,7 @@ Source: https://iso-topology.beauty/zh
       <div className="iso-plate-note"><span className="iso-plate-caption">追踪请求从 Service 到 Pod 的路径。</span></div>
       <div className="iso-system-bar"><strong>Kubernetes</strong><a className="iso-carousel-edit" href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div>
     </section>
-    <a className="iso-view-all" href="/zh/gallery">浏览 35 张作品 ↗</a>
+    <a className="iso-view-all" href="/zh/gallery">浏览 36 张作品 ↗</a>
   </div>
 <section className="iso-route" id="try-an-edit" aria-labelledby="iso-route-title">
 <div className="iso-route-art">
@@ -29407,7 +29449,7 @@ isotopo design system.d2 diagram
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>开源 · Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/integrations">工具集成</a><a href="/zh/gallery">架构图库</a><a href="/zh/reference">技术参考</a><a href="/zh/blog">工程博客</a><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/getting-started/01-install">手动安装</a><a href="/zh/getting-started/05-publishing#readme-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a><a href="/" hrefLang="en" lang="en">English</a></nav><p className="iso-limits"><a href="/zh/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>开源 · Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/integrations">工具集成</a><a href="/zh/gallery">架构图库</a><a href="/zh/reference">技术参考</a><a href="/zh/blog">工程博客</a><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/getting-started/01-install">手动安装</a><a href="/zh/getting-started/05-publishing#readme-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/zh/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -29470,7 +29512,7 @@ Source: https://iso-topology.beauty/zh/integrations
 <a className="iso-text-link" href="/zh/reference"><span><strong>技术参考</strong><small>查找参数、工程文件和工具调用。</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/agent/skill-handoff">换个 Agent 接着改 →</a><a href="/zh/gallery">浏览图库 →</a><a href="/integrations" hrefLang="en" lang="en">English</a></div>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/agent/skill-handoff">换个 Agent 接着改 →</a><a href="/zh/gallery">浏览图库 →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />
@@ -29596,7 +29638,6 @@ isotopo studio review/sheet-01.isotopo.json
 
 只分享检查过的 HTML 或 SVG。报告不包含原始 Span ID、属性和状态消息，服务别名、时间和依赖关系仍可能暴露系统信息。原始文件和别名表请留在本地。图中只显示这次请求涉及的路径，系统可能还有其他调用关系。
 
-[English](/integrations/jaeger)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations/jaeger" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations/jaeger" />
@@ -32941,7 +32982,6 @@ Source: https://iso-topology.beauty/zh/solutions
 
 <a className="iso-study-footer" href="/zh/gallery">浏览完整作品库 ↗</a>
 
-<div className="iso-index-end"><a href="/solutions" hrefLang="en" lang="en">English</a></div>
 </div>
 
 ---

@@ -15,7 +15,7 @@ Pause at the first frame. Count the orange layers above the **four nodes outside
 <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
-[Watch the 25-second recording](/assets/eks/placement.mp4) · [Open the first project](/assets/eks/01-concentrated.isotopo.json) · [中文](/zh/examples/eks-failure-domains)
+[Watch the 25-second recording](/assets/eks/placement.mp4) · [Open the first project](/assets/eks/01-concentrated.isotopo.json)
 
 ## Read the placement
 

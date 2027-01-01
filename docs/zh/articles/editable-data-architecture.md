@@ -4,7 +4,7 @@ sidebarTitle: "让数据架构图可持续编辑"
 description: "用 DuckDB、Databricks 和 Snowflake 分别讨论执行位置、模型交付和数据访问边界，再做一次只读 Agent 接入评审。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/editable-data-architecture" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 评审数据平台时，先把最容易引发分歧的问题写下来。查询跑在哪里？谁发布模型？新增的消费者能读哪些表？这三个问题分别决定了下面三张图里哪些连线值得留下。
 

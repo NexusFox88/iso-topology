@@ -15,7 +15,7 @@ mode: "wide"
 <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
-[查看 25 秒录屏](/assets/eks/placement.mp4) · [下载第一张图的项目](/assets/eks/01-concentrated.isotopo.json) · [English](/examples/eks-failure-domains)
+[查看 25 秒录屏](/assets/eks/placement.mp4) · [下载第一张图的项目](/assets/eks/01-concentrated.isotopo.json)
 
 ## 从图里读出故障范围
 

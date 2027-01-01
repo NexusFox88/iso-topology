@@ -11,7 +11,7 @@ mode: "wide"
 
 ![订单和仓库扫码汇入中央的 Kite Hub，再派车、写入运单库。车队向右侧的追踪服务上报位置。](/assets/kite/kite.svg)
 
-[看 34 秒录屏](#在-studio-换上正式标志) · [放大查看 SVG](/assets/kite/kite.svg) · [下载 PNG](/assets/kite/kite.png) · [精修前的项目](/assets/kite/draft.isotopo.json) · [English](/examples/custom-logos)
+[看 34 秒录屏](#在-studio-换上正式标志) · [放大查看 SVG](/assets/kite/kite.svg) · [下载 PNG](/assets/kite/kite.png) · [精修前的项目](/assets/kite/draft.isotopo.json)
 
 ## 让 Agent 读取品牌目录
 

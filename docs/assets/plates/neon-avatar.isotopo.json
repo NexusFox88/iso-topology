@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#000000'\n  padding: 42\n  aspectRatio: -1\n  projection: iso\n  iconMode: face\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\n    weight: '600'\n    color: '#E4F1EB'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: uploads\n      label: uploads/\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjRTRGMUVCIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMTMiIHJ4PSIyMyIgcnk9IjgiLz48cGF0aCBkPSJNOSAxM2w1IDM2YzEgMTEgMzUgMTEgMzYgMGw1LTM2TTEyIDMxYzUgOSAzNSA5IDQwIDBNMzIgMjlWNW0tOCA4IDgtOCA4IDgiLz48L3N2Zz4=\n      style:\n        palette:\n          top: '#1F2428'\n          left: '#101517'\n          right: '#171C20'\n        stroke:\n          width: 2.5\n          color: '#939BA1'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#E4F1EB'\n          family: Source Sans Pro\n    - id: resize\n      label: onupload\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 0\n        wy: -582\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjRTRGMUVCIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDE2TDMgMzJsMTIgMTZtMzQtMzIgMTIgMTYtMTIgMTYiLz48cGF0aCBkPSJNMzYgNEwxNyAzN2gxM0wyNiA2MGwyMC0zNEgzM1oiIGZpbGw9IiNFNEYxRUIiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==\n      style:\n        palette:\n          top: '#1F2428'\n          left: '#101517'\n          right: '#171C20'\n        stroke:\n          width: 2.5\n          color: '#939BA1'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#E4F1EB'\n          family: Source Sans Pro\n    - id: pg\n      label: Postgres\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 0\n        wy: -1164\n        wz: 0\n      icon: iso://si/postgresql/FFAE98\n      style:\n        palette:\n          top: '#351D1B'\n          left: '#21110F'\n          right: '#2C1612'\n        stroke:\n          width: 2.5\n          color: '#FF886D'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#FFAE98'\n          family: Source Sans Pro\n    - id: fork\n      label: Branch\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 606\n        wy: 0\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjQzZEREZGIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxMiIgcj0iNyIvPjxjaXJjbGUgY3g9IjQ5IiBjeT0iMTUiIHI9IjciLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjUyIiByPSI3Ii8+PHBhdGggZD0iTTE2IDIwdjI0bTAgMEMxNiAyNyA0OSA0MiA0OSAyMyIvPjwvc3ZnPg==\n      style:\n        palette:\n          top: '#1D2533'\n          left: '#121A24'\n          right: '#12161E'\n        stroke:\n          width: 2.5\n          color: '#96B8EA'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#C6DDFF'\n          family: Source Sans Pro\n    - id: agent\n      label: Agent\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 606\n        wy: -582\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjMDYyNzFCIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNCIgeT0iOSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjQ2IiByeD0iNSIvPjxwYXRoIGQ9Ik0xNSAyNmw5IDgtOSA4bTE2IDBoMTFNNDUgMnYxOE0zNiAxMWgxOCIgLz48L3N2Zz4=\n      style:\n        palette:\n          top: '#D5FFE9'\n          left: '#56C098'\n          right: '#349976'\n        stroke:\n          width: 2.5\n          color: '#B4FFDF'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#06271B'\n          family: Source Sans Pro\n    - id: logs\n      label: Logs\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 606\n        wy: -1164\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjQzZEREZGIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4IDEyaDM2TTE4IDI3aDI0TTE4IDQyaDExTTE4IDU2aDM2TTYgMTJoMU02IDI3aDFNNiA0MmgxTTYgNTZoMSIvPjxwYXRoIGQ9Ik00MyAzNGgxNG0tNy03djE0Ii8+PC9zdmc+\n      style:\n        palette:\n          top: '#1D2533'\n          left: '#121A24'\n          right: '#12161E'\n        stroke:\n          width: 2.5\n          color: '#96B8EA'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#C6DDFF'\n          family: Source Sans Pro\n    - id: test_upload\n      label: uploads/\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 1212\n        wy: 0\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjQTZGOENEIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMTMiIHJ4PSIyMyIgcnk9IjgiLz48cGF0aCBkPSJNOSAxM2w1IDM2YzEgMTEgMzUgMTEgMzYgMGw1LTM2TTEyIDMxYzUgOSAzNSA5IDQwIDBNMzIgMjlWNW0tOCA4IDgtOCA4IDgiLz48L3N2Zz4=\n      style:\n        palette:\n          top: '#08251F'\n          left: '#071410'\n          right: '#091C15'\n        stroke:\n          width: 2.5\n          color: '#30C595'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#A6F8CD'\n          family: Source Sans Pro\n    - id: test_resize\n      label: onupload\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 1212\n        wy: -582\n        wz: 0\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc3Ryb2tlPSIjQTZGOENEIiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDE2TDMgMzJsMTIgMTZtMzQtMzIgMTIgMTYtMTIgMTYiLz48cGF0aCBkPSJNMzYgNEwxNyAzN2gxM0wyNiA2MGwyMC0zNEgzM1oiIGZpbGw9IiNBNkY4Q0QiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==\n      style:\n        palette:\n          top: '#08251F'\n          left: '#071410'\n          right: '#091C15'\n        stroke:\n          width: 2.5\n          color: '#30C595'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#A6F8CD'\n          family: Source Sans Pro\n    - id: test_pg\n      label: Postgres\n      shape: rectangle\n      geom:\n        w: 354\n        d: 286\n        h: 72\n      offset:\n        wx: 1212\n        wy: -1164\n        wz: 0\n      icon: iso://si/postgresql/99FEC6\n      style:\n        palette:\n          top: '#0B3828'\n          left: '#0E251F'\n          right: '#0D3123'\n        stroke:\n          width: 2.5\n          color: '#69F3B4'\n        text:\n          orient: iso\n          size: 56\n          weight: '600'\n          color: '#99FEC6'\n          family: Source Sans Pro\n    connectors:\n    - from: uploads.port-back\n      to: resize.port-front\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#A7B6C1'\n      arrow: triangle\n    - from: resize.port-back\n      to: pg.port-front\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#FF886D'\n      arrow: triangle\n    - from: pg.port-right\n      to: logs.port-left\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#9FBCE4'\n        dash: 7 6\n      arrow: triangle\n    - from: logs.port-front\n      to: agent.port-back\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#9FBCE4'\n      arrow: triangle\n    - from: agent.port-front\n      to: fork.port-back\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#9FBCE4'\n      arrow: triangle\n    - from: fork.port-right\n      to: test_upload.port-left\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#A8C9EC'\n        dash: 7 6\n      arrow: triangle\n    - from: test_upload.port-back\n      to: test_resize.port-front\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#34D59A'\n      arrow: triangle\n    - from: test_resize.port-back\n      to: test_pg.port-front\n      routing: orthogonal\n      stroke:\n        width: 7.5\n        color: '#34D59A'\n      arrow: triangle\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "agent": {
+        "x": 606,
+        "y": -582,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "fork": {
+        "x": 606,
+        "y": 0,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "logs": {
+        "x": 606,
+        "y": -1164,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "pg": {
+        "x": 0,
+        "y": -1164,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "resize": {
+        "x": 0,
+        "y": -582,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "test_pg": {
+        "x": 1212,
+        "y": -1164,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "test_resize": {
+        "x": 1212,
+        "y": -582,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "test_upload": {
+        "x": 1212,
+        "y": 0,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      },
+      "uploads": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 354,
+        "d": 286,
+        "h": 72
+      }
+    }
+  }
+}

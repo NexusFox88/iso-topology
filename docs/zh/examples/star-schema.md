@@ -36,5 +36,3 @@ GROUP BY p.category_name;
 [字段图源](/assets/cases/star-schema-logical.json) · [查看练习 SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql)
 
 先确认事实表一行代表什么，再检查外键能否唯一对应每个维度成员。按日期和商品分别汇总，核对连接前后的订单数与金额，防止重复计入。 在隔离的练习数据库中查看示例定义后再运行。
-
-[English](/examples/star-schema)

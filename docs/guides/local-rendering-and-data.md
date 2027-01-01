@@ -4,7 +4,7 @@ sidebarTitle: "Local rendering and data"
 description: "Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files."
 ---
 
-Render locally with the CLI or Studio, using your source files and bundled icons. To work offline, install the tools and download any external assets first. If you use a hosted coding agent, check how that client handles the source you give it. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
+Render locally with the CLI or Studio, using your source files and bundled icons. To work offline, install the tools and download any external assets first. If you use a hosted coding agent, check how that client handles the source you give it.
 
 ## Which part handles the source?
 

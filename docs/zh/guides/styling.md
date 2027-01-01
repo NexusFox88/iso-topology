@@ -41,7 +41,6 @@ theme:
       stroke: {color: "#52635B", width: 1}
 ```
 
-[English](/guides/styling)
 
 ## 在工程副本中试一试
 

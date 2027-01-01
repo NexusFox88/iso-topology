@@ -21,7 +21,6 @@ isotopo studio draft/project.isotopo.json
 
 [检查连线与端口](/zh/guides/connections) · [保留手动布局](/zh/guides/preserve-diagram-layout)
 
-[English](/examples/layered-platform)
 
 ## 复现这张图
 

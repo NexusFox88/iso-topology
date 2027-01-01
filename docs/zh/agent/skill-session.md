@@ -62,5 +62,3 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 [当前图纸 SVG](/assets/agent-session-2026-12-11/current-topology.svg) · [校验 JSON](/assets/agent-session-2026-12-11/verification.json) · [纠正请求 TXT](https://nexusfox88.github.io/iso-topology/files/b694506e9a05ea8ad733e1587e7d6cdcef76e0cbf81ae22d8ea4b24e44331009/correction-request.txt)
 
 [当前请求 TXT](https://nexusfox88.github.io/iso-topology/files/bd1d62fd2476d5cf01cbe973c9e2b59d30d4148b7f236771ddc33000d6387ab4/current-request.txt) · [交接请求 TXT](https://nexusfox88.github.io/iso-topology/files/e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt) · [请求 TXT](https://nexusfox88.github.io/iso-topology/files/f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171/request.txt)
-
-[English](/agent/skill-session)

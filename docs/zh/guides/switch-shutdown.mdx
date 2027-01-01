@@ -6,7 +6,7 @@ description: "在两台 42U 机柜里核对跳线两端、配线架和备用路�
 
 **Build 02 会断网。** Build 01 和存储各少一条备用路径，备份机原本就走 Access B。先移走 C17 的交换机端，再关 Access A，结果就不同了。
 
-[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [English](/guides/switch-shutdown)
+[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip)
 
 解压后离线打开 `index.html`，点 **Play move**。留意中间那一步，哪怕接对了端口，拔线期间 Build 02 也会中断。因此要等在跑的构建任务结束，再动这条线。
 

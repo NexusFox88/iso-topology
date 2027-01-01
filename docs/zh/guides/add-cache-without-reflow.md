@@ -6,7 +6,7 @@ description: "从 Kubernetes 清单里找到图上漏画的 Redis，校验只增
 
 部署清单里已经有 Redis，架构图里的订单 API 还没连上缓存。团队刚排好这张图，这次只允许增加一个节点和一条线。
 
-[下载前后两个工程、清单和回放脚本](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [在 GitHub 查看源文件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [English](/guides/add-cache-without-reflow)
+[下载前后两个工程、清单和回放脚本](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [在 GitHub 查看源文件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)
 
 ![红色的 Redis 放在 API 旁的空位，周围服务保留原位置](/assets/handoffs/cache.png)
 

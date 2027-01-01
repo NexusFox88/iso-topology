@@ -8,7 +8,7 @@ iso-topology is an open-source architecture diagram tool. Your coding agent can 
 
 In the [leaf-spine network](/solutions/data-center-network), two upstream paths share a single cable. Use the flat view to trace them and the isometric view to locate the rack. Both SVGs come from one project. Compare the saved revision in Git with your agent’s edit using `isotopo review` to see which ports changed.
 
-[Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai) · [中文](/zh/concepts/what-is-iso-topology)
+[Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai)
 
 ![An existing service diagram before and after adding a queue](/assets/articles/queue-edit/comparison.svg)
 

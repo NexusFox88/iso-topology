@@ -8,7 +8,6 @@ description: "用两张可编辑架构图解释 Kubernetes Service、Deployment�
 
 在[可编辑模板](/assets/gallery/kubernetes-routing.yaml)中把服务选择器、Deployment 和 Pod 分开检查。先确定入口把请求交给哪个 Service，再核实哪些 Pod 实际满足选择条件。
 
-[English](../../examples/kubernetes-architecture.md)。
 
 示例假设一个普通的、使用 selector 的 Service，以及一个有两个 Pod 副本的 Deployment；它们位于同一 namespace。这是人为编写的教学模型，没有扫描集群，也不是生产部署实测。下载的 YAML 是 **iso-topology 图表文档，不是 Kubernetes 资源清单**，不要交给 `kubectl apply`。
 

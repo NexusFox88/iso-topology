@@ -24,7 +24,7 @@ Run `python3 check.py` to replay two solutions and three counterexamples. This n
 
 ## Replay the original exercises
 
-[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
+[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py)
 
 ![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
 

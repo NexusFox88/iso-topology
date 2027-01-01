@@ -81,7 +81,6 @@ require github.com/NexusFox88/iso-topology v0.17.0
 
 [Studio 行为](/zh/guides/studio) · [CLI 参考](/zh/reference/cli)
 
-[English](/guides/troubleshooting)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />

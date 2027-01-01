@@ -1547,5 +1547,23 @@
       "docs/assets/reading/uploads-zh-plan.svg": "10bc9d0464ffe1aece4b5e3b0546237022827de22d0a87072b499a9193153886"
     },
     "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/neon-avatar.isotopo.json",
+    "source_sha256": "0cc1847c5792557cd63e53ae68c9ce6018178b3eae0e6ae5275183af9a74deab",
+    "files_sha256": {
+      "docs/assets/plates/neon-avatar.png": "b859c49e02eecb1f060cafafc1e104995625fcf69cc2de900da8b77868f778ec",
+      "docs/assets/plates/neon-avatar.svg": "5aa2865da5ad4e13ba50b9a7c29b3495817ca3787aee12c7bee3ed6b05ede272"
+    },
+    "connectors": 8
+  },
+  {
+    "source": "docs/assets/plates/neon-avatar.isotopo.json",
+    "source_sha256": "0cc1847c5792557cd63e53ae68c9ce6018178b3eae0e6ae5275183af9a74deab",
+    "files_sha256": {
+      "docs/assets/neon/plan.png": "aca12e1e52fe6b5731e1231f34c03104554ba290116c34d3a58b6702dbe2a5f1",
+      "docs/assets/neon/plan.svg": "635c1bbbd9f59869362e391d270577b8aabc20e0dee48ac5eb93c0d766bfa106"
+    },
+    "connectors": 8
   }
 ]

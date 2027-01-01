@@ -16,7 +16,7 @@ keywords: ["architecture diagram from text", "isometric architecture diagram", "
 "twitter:image:height": "672"
 ---
 
-<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/architecture-diagram-from-text" hrefLang="zh">简体中文</a></div>
+<div className="iso-post-meta"><a href="/blog">All posts</a></div>
 
 You know how your app works. Explaining it to someone else usually takes a drawing.
 

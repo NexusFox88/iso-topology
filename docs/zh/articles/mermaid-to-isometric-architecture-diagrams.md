@@ -4,7 +4,7 @@ sidebarTitle: "Mermaid 与等距图"
 description: "对照 API、RAG 和 DuckDB 三组真实渲染结果，核对每条有向连接，再下载源文件复现。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/mermaid-to-isometric-architecture-diagrams" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 一张架构图换了布局，怎样知道它还在说同一件事？先把图上的颜色、图标和坐标放到一边，逐条记录“起点 → 终点”。同一对节点有多条关系时，每条都要记下来。
 

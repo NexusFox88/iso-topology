@@ -41,5 +41,3 @@ isotopo serve regional-recovery.yaml
 [![切换后的写入与恢复路径](/assets/cases/regional-recovery-failover.png)](/assets/cases/regional-recovery-failover.svg)
 
 [下载切换后图源](/assets/cases/regional-recovery-failover.json)。圈出唯一能写入的数据库。从每个客户端开始走一遍，确认没有请求回到旧主库。实际切换还要核对复制位置、旧主库隔离记录和应用写入测试。
-
-[English](/examples/regional-disaster-recovery)

@@ -4,7 +4,7 @@ sidebarTitle: "本地渲染与数据"
 description: "说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。"
 ---
 
-CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安装工具并下载外部素材；使用云端 Coding Agent 时，另行确认客户端如何处理你提供的图源。[English](../../guides/local-rendering-and-data.md)。
+CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安装工具并下载外部素材；使用云端 Coding Agent 时，另行确认客户端如何处理你提供的图源。
 
 ## 图源在哪处理？
 

@@ -4,7 +4,7 @@ sidebarTitle: "从文本到架构图"
 description: "从一条请求的去向开始，画出五个组件。再把同步写库改成后台任务，比较两次导出的 SVG。"
 ---
 
-<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/architecture-diagram-from-text" hrefLang="en">English</a></div>
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a></div>
 
 第一次接手一个项目，你可能只想知道一件事：用户发出请求后，谁会接触数据库？先画出回答这个问题需要的五个组件。
 

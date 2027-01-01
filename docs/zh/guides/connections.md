@@ -50,5 +50,3 @@ connectors:
 canvas:
   routing: negotiated
 ```
-
-[English](/guides/connections)

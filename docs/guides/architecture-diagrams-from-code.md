@@ -6,7 +6,7 @@ description: "Turn repository evidence into an editable architecture diagram. Tr
 
 Ask your agent to trace one request through your repository, then turn the components and calls into an editable diagram. Keep a short note of the files it used so you can update the diagram when the code changes.
 
-The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
+The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review.
 
 ## Catch a Service that landed without a diagram change
 

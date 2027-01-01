@@ -49,5 +49,3 @@ isotopo doctor
 isotopo render --no-repair --report duckdb.yaml ./out-duckdb
 isotopo studio duckdb.yaml
 ```
-
-[English](/examples/duckdb-analytics-ecosystem)

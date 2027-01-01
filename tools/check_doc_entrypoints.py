@@ -83,8 +83,8 @@ for language in config["navigation"]["languages"]:
             if section == "blog":
                 alternate = other + "articles/" + path.stem
                 post = path.read_text(encoding="utf-8")
-                if f'href="/{alternate}"' not in post or f'href="/{entry}"' not in post:
-                    failures.append(f"{route} needs links to {entry} and {alternate}")
+                if not (root / "docs" / (alternate + path.suffix)).is_file() or f'href="/{entry}"' not in post:
+                    failures.append(f"{route} needs its {entry} link and matching edition {alternate}")
 
 # Mintlify does not serve archives, captions or Mermaid source directly. Keep short
 # download URLs working as new content-addressed versions are published.

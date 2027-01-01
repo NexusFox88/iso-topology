@@ -201,7 +201,6 @@ rm -i "$bin/isotopo"
 
 [快速开始](/zh/quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [手动编辑](/zh/guides/manual-quickstart)
 
-[English](/getting-started/01-install)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />

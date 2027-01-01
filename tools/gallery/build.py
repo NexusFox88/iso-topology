@@ -17,6 +17,7 @@ def canvas_color(svg):
  return color.lower()
 
 ZH_TITLES={
+ 'neon-avatar':'Neon · 头像上传',
  'aws-dual-az':'AWS · 双可用区', 'langchain':'LangChain · Agent 应用',
  'gcp-sensors':'Google Cloud · 遥测', 'lakehouse':'湖仓 Agent', 'duckdb-local':'DuckDB · 本地文件',
  'aws-events':'AWS · 死信队列','aws-ingress':'AWS · 流量入口','aws-accounts':'AWS · 集中日志',
@@ -149,7 +150,7 @@ mode: "custom"
   section=[c for c in cases if c['category']==cat and not c['featured']]
   section.sort(key=lambda c: not c['image'].startswith('/assets/field-notes/'))
   gallery+='\n'.join(card(c) for c in section)+'\n</div></section>\n'
- gallery+='''<div className="iso-collection-footer"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a><a href="/zh/gallery" hrefLang="zh" lang="zh">简体中文</a></div>
+ gallery+='''<div className="iso-collection-footer"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a></div>
 </div>
 
 '''
@@ -174,7 +175,7 @@ mode: "custom"
   zh_gallery+=f'<section id="{category}" className="iso-collection-section"><div className="iso-collection-heading"><h2>{title}</h2></div><div className="iso-case-grid">\n'
   zh_gallery+='\n'.join(card(c,zh=True) for c in cases if c['category']==category and not c['featured'])
   zh_gallery+='\n</div></section>\n'
- zh_gallery+='''<div role="navigation" className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a><a href="/gallery" hrefLang="en" lang="en">English</a></div>
+ zh_gallery+='''<div role="navigation" className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a></div>
 </div>
 '''
  zh_gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',zh_gallery)

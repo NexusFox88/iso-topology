@@ -11,7 +11,7 @@ The delivery team has a new logo. You have the dispatch diagram. Your colleague 
 
 ![Orders and Depot feed the lime Kite Hub. The hub assigns Fleet and writes Ledger. Fleet updates Tracking.](/assets/kite/kite.svg)
 
-[Watch the 34-second demo](#replace-the-dispatch-mark) · [Full-size SVG](/assets/kite/kite.svg) · [PNG](/assets/kite/kite.png) · [Before the edit](/assets/kite/draft.isotopo.json) · [中文](/zh/examples/custom-logos)
+[Watch the 34-second demo](#replace-the-dispatch-mark) · [Full-size SVG](/assets/kite/kite.svg) · [PNG](/assets/kite/kite.png) · [Before the edit](/assets/kite/draft.isotopo.json)
 
 ## Start with a folder of logos
 

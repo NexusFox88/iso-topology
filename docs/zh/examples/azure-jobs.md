@@ -46,7 +46,7 @@ isotopo review production/project.isotopo.json staging/project.isotopo.json --js
 
 让 Agent 复查时，要求它列出所有从新组指向生产服务的连接。预期为空。[继续练习仅复制数据库同步关系](/zh/guides/cloud-services)。
 
-[English](/examples/azure-jobs) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+[安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 ## 在工程副本中试一试
 
