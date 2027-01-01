@@ -12,7 +12,7 @@ description: "核对 Pi 和 OpenCode 的 Skill 发现方式、已有客户端记
 | --- | --- |
 | Codex 和 Claude Code | [实际编辑记录](/zh/agent/skill-handoff)展示两个客户端接续同一份工程，中途有人用 Studio 精修。 |
 | Pi 0.80.2 | RPC 命令列表从 `~/.agents/skills` 发现 `skill:draw-iso-diagram`。用 RPC 的本地命令接口审查 Studio 保存的工程，并导出平面图与等距图。[项目内的 Skill](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) 只会在受信任项目中加载。 |
-| OpenCode 1.19.6 | `opencode debug skill` 在 `.agents/skills` 中找到同一份文件。用 [v1 配置](/zh/guides/agent-clients)连接到了本地 MCP 服务。[OpenCode 目录说明](https://opencode.ai/docs/skills/)。 |
+| OpenCode 1.19.6 | `opencode debug skill` 在 `.agents/skills` 中找到同一份文件。用 [v1 配置](/zh/agent/clients)连接到了本地 MCP 服务。[OpenCode 目录说明](https://opencode.ai/docs/skills/)。 |
 | Cursor | 用编辑器[比较两个工程](/zh/integrations/cursor)。画布扩展和 Agent 可以分别使用。 |
 
 发现 Skill 只能确认客户端读到了说明。要检验一次模型会话，请让它[改动一条报表查询路径](/zh/quickstart)，再检查落盘的文件。无法调用本地工具的客户端还需要可执行渲染的环境。
@@ -21,7 +21,7 @@ description: "核对 Pi 和 OpenCode 的 Skill 发现方式、已有客户端记
 
 ## 其他客户端
 
-使用 Gemini CLI、GitHub Copilot、Antigravity、Kiro、Cline、Roo Code 或 Windsurf 时，先在安装器里找对应客户端。找不到时，可让能操作终端的 Agent 运行 `isotopo doctor` 和 `isotopo capabilities --section quickstart`。需要逐个调用绘图工具时，再[配置本地 MCP](/zh/guides/agent-clients)。
+使用 Gemini CLI、GitHub Copilot、Antigravity、Kiro、Cline、Roo Code 或 Windsurf 时，先在安装器里找对应客户端。找不到时，可让能操作终端的 Agent 运行 `isotopo doctor` 和 `isotopo capabilities --section quickstart`。需要逐个调用绘图工具时，再[配置本地 MCP](/zh/agent/clients)。
 
 **找不到 Skill？** 检查是否同时安装了 `draw-iso-diagram/SKILL.md` 和同级 `references/` 目录。项目级安装只作用于当前工作区。若使用容器或远程工作区，在 Agent 实际运行的环境中检查渲染器。
 

@@ -68,7 +68,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 isotopo setup generic
 ```
 
-把输出中的命令和参数填入客户端的 stdio 服务配置，重新打开会话并检查工具列表。需要逐项命令时见[客户端配置](/zh/guides/agent-clients)。
+把输出中的命令和参数填入客户端的 stdio 服务配置，重新打开会话并检查工具列表。需要逐项命令时见[客户端配置](/zh/agent/clients)。
 
 ## 接续 Studio 中的改动
 

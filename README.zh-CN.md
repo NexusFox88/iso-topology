@@ -97,7 +97,7 @@ npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 
-安装后，Agent 可以直接调用 CLI。通过本地 stdio 接入 MCP 时，在[客户端配置](https://iso-topology.beauty/zh/guides/agent-clients)中使用 `npx --yes @nexusfox88/iso-topology@latest`。
+安装后，Agent 可以直接调用 CLI。通过本地 stdio 接入 MCP 时，在[客户端配置](https://iso-topology.beauty/zh/agent/clients)中使用 `npx --yes @nexusfox88/iso-topology@latest`。
 
 ### 给 Agent 安装绘图 Skill
 
@@ -215,7 +215,7 @@ isotopo serve scene.d2
 
 | 工作方式 | 入口 |
 | --- | --- |
-| 接入编程 Agent | [快速开始](https://iso-topology.beauty/zh/quickstart) · [客户端接入](https://iso-topology.beauty/zh/guides/agent-clients) · [MCP 参考](https://iso-topology.beauty/agent/MCP) · [Agent Skills](skills/README.md) |
+| 接入编程 Agent | [快速开始](https://iso-topology.beauty/zh/quickstart) · [客户端接入](https://iso-topology.beauty/zh/agent/clients) · [MCP 参考](https://iso-topology.beauty/agent/MCP) · [Agent Skills](skills/README.md) |
 | 在脚本中自动出图 | [第一次渲染](https://iso-topology.beauty/zh/guides/cli-quickstart) · [CLI 参考](https://iso-topology.beauty/reference/cli) |
 | 在 Go 中集成渲染与编辑 | [Go API](https://iso-topology.beauty/reference/api) · [包参考](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | 编写完整场景 | [YAML 参考](https://iso-topology.beauty/reference/dsl-yaml) · [Agent 配方](https://iso-topology.beauty/agent/RECIPES) |

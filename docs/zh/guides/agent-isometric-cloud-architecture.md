@@ -69,7 +69,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 ### 把改过的项目交给 Claude Code
 
-在 `orders.isotopo.json` 所在目录打开 Claude Code 或其他编程 Agent。首次使用可以先[安装 iso-topology](/zh/quickstart#first-time-install-iso-topology)，或[接入 MCP 客户端](/zh/guides/agent-clients)。
+在 `orders.isotopo.json` 所在目录打开 Claude Code 或其他编程 Agent。首次使用可以先[安装 iso-topology](/zh/quickstart#first-time-install-iso-topology)，或[接入 MCP 客户端](/zh/agent/clients)。
 
 ```text
 用 iso-topology 打开 orders.isotopo.json。保留名为 Orders 的 ECS 节点和现有布局。

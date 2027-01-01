@@ -9,11 +9,11 @@
   },
   "agent/compatibility": {
     "en": "f2aa00e18990c7d9ad3101fd2e9a609e0d5dfd26d62f764ef14e8297d3612f08",
-    "zh": "64e779d7ee10e3193fcfb89b39b739c5e77005bf0e8881bb85c6347d8d91d2ed"
+    "zh": "1e279683ced23841e2415ac6a2bc7c1d3f206c3c54f0b0176b5fa10336632978"
   },
   "agent/skill": {
     "en": "87157bc312dfcc70b510908e9094602e5f944faad8f72bd6133dfd6b5828df04",
-    "zh": "005249fb8a8613a80453c77b1f40508e86954c0acb2feedf25c98613e8717206"
+    "zh": "1a5f28b36cbea9dccd541d56877f0d11b3cb3eb5ec4e4cc91d1eead5c699eec8"
   },
   "agent/skill-handoff": {
     "en": "3fe681a51ada4bdc8aebd1ad5bdc384283c3daec184f76be88e7bf022acc6a2e",
@@ -77,7 +77,7 @@
   },
   "concepts/what-is-iso-topology": {
     "en": "07bb21441ed46cbebc4441e506c1d79695dd94ac8754dd00bfb2acc5c472bbfd",
-    "zh": "b4255606386e5e3bb2e3867dee335dd90d31f791c61d84ef6da8421ee2aeab01"
+    "zh": "d93ba97b98f1bf9738a6fcb0d2f53405ea683c931380e0b6732c3ca1b638eeb2"
   },
   "concepts/why-isometric": {
     "en": "49bddfea8fba0aafa0d2e314cd1ce6bd33124dc10f0dca6266ba42fcfe39f7a1",
@@ -253,7 +253,7 @@
   },
   "guides/agent-isometric-cloud-architecture": {
     "en": "5bd53230b0c9be0fa4231ed1228bcced02b715b4e9e7ecb0b81af1e1334457d1",
-    "zh": "3dd8f7b28f48f89a98339689641e3d390a957cfc69b87cf067339a76d2d9e1a9"
+    "zh": "f5f3b7060fa89de28e15cf525d3907b25fbd0e2b87c00962bd27c1012c837182"
   },
   "guides/ai-architecture-diagram-workflow": {
     "en": "66d389a70ab13c8ac60b9959ffebfb6758d8cd4628f439fe8ad3020db803cca9",
@@ -369,7 +369,7 @@
   },
   "guides/studio": {
     "en": "6077a594f8bbbd9df02b91afe35cd599806005d182fe3a6316f73789c7ef70b1",
-    "zh": "3ef07ecd57b94171bd0746645b495f6150200cfc3fd4bc40f175e706a6610852"
+    "zh": "34b92b120589cd313b537bc8703892a00112630aa52e7d8bc464b3b1fcae834c"
   },
   "guides/styling": {
     "en": "8efb122725449ded06a7da29914e8fc90b979bae9e3cbafdd337d3e3821437c3",
@@ -393,11 +393,11 @@
   },
   "integrations": {
     "en": "a63dae86c9c897f5814a56307f556d16ca3d189e1ec180357384f88d5a8740fd",
-    "zh": "195ba1e2a11a4adfda941130a684b6f0325362434c10e732517f2535d60d82ec"
+    "zh": "4186da0bfb906f725ee329850ea566ead274576b8cf375a7c35b0858b7ee234f"
   },
   "integrations/cursor": {
     "en": "ad4d73a54ed1b3e9158a35841be975bf78452c3a56257a473f161f25de97582c",
-    "zh": "83cf483801b5b1b25bf279696dd49482a7b90d375a216930341576e3c6300c72"
+    "zh": "cdcb87b2c9e17bd02b54d5a6191edd70ba1ba40069fbb1426102f88519a78683"
   },
   "integrations/jaeger": {
     "en": "a71b6647b43a1e931f0544995af18bf56be9ce7894efd02040dea2d70d9ac612",

@@ -15,9 +15,13 @@ def menus(en, zh):
 
 
 class SiteParity(unittest.TestCase):
-    def test_legacy_client_urls(self):
-        self.assertEqual(site.pair_nav(menus(["agent/clients"], ["zh/guides/agent-clients"])),
-                         ["agent/clients"])
+    def test_client_guide_switch_and_redirect(self):
+        self.assertEqual(site.pair_nav(menus(["agent/clients"], ["zh/agent/clients"])), ["agent/clients"])
+        with self.assertRaisesRegex(ValueError, "Expected zh/agent/clients"):
+            site.pair_nav(menus(["agent/clients"], ["zh/guides/agent-clients"]))
+        config = json.loads((site.DOCS / "docs.json").read_text())
+        self.assertEqual([item["destination"] for item in config["redirects"]
+                          if item["source"] == "/zh/guides/agent-clients"], ["/zh/agent/clients"])
 
     def test_navigation(self):
         for pages in (["zh/b", "zh/a"], ["zh/a"], ["b", "a"]):

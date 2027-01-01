@@ -148,6 +148,7 @@
 - [给绘图 Agent 的提示模板](https://iso-topology.beauty/zh/agent/PROMPT_TEMPLATE.md): 从完整提示、精简上下文和校验循环中选择适合客户端的接入方式。
 - [按任务查找图源片段](https://iso-topology.beauty/zh/agent/RECIPES.md): 从相对定位到图标、分组、连线和质量验证，按绘图意图选择合适的语法。
 - [可下载的节点和拓扑图源](https://iso-topology.beauty/zh/agent/SAMPLES.md): 找到适合的节点或完整场景，打开原始输入并与对应的渲染结果对照。
+- [连接本地 MCP 服务](https://iso-topology.beauty/zh/agent/clients.md): 选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
 - [哪些编程助手能用绘图 Skill？](https://iso-topology.beauty/zh/agent/compatibility.md): 核对 Pi 和 OpenCode 的 Skill 发现方式、已有客户端记录，以及本地 CLI 和 MCP 的使用条件。
 - [同一组绘图任务在三个工具中的表现](https://iso-topology.beauty/zh/agent/evaluation.md): 对照 27 次 CLI 任务与独立的 MCP 回归实验，了解验证标准、环境故障和样本限制。
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
@@ -210,7 +211,6 @@
 - [用副本和标注解释服务容量](https://iso-topology.beauty/zh/getting-started/04-replicas-annotations.md): 用 YAML 堆叠三个副本，指定连接落在哪一层，并为其中一个添加说明。
 - [在 README 里发布一张可持续更新的架构图](https://iso-topology.beauty/zh/getting-started/05-publishing.md): 保留可编辑的来源，为 GitHub、文档站、幻灯片和打印选择适合的文件。
 - [让 Agent 加一个 Redis，怎么保证其他节点不动？](https://iso-topology.beauty/zh/guides/add-cache-without-reflow.md): 从 Kubernetes 清单里找到图上漏画的 Redis，校验只增加一条调用关系，保住原来的 24 个节点位置和 27 条走线。
-- [连接本地 MCP 服务](https://iso-topology.beauty/zh/guides/agent-clients.md): 选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
 - [AWS 拓扑图：追踪一次跨可用区的写入](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。
 - [让 Agent 画第一版，自己调整后再交回去](https://iso-topology.beauty/zh/guides/ai-architecture-diagram-workflow.md): 从三节点架构开始，加上缓存，保留手工位置，并把同一版图源和 SVG 一起发布。
 - [在架构图上演示一次请求](https://iso-topology.beauty/zh/guides/animate-a-path.md): 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。

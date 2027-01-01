@@ -505,7 +505,7 @@
                   "zh/guides/embed",
                   "zh/integrations/jaeger",
                   "zh/guides/website-map",
-                  "zh/guides/agent-clients"
+                  "zh/agent/clients"
                 ]
               }
             ]
@@ -734,6 +734,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/zh/guides/agent-clients",
+      "destination": "/zh/agent/clients"
+    },
     {
       "source": "/assets/articles/mermaid-isometric/01-service.mmd",
       "destination": "https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd"

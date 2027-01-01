@@ -43,7 +43,7 @@ class TestJourneys(unittest.TestCase):
         clients = {entry.strip().split()[0] for row in help_text.splitlines()
                    if row.startswith("  ") and ", " in row for entry in row.split(", ")}
         self.assertIn("opencode", clients)
-        for slug in ("agent/clients", "zh/guides/agent-clients"):
+        for slug in ("agent/clients", "zh/agent/clients"):
             commands = set(re.findall(r"isotopo setup ([a-z][a-z-]*)", page(slug)))
             self.assertEqual(clients | {"generic"}, commands)
 

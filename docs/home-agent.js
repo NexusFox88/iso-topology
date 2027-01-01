@@ -194,7 +194,7 @@
     const manual = element('a', '', zh ? '手动安装 ↗' : 'Manual setup ↗');
     manual.href = intro.querySelector('.iso-dev-manual').getAttribute('href');
     const clients = element('a', 'iso-agent-clients');
-    clients.href = zh ? '/zh/guides/agent-clients' : '/agent/clients';
+    clients.href = zh ? '/zh/agent/clients' : '/agent/clients';
     clients.title = zh ? '查看 Agent 接入方式' : 'See agent setup instructions';
     clients.append(element('span', 'iso-client-label', zh ? '支持的编程助手' : 'Works well with'));
     const marks = element('span', 'iso-client-list');

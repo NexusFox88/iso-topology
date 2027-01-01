@@ -11,13 +11,11 @@ from urllib.parse import urljoin
 from reference import DOCS, FENCE, blocks, table_shapes, routes as reference_routes
 
 LOCK = Path(__file__).with_name("site_i18n.json")
-# Both paths have published inbound links. Keep them stable.
-ALIASES = {"agent/clients": "zh/guides/agent-clients"}
 LEGACY = {"getting-started/00-onboarding"}
 
 
 def localized(slug):
-    return ALIASES.get(slug, "zh/" + slug)
+    return "zh/" + slug
 
 
 def pair_nav(config):

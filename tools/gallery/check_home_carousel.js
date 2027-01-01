@@ -33,7 +33,7 @@
   const panel = home.querySelector('.iso-agent-prompt');
   const clients = panel.querySelector('.iso-agent-clients');
   const zh = home.lang === 'zh';
-  assert(clients?.pathname === (zh ? '/zh/guides/agent-clients' : '/agent/clients'), 'Missing localized agent setup');
+  assert(clients?.pathname === (zh ? '/zh/agent/clients' : '/agent/clients'), 'Missing localized agent setup');
   assert(clients.querySelector('.iso-client-label').textContent === (zh ? '支持的编程助手' : 'Works well with'), 'Missing compatibility label');
   const names = [...clients.querySelectorAll('.iso-client')];
   assert(names.map(item => item.textContent).join() === 'Claude Code,Codex,Cursor,Antigravity CLI', 'Missing agent');

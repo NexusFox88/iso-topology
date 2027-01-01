@@ -62,7 +62,7 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你�
 | 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
 | 稳定版下载 | [最新发行版与校验文件](https://github.com/NexusFox88/iso-topology/releases/latest) |
 | 安装方式 | macOS、Linux 和 Windows 均有原生安装器和发行包；只有从源码构建才需要 Go。[查看安装方式](/zh/getting-started/01-install)。 |
-| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/zh/guides/agent-clients)。 |
+| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/zh/agent/clients)。 |
 | 可编辑产物 | 本地 Studio 编辑保存的项目；SVG 可导出固定等距或俯视视角。PNG 导出需要可选光栅化工具。 |
 
 渲染引擎不调用模型 API。模型由你使用的 Coding Agent 提供，并遵循该客户端自己的权限与计费。Agent 与渲染器的数据边界见[本地渲染与数据](/zh/guides/local-rendering-and-data)。

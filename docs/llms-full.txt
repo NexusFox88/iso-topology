@@ -19350,7 +19350,7 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 isotopo setup generic
 ```
 
-把输出中的命令和参数填入客户端的 stdio 服务配置，重新打开会话并检查工具列表。需要逐项命令时见[客户端配置](/zh/guides/agent-clients)。
+把输出中的命令和参数填入客户端的 stdio 服务配置，重新打开会话并检查工具列表。需要逐项命令时见[客户端配置](/zh/agent/clients)。
 
 ## 接续 Studio 中的改动
 
@@ -20091,6 +20091,127 @@ Source: https://iso-topology.beauty/zh/agent/SAMPLES
 
 ---
 
+## 连接本地 MCP 服务
+Source: https://iso-topology.beauty/zh/agent/clients
+
+选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
+
+想画图或继续编辑时，[安装绘图 Skill](/zh/agent/skill) 即可。它能直接调用 CLI。如果需要让客户端通过 MCP 列出并调用各个绘图工具，再按以下步骤配置。
+
+想在源码旁边打开画布，请看 [VS Code 扩展](/zh/integrations/vscode) 和 [Cursor Classic](/zh/integrations/cursor)。下文的配置供 Agent 调用渲染器。
+
+先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
+
+[用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
+
+## 请 Agent 复查一次修改
+
+> 请在副本里把报表查询改接到副本库。保留订单写入主库的连线。用同一份批准的规则核对前后工程，列出改动的端口和无法判断的路线。改错时只修副本，再检查一次。
+
+`iso_review` 接收修改前后的两个完整工程对象 `before` 和 `after`。让 Agent 读取工程内容，别把文件路径当作参数。只传两个工程会得到差异报告。传入已批准的 `expect` 规则后，查看 `status`、`violations` 和 `unverified`。工具调用成功仍可能返回 `violation`。参考[报表改接练习](/zh/articles/verify-architecture-diagram-changes)复查具体端口。
+
+## 选择接入方式
+
+```bash
+isotopo setup --list
+```
+
+| 客户端 | 命令 | 执行内容 |
+| --- | --- | --- |
+| Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
+| Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
+| Cursor | `isotopo setup cursor` | 合并到 `~/.cursor/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
+| Gemini CLI | `isotopo setup gemini` | 调用 `gemini mcp add --scope user` |
+| GitHub Copilot CLI | `isotopo setup copilot` | 合并到 `$COPILOT_HOME/mcp-config.json`，未设置时用 `~/.copilot/mcp-config.json` |
+| VS Code / Copilot | `isotopo setup vscode` | 使用同一份 Copilot 原生配置；会话里选择 Copilot |
+| OpenCode v2 | `isotopo setup opencode` | 调用 `opencode mcp add --global`；v1 配置格式不同 |
+| Kiro | `isotopo setup kiro` | 合并到 `~/.kiro/settings/mcp.json` |
+| Claude Desktop | `isotopo setup claude-desktop` | 合并到当前系统的 `claude_desktop_config.json` |
+| Roo Code | `isotopo setup roo` | 合并到当前项目的 `.roo/mcp.json` |
+| Cline | `isotopo setup cline` | 输出配置，在 **MCP Servers → Configure → Configure MCP Servers** 导入 |
+| Windsurf / Devin Local | `isotopo setup windsurf` | 输出配置，在客户端 MCP 配置 / raw config 中合并 |
+
+自动接入先检查本地服务。直接修改配置文件时保留其他服务与字段、备份原文件；遇到已有不同的 isotopo 配置或带注释的 JSON 会保持原文件并提示手动合并。配置文件类型的客户端还可用 `--config PATH` 指定目标。不会修改模型账号，也不会自动批准全部工具。
+
+新开会话，确认 isotopo 工具可用，然后[描述第一张图](/zh/quickstart)。按下方的连接检查步骤，确认客户端能出图、保存项目并继续修改。
+
+## 先看配置，再决定如何导入
+
+```bash
+isotopo setup cursor --print
+```
+
+所有命名接入均支持 `--print`，只输出配置，不修改客户端。Cline 与 Windsurf 默认使用导入方式，因为活动配置位置可能随宿主、版本变化。OpenCode 输出针对 v2 的 `mcp.servers`；v1 应按对应版本文档，把同一个 local 服务对象放在 `mcp` 下。
+
+## Cline CLI
+
+原生安装后，用 `isotopo setup cline` 输出的实际可执行文件路径注册：
+
+```bash
+cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+也可使用[latest npx 命令](/zh/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
+
+## 手动配置 stdio MCP
+
+```bash
+isotopo setup generic
+# 等价写法：
+isotopo setup --print
+```
+
+命令自动找到已安装的服务，打印包含绝对路径的配置。例如：
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "/absolute/path/to/isotopo-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+使用你本机实际打印的路径。如果客户端使用表单，填 **transport = stdio**、**command = 该路径**，参数和环境变量留空。`mcpServers` 是常见配置外层，并非 MCP 协议规定；其他客户端按自己的格式导入。Windows 路径会自动进行 JSON 转义。
+
+进程由客户端启动，不需要另开后台服务或填写 URL。渲染器应安装在 Agent 实际运行的主机或容器上。仅支持远程 HTTP 连接的云端客户端不能直接启动本地 stdio 服务。
+
+## 不支持 MCP，也能用命令行
+
+Agent 只要能使用终端和读写本地文件，就可以调用同一套引擎。安装后告诉它：
+
+```text
+用已安装的 isotopo CLI 画知识库问答架构：文档导入、索引、检索，
+再生成带引用的回答。先读 isotopo capabilities 获取能力，
+由你创建和检查图源，给我看到图片，并保存可编辑项目以便后续修改。
+```
+
+Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio --background` 打开保存的项目。[可选 Skill](/zh/agent/MCP#绘图-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
+
+## 如何让下一次修改保留手动调整？
+
+[下载运单项目和回放脚本](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip)。第一次调用 `iso_design` 会生成 `project.isotopo.json`。在 [Studio](/zh/guides/studio) 拖动 **Operator**，把 **Renderer** 改成 **Label maker**，等保存完成。
+
+第二次调用前重新读文件。把 `source` 里 **Submit** 的标签改成 **Receive**，作为 `dsl` 传入。把刚保存的 `layout_state` 作为 `previous` 传入。对照 `finish.isotopo.json`，四条连接、拖动的位置和新名称都应保留。
+
+## 验证连接、出图和再次编辑
+
+1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
+2. 客户端 MCP 面板确认连接，按正常流程授权。
+3. 用自然语言要求出图，打开返回的 SVG，并确认项目已保存。
+4. 再要求一次修改，确认图片和项目同步更新。想亲手调时[转到 Studio](/zh/quickstart)。
+
+## 客户端配置依据
+
+不同版本的客户端可能使用不同配置路径。按需查阅对应的官方说明。
+
+[Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
+
+---
+
 ## 哪些编程助手能用绘图 Skill？
 Source: https://iso-topology.beauty/zh/agent/compatibility
 
@@ -20104,7 +20225,7 @@ Source: https://iso-topology.beauty/zh/agent/compatibility
 | --- | --- |
 | Codex 和 Claude Code | [实际编辑记录](/zh/agent/skill-handoff)展示两个客户端接续同一份工程，中途有人用 Studio 精修。 |
 | Pi 0.80.2 | RPC 命令列表从 `~/.agents/skills` 发现 `skill:draw-iso-diagram`。用 RPC 的本地命令接口审查 Studio 保存的工程，并导出平面图与等距图。[项目内的 Skill](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) 只会在受信任项目中加载。 |
-| OpenCode 1.19.6 | `opencode debug skill` 在 `.agents/skills` 中找到同一份文件。用 [v1 配置](/zh/guides/agent-clients)连接到了本地 MCP 服务。[OpenCode 目录说明](https://opencode.ai/docs/skills/)。 |
+| OpenCode 1.19.6 | `opencode debug skill` 在 `.agents/skills` 中找到同一份文件。用 [v1 配置](/zh/agent/clients)连接到了本地 MCP 服务。[OpenCode 目录说明](https://opencode.ai/docs/skills/)。 |
 | Cursor | 用编辑器[比较两个工程](/zh/integrations/cursor)。画布扩展和 Agent 可以分别使用。 |
 
 发现 Skill 只能确认客户端读到了说明。要检验一次模型会话，请让它[改动一条报表查询路径](/zh/quickstart)，再检查落盘的文件。无法调用本地工具的客户端还需要可执行渲染的环境。
@@ -20113,7 +20234,7 @@ Source: https://iso-topology.beauty/zh/agent/compatibility
 
 ## 其他客户端
 
-使用 Gemini CLI、GitHub Copilot、Antigravity、Kiro、Cline、Roo Code 或 Windsurf 时，先在安装器里找对应客户端。找不到时，可让能操作终端的 Agent 运行 `isotopo doctor` 和 `isotopo capabilities --section quickstart`。需要逐个调用绘图工具时，再[配置本地 MCP](/zh/guides/agent-clients)。
+使用 Gemini CLI、GitHub Copilot、Antigravity、Kiro、Cline、Roo Code 或 Windsurf 时，先在安装器里找对应客户端。找不到时，可让能操作终端的 Agent 运行 `isotopo doctor` 和 `isotopo capabilities --section quickstart`。需要逐个调用绘图工具时，再[配置本地 MCP](/zh/agent/clients)。
 
 **找不到 Skill？** 检查是否同时安装了 `draw-iso-diagram/SKILL.md` 和同级 `references/` 目录。项目级安装只作用于当前工作区。若使用容器或远程工作区，在 Agent 实际运行的环境中检查渲染器。
 
@@ -20255,7 +20376,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 渲染器和 Skill 按 Apache-2.0 发布。安装后可以在本地渲染。更换客户端时，带上最新的工程文件和完整的 [Skill 目录](https://github.com/NexusFox88/iso-topology-skills)。
 
-[手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/zh/gallery)
+[手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/agent/clients) · [作品示例](/zh/gallery)
 
 ---
 
@@ -21666,7 +21787,7 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你�
 | 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
 | 稳定版下载 | [最新发行版与校验文件](https://github.com/NexusFox88/iso-topology/releases/latest) |
 | 安装方式 | macOS、Linux 和 Windows 均有原生安装器和发行包；只有从源码构建才需要 Go。[查看安装方式](/zh/getting-started/01-install)。 |
-| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/zh/guides/agent-clients)。 |
+| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/zh/agent/clients)。 |
 | 可编辑产物 | 本地 Studio 编辑保存的项目；SVG 可导出固定等距或俯视视角。PNG 导出需要可选光栅化工具。 |
 
 渲染引擎不调用模型 API。模型由你使用的 Coding Agent 提供，并遵循该客户端自己的权限与计费。Agent 与渲染器的数据边界见[本地渲染与数据](/zh/guides/local-rendering-and-data)。
@@ -25558,127 +25679,6 @@ isotopo studio proposed.isotopo.json
 
 ---
 
-## 连接本地 MCP 服务
-Source: https://iso-topology.beauty/zh/guides/agent-clients
-
-选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
-
-想画图或继续编辑时，[安装绘图 Skill](/zh/agent/skill) 即可。它能直接调用 CLI。如果需要让客户端通过 MCP 列出并调用各个绘图工具，再按以下步骤配置。
-
-想在源码旁边打开画布，请看 [VS Code 扩展](/zh/integrations/vscode) 和 [Cursor Classic](/zh/integrations/cursor)。下文的配置供 Agent 调用渲染器。
-
-先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
-
-[用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
-
-## 请 Agent 复查一次修改
-
-> 请在副本里把报表查询改接到副本库。保留订单写入主库的连线。用同一份批准的规则核对前后工程，列出改动的端口和无法判断的路线。改错时只修副本，再检查一次。
-
-`iso_review` 接收修改前后的两个完整工程对象 `before` 和 `after`。让 Agent 读取工程内容，别把文件路径当作参数。只传两个工程会得到差异报告。传入已批准的 `expect` 规则后，查看 `status`、`violations` 和 `unverified`。工具调用成功仍可能返回 `violation`。参考[报表改接练习](/zh/articles/verify-architecture-diagram-changes)复查具体端口。
-
-## 选择接入方式
-
-```bash
-isotopo setup --list
-```
-
-| 客户端 | 命令 | 执行内容 |
-| --- | --- | --- |
-| Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
-| Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
-| Cursor | `isotopo setup cursor` | 合并到 `~/.cursor/mcp.json` |
-| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
-| Gemini CLI | `isotopo setup gemini` | 调用 `gemini mcp add --scope user` |
-| GitHub Copilot CLI | `isotopo setup copilot` | 合并到 `$COPILOT_HOME/mcp-config.json`，未设置时用 `~/.copilot/mcp-config.json` |
-| VS Code / Copilot | `isotopo setup vscode` | 使用同一份 Copilot 原生配置；会话里选择 Copilot |
-| OpenCode v2 | `isotopo setup opencode` | 调用 `opencode mcp add --global`；v1 配置格式不同 |
-| Kiro | `isotopo setup kiro` | 合并到 `~/.kiro/settings/mcp.json` |
-| Claude Desktop | `isotopo setup claude-desktop` | 合并到当前系统的 `claude_desktop_config.json` |
-| Roo Code | `isotopo setup roo` | 合并到当前项目的 `.roo/mcp.json` |
-| Cline | `isotopo setup cline` | 输出配置，在 **MCP Servers → Configure → Configure MCP Servers** 导入 |
-| Windsurf / Devin Local | `isotopo setup windsurf` | 输出配置，在客户端 MCP 配置 / raw config 中合并 |
-
-自动接入先检查本地服务。直接修改配置文件时保留其他服务与字段、备份原文件；遇到已有不同的 isotopo 配置或带注释的 JSON 会保持原文件并提示手动合并。配置文件类型的客户端还可用 `--config PATH` 指定目标。不会修改模型账号，也不会自动批准全部工具。
-
-新开会话，确认 isotopo 工具可用，然后[描述第一张图](/zh/quickstart)。按下方的连接检查步骤，确认客户端能出图、保存项目并继续修改。
-
-## 先看配置，再决定如何导入
-
-```bash
-isotopo setup cursor --print
-```
-
-所有命名接入均支持 `--print`，只输出配置，不修改客户端。Cline 与 Windsurf 默认使用导入方式，因为活动配置位置可能随宿主、版本变化。OpenCode 输出针对 v2 的 `mcp.servers`；v1 应按对应版本文档，把同一个 local 服务对象放在 `mcp` 下。
-
-## Cline CLI
-
-原生安装后，用 `isotopo setup cline` 输出的实际可执行文件路径注册：
-
-```bash
-cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
-```
-
-也可使用[latest npx 命令](/zh/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
-
-## 手动配置 stdio MCP
-
-```bash
-isotopo setup generic
-# 等价写法：
-isotopo setup --print
-```
-
-命令自动找到已安装的服务，打印包含绝对路径的配置。例如：
-
-```json
-{
-  "mcpServers": {
-    "isotopo": {
-      "command": "/absolute/path/to/isotopo-mcp",
-      "args": []
-    }
-  }
-}
-```
-
-使用你本机实际打印的路径。如果客户端使用表单，填 **transport = stdio**、**command = 该路径**，参数和环境变量留空。`mcpServers` 是常见配置外层，并非 MCP 协议规定；其他客户端按自己的格式导入。Windows 路径会自动进行 JSON 转义。
-
-进程由客户端启动，不需要另开后台服务或填写 URL。渲染器应安装在 Agent 实际运行的主机或容器上。仅支持远程 HTTP 连接的云端客户端不能直接启动本地 stdio 服务。
-
-## 不支持 MCP，也能用命令行
-
-Agent 只要能使用终端和读写本地文件，就可以调用同一套引擎。安装后告诉它：
-
-```text
-用已安装的 isotopo CLI 画知识库问答架构：文档导入、索引、检索，
-再生成带引用的回答。先读 isotopo capabilities 获取能力，
-由你创建和检查图源，给我看到图片，并保存可编辑项目以便后续修改。
-```
-
-Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio --background` 打开保存的项目。[可选 Skill](/zh/agent/MCP#绘图-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
-
-## 如何让下一次修改保留手动调整？
-
-[下载运单项目和回放脚本](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip)。第一次调用 `iso_design` 会生成 `project.isotopo.json`。在 [Studio](/zh/guides/studio) 拖动 **Operator**，把 **Renderer** 改成 **Label maker**，等保存完成。
-
-第二次调用前重新读文件。把 `source` 里 **Submit** 的标签改成 **Receive**，作为 `dsl` 传入。把刚保存的 `layout_state` 作为 `previous` 传入。对照 `finish.isotopo.json`，四条连接、拖动的位置和新名称都应保留。
-
-## 验证连接、出图和再次编辑
-
-1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
-2. 客户端 MCP 面板确认连接，按正常流程授权。
-3. 用自然语言要求出图，打开返回的 SVG，并确认项目已保存。
-4. 再要求一次修改，确认图片和项目同步更新。想亲手调时[转到 Studio](/zh/quickstart)。
-
-## 客户端配置依据
-
-不同版本的客户端可能使用不同配置路径。按需查阅对应的官方说明。
-
-[Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
-
----
-
 ## AWS 拓扑图：追踪一次跨可用区的写入
 Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
@@ -25749,7 +25749,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 ### 把改过的项目交给 Claude Code
 
-在 `orders.isotopo.json` 所在目录打开 Claude Code 或其他编程 Agent。首次使用可以先[安装 iso-topology](/zh/quickstart#first-time-install-iso-topology)，或[接入 MCP 客户端](/zh/guides/agent-clients)。
+在 `orders.isotopo.json` 所在目录打开 Claude Code 或其他编程 Agent。首次使用可以先[安装 iso-topology](/zh/quickstart#first-time-install-iso-topology)，或[接入 MCP 客户端](/zh/agent/clients)。
 
 ```text
 用 iso-topology 打开 orders.isotopo.json。保留名为 Orders 的 ECS 节点和现有布局。
@@ -28799,7 +28799,7 @@ YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和�
 
 [下载同一张图的三个版本](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。
 
-对照 `finish.isotopo.json`，检查 **Operator** 的位置和 **Label maker** 的名字。若两项都丢了，检查 Agent 是否又读了 `start.isotopo.json`。使用 [MCP](/zh/guides/agent-clients) 时，图源和布局要从同一个保存版本读取。
+对照 `finish.isotopo.json`，检查 **Operator** 的位置和 **Label maker** 的名字。若两项都丢了，检查 Agent 是否又读了 `start.isotopo.json`。使用 [MCP](/zh/agent/clients) 时，图源和布局要从同一个保存版本读取。
 
 ## 工作台入口
 
@@ -29490,7 +29490,7 @@ Source: https://iso-topology.beauty/zh/integrations
 <div className="iso-agent-index">
 <a href="/zh/agent/compatibility">兼容性与实测 →</a>
 <p><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenCode</span><span>Pi</span><span>Gemini CLI</span><span>GitHub Copilot</span></p>
-<a href="/zh/guides/agent-clients">可选的 MCP 设置 ↗</a>
+<a href="/zh/agent/clients">可选的 MCP 设置 ↗</a>
 </div>
 <section className="iso-connect" id="editors">
 <div><h2>编辑器与笔记</h2><p>在代码和笔记旁打开可编辑工程。VS Code 和 Cursor 扩展自带渲染器。</p></div>
@@ -29560,7 +29560,7 @@ Source: https://iso-topology.beauty/zh/integrations/cursor
 给我看平面图，等我审查后再决定是否替换原文件。
 ```
 
-扩展提供画布。Cursor Agent 还需要能访问工程并调用 iso-topology。走 CLI 时，在 Agent 运行的机器上执行 `npm install -g @nexusfox88/iso-topology@latest`。使用本地 MCP 时，按 [Cursor 接入指南](/zh/guides/agent-clients) 配置。点复制只会写入剪贴板。
+扩展提供画布。Cursor Agent 还需要能访问工程并调用 iso-topology。走 CLI 时，在 Agent 运行的机器上执行 `npm install -g @nexusfox88/iso-topology@latest`。使用本地 MCP 时，按 [Cursor 接入指南](/zh/agent/clients) 配置。点复制只会写入剪贴板。
 
 ## 怎么确认原来的布局和连线都保留了？
 

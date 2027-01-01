@@ -427,6 +427,9 @@
     <loc>https://iso-topology.beauty/zh/agent/SAMPLES</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/agent/clients</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/agent/compatibility</loc>
   </url>
   <url>
@@ -611,9 +614,6 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/add-cache-without-reflow</loc>
-  </url>
-  <url>
-    <loc>https://iso-topology.beauty/zh/guides/agent-clients</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture</loc>
