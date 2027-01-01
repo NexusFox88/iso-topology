@@ -1,5 +1,15 @@
 const el = (id) => document.getElementById(id)
 const slug = document.body.dataset.template
+const guide = el('walkthrough')
+if (guide && new URLSearchParams(location.search).get('lang') === 'zh') {
+  const url = new URL(guide.href)
+  url.pathname = '/zh' + url.pathname
+  guide.href = url.href
+  guide.lang = 'zh'
+  el('task').lang = 'zh'
+  el('task').replaceChildren('用 Rename 给节点改名，点 Compare 对照两张图，再用 Save project 保存副本。', guide)
+  guide.textContent = '查看原始案例 ↗'
+}
 const modes = [...document.querySelectorAll('[data-view]')]
 const worker = new Worker(new URL('./worker.js', import.meta.url))
 const history = [],
@@ -76,6 +86,7 @@ worker.onmessage = ({ data }) => {
     edge = 0
     if (action === 'open') {
       document.querySelector('h1').textContent = 'Local project'
+      el('task').lang = 'en'
       el('task').textContent = 'Edit this copy locally. Save a new project to keep your changes.'
     }
   }

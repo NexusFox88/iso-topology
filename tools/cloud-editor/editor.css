@@ -58,6 +58,13 @@ a:hover,
 summary:hover {
   color: var(--accent);
 }
+#walkthrough {
+  color: var(--accent);
+  white-space: nowrap;
+}
+#walkthrough:hover {
+  text-decoration: underline;
+}
 header details {
   position: relative;
   border-left: 1px solid var(--rule);
