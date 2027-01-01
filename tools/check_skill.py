@@ -20,6 +20,12 @@ def inventory(root):
 def main():
     content = (SOURCE / 'SKILL.md').read_text()
     assert content.startswith('---\n'), 'missing frontmatter'
+    # Keep the whole entry readable in small skill previews. References ship
+    # separately, so both the CLI workflow and the permission boundary belong here.
+    assert len(content) <= 3500, 'move long examples into references/'
+    for required in ('--seal-requirements', '--repair-missing', '--state', 'iso_design',
+                     'without permission', 'checked requirements-to-source-to-scene'):
+        assert required in content, f'missing entry instruction: {required}'
     frontmatter = content.split('---', 2)[1]
     assert re.search(r'^name: draw-iso-diagram$', frontmatter, re.M)
     assert re.search(r'^description: .+', frontmatter, re.M)
