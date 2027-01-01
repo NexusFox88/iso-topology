@@ -28,7 +28,9 @@ const cases = [
 
 test('native runtime: version pinning, project fidelity, atomic drafts and cancellation', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'path with spaces '))
-  t.after(() => rm(dir, { recursive: true, force: true }))
+  // Windows can keep the copied executable locked briefly after the CLI exits.
+  // Retry only transient filesystem errors and still fail on a persistent lock.
+  t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 6, retryDelay: 100 }))
   const local = join(dir, basename(binary))
   await copyFile(binary, local)
   await assert.rejects(createNativeEngine({ binary: local, version: '0.0.1' }), {
