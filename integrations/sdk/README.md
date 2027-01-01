@@ -4,16 +4,16 @@ Render two views of the same office network. Follow cable C17 to Build 02 in `to
 
 ## Run the Node example
 
-In an empty folder with Node.js 20 or later, install the JavaScript client.
+In an empty folder with Node.js 20 or later, install the JavaScript client from the [SDK release](https://github.com/NexusFox88/iso-topology/releases/tag/sdk-v0.1.0).
 
 ```sh
 npm init -y
-npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
+npm install --save-exact https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/nexusfox88-iso-topology-sdk-0.1.0.tgz
 ```
 
-Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/275505a8be08328ff2b96e05d3b1fa37ef692e1e/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
+Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/v0.36.0/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
 
-Download the [0.30.0 CLI](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0) for [Apple silicon](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_darwin_arm64.tar.gz), [Linux x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_linux_amd64.tar.gz), [Windows x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_windows_amd64.zip). Check the archive against [checksums.txt](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/checksums.txt), extract it and copy the native isotopo binary (isotopo.exe on Windows) into the same folder. You can also [build it locally](#build-the-renderer-from-source).
+Download the [0.36.0 CLI](https://github.com/NexusFox88/iso-topology/releases/tag/v0.36.0) for [Apple silicon](https://github.com/NexusFox88/iso-topology/releases/download/v0.36.0/isotopo_0.36.0_darwin_arm64.tar.gz), [Linux x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.36.0/isotopo_0.36.0_linux_amd64.tar.gz), [Windows x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.36.0/isotopo_0.36.0_windows_amd64.zip). Check the archive against [checksums.txt](https://github.com/NexusFox88/iso-topology/releases/download/v0.36.0/checksums.txt), extract it and copy the native isotopo binary (isotopo.exe on Windows) into the same folder. You can also [build it locally](#build-the-renderer-from-source).
 
 Save this as `preview.mjs` and run `node preview.mjs`. The example stops if an output file already exists.
 
@@ -24,7 +24,6 @@ import { resolve } from 'node:path'
 
 const engine = await createNativeEngine({
   binary: resolve(process.platform === 'win32' ? 'isotopo.exe' : 'isotopo'),
-  version: '0.30.0',
 })
 try {
   const doc = engine.open(await readFile('office-network.isotopo.json', 'utf8'))
@@ -41,15 +40,15 @@ Use `engine.open(yaml,{format:'yaml',origin:'block'})` for a Markdown block. Pas
 
 ## Build the renderer from source
 
-From the [preview checkout](https://github.com/NexusFox88/iso-topology/tree/275505a8be08328ff2b96e05d3b1fa37ef692e1e) with Go 1.26.2 or later, run the following command and copy the resulting binary into your example folder. On Windows, use `-o isotopo.exe`.
+From the [release checkout](https://github.com/NexusFox88/iso-topology/tree/v0.36.0) with Go 1.26.2 or later, run the following command and copy the resulting binary into your example folder. On Windows, use `-o isotopo.exe`.
 
 ```sh
-go build -ldflags="-X main.buildVersion=0.30.0" -o isotopo ./cmd/isotopo
+go build -ldflags="-X main.buildVersion=v0.36.0" -o isotopo ./cmd/isotopo
 ```
 
 ## Web
 
-For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. This older archive bundles the 0.1.0-alpha.4 preview. For the responsive map, open the [service map example](https://iso-topology.beauty/guides/website-map).
+For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. For the responsive map, open the [service map example](https://iso-topology.beauty/guides/website-map).
 
 To use the worker in your own page, copy `public/renderer` to `sdk/` beside the HTML along with `public/office-network.isotopo.json` and `public/office-network.svg`. Serve all three from the same origin. A browser can show the static image without JavaScript.
 

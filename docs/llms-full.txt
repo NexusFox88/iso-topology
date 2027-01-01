@@ -12902,8 +12902,10 @@ Open `http://127.0.0.1:8080/`. Open `service.isotopo.json` in [Studio](/guides/s
 
 Copy `outline.json` and `bindings.json` from the archive next to this component. Change each `href` to a path in your app, such as `/docs/logs`. The example uses fragment links to its own operation descriptions.
 
+In your React 18 or 19 app, install the SDK directly from the GitHub release with npm.
+
 ```sh
-npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
+npm install --save-exact https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/nexusfox88-iso-topology-sdk-0.1.0.tgz
 ```
 
 To install from source, run `npm install --install-links /path/to/iso-topology/integrations/sdk` in your app, replacing the path with the SDK directory in your checkout.
@@ -29224,8 +29226,10 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 将压缩包里的 `outline.json` 和 `bindings.json` 放在组件旁边。示例中的链接指向页面内的操作说明。接入自己的应用时，把每个 `href` 改成站内路径，例如 `/docs/logs`。
 
+在已有的 React 18 或 19 项目中，直接用 npm 安装 GitHub Release 里的 SDK。
+
 ```sh
-npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
+npm install --save-exact https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/nexusfox88-iso-topology-sdk-0.1.0.tgz
 ```
 
 如果从源码安装，在应用目录里运行 `npm install --install-links /path/to/iso-topology/integrations/sdk`，将路径换成本地仓库中的 SDK 目录。

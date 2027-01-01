@@ -17,6 +17,7 @@ on:
       - 'docs/assets/office-network/**'
       - 'docs/assets/editor/**'
       - 'docs/**/integrations/*.mdx'
+      - 'docs/**/guides/website-map.mdx'
       - 'docs/assets/icon-192.png'
       - 'docs/assets/wordmark-*.svg'
       - 'docs/assets/symbol.svg'
@@ -385,6 +386,8 @@ jobs:
             dist/notebook/
           retention-days: 7
           if-no-files-found: error
+      - name: Install the published SDK from the guides and render both views
+        run: ISOTOPO_BINARY="$PWD/dist/isotopo" node integrations/test/public-sdk.mjs
       - name: Install the SDK in a clean consumer and exercise the standalone examples
         run: |
           python integrations/test/kit_build.py dist/sdk
