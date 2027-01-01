@@ -7,7 +7,7 @@
 
 <h1 align="center">Architecture diagrams that live with your code.</h1>
 
-Draw architecture diagrams in VS Code or Cursor. Let your coding agent edit the same project, trace connections in plan view, review the changes in Git and present the result in 2.5D.
+iso-topology is an open-source architecture diagramming tool. Ask your coding agent to draw a system, then fine-tune it in Studio. Trace connections in a flat view, present the same project in a 2.5D isometric view, and review changes in Git.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>Install in VS Code</strong></a> ·
@@ -49,21 +49,19 @@ As the system grows, the on-call engineer needs to trace inputs and the design t
 
 ## Try an edit in your browser
 
-Drag a service, change a connection and compare both views of the same project.
-
-[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [Office network](https://nexusfox88.github.io/iso-topology/network/)
-
-[Trace a write across AWS Availability Zones](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). Follow API B to the writer in the [plan](docs/assets/solutions/aws-dual-az-plan.svg), then find the boundary it crosses in the [isometric view](docs/assets/plates/aws-dual-az.svg). [Open the shared project](docs/assets/plates/aws-dual-az.isotopo.json).
-
 **[Move reporting reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica)** · [Starting project](docs/assets/read-routing/primary.isotopo.json)
 
 Select **Read from Replica**. [Compare the two routes](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) and check that Orders still writes to Primary.
 
+Open a project, drag a component or reconnect a service, then compare the flat and isometric views.
+
+[Kubernetes](https://nexusfox88.github.io/iso-topology/kubernetes/) · [Office network](https://nexusfox88.github.io/iso-topology/network/) · [AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/)
+
+Trace the [cross-zone write in AWS](https://iso-topology.beauty/solutions/aws-multi-az) to the primary database. [Project file](docs/assets/plates/aws-dual-az.isotopo.json) · [Plan SVG](docs/assets/solutions/aws-dual-az-plan.svg) · [Isometric SVG](docs/assets/plates/aws-dual-az.svg)
+
 **[Rename an AWS service](https://nexusfox88.github.io/iso-topology/?example=aws)** · [Starting project](docs/assets/aws-agent/before.isotopo.json)
 
 Change **API / ECS** to **Orders**, click **Apply label** and download the project. [Put Amazon SQS between Orders and the worker](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). In the [finished diagram](docs/assets/aws-agent/orders-queued.isotopo.json), all six original nodes keep their positions.
-
-[Compare plan and isometric views of one AWS deployment](https://iso-topology.beauty/solutions/aws-multi-az). Follow the write from API B across zones.
 
 <a id="let-your-agent-install-and-draw"></a>
 
@@ -156,7 +154,6 @@ Drag a node or reroute an arrow. Studio saves changes to the file you opened. Wa
 
 | Task | Working example |
 |---|---|
-| Explain why two zones share a single writer | [Two PowerPoint slides and the AWS project](https://iso-topology.beauty/solutions/aws-multi-az) |
 | Check a switch shutdown and print the installer’s port list | [Two 42U racks and an offline replay](https://iso-topology.beauty/guides/switch-shutdown) · [Wrong-port PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5) |
 | Keep a checkout overview and the detailed write path in sync | [Five views of one payment project](https://iso-topology.beauty/guides/keep-diagram-views-consistent) |
 | Ask an agent to add Redis and catch a stale service diagram | [Preserve 24 positions and 27 routes](https://iso-topology.beauty/guides/add-cache-without-reflow) |

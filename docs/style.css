@@ -921,7 +921,9 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 
 /* The view selector changes only the illustration. Project and controls stay put. */
 .iso-blueprint {container-type:inline-size;margin:24px 0 32px;color:var(--iso-ink)}
-.iso-view-tools,.iso-view-choice {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.iso-view-tools,.iso-view-choice,.iso-view-tools .iso-project-links {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.iso-view-tools .iso-project-links a {display:inline-flex;align-items:center;min-height:42px}
+.iso-view-tools .iso-project-links a:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 .iso-view-tools {justify-content:space-between;margin-bottom:14px;gap:10px;font-size:15px}
 .iso-view-choice {display:none}
 .iso-projections .iso-view-choice {display:flex}
@@ -949,6 +951,9 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
  .iso-view-tools {font-size:14px;gap:6px}
  .iso-view-choice {gap:12px}
  .iso-view-choice [data-pair] {padding-inline:9px}
+}
+@container(max-width:480px) {
+ .iso-blueprint:lang(en) .iso-view-tools:has(.iso-project-links) > div {width:100%;justify-content:space-between}
 }
 @container(min-width:761px) {
   .iso-blueprint.is-paired .iso-drawing>a {display:grid;place-items:center;aspect-ratio:1.55;background:var(--paper,#fff)}

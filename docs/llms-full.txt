@@ -12916,9 +12916,9 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
       <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#try-an-edit">Try an edit ↓</a></div><a className="iso-dev-manual" href="/getting-started/01-install">Manual setup ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
-      <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" fetchPriority="high" /></a>
-      <div className="iso-plate-note"><span className="iso-plate-caption">Show how traffic spans two availability zones.</span></div>
-      <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div>
+      <a className="iso-system-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" fetchPriority="high" /></a>
+      <div className="iso-plate-note"><span className="iso-plate-caption">Follow a request from a Service to its Pods.</span></div>
+      <div className="iso-system-bar"><strong>Kubernetes</strong><a className="iso-carousel-edit" href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
@@ -13026,9 +13026,9 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
         <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud regional APIs behind a global load balancer" width="1704" height="1117" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Follow requests across two regions.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Download project ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="kubernetes-request">
-        <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>Follow a request from a Service to its Pods.</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div></div>
+      <div className="iso-work" data-work="aws-dual-az">
+        <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>Show how traffic spans two availability zones.</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="Enlarge Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="Connect document indexing to retrieval." width="2529" height="1125" loading="lazy" /></a>
@@ -18241,11 +18241,12 @@ Trace an ALB request through two private tiers to the single writer in an RDS Mu
 
 A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
 
-[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
-
 <div className="iso-blueprint not-prose" lang="en">
 <div className="iso-view-tools">
+<div className="iso-project-links">
+<a href="https://nexusfox88.github.io/iso-topology/aws/" target="_blank" rel="noopener">Edit online ↗</a>
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+</div>
 <div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
 </div>
 <div className="iso-drawings" aria-live="polite">
@@ -18253,6 +18254,8 @@ A user saves a change through **Web B**. The nearest database is **Standby**. Fo
 <div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
 </div>
 </div>
+
+Open **Edit online**, change **API B** to **Orders** and select **Rename**. Use **Compare** to check the new name in both views, then **Save project** to keep a copy.
 
 ## Read the database end first
 
@@ -18293,11 +18296,15 @@ Connections: 0 added, 1 removed, 6 preserved
 Routes: 6 unchanged, 0 changed, 0 unverified
 ```
 
+If you see `iso-route-clearance-unresolved`, check the isometric view for lines or arrowheads hidden behind components. `6 unchanged` tells you that the six paths kept their geometry.
+
 Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)
 
 ## Update the slide after a change
+
+[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
 
 Edit `project.isotopo.json` in Studio. Export to a fresh directory with `isotopo bundle project.isotopo.json updated`. Reuse the included `slides.json` with the [PowerPoint exporter](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export). Titles, captions and speaker notes are editable in PowerPoint. Change the topology in the project so the slide and plan agree.
 
@@ -29230,9 +29237,9 @@ Source: https://iso-topology.beauty/zh
       <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#try-an-edit">试改一条线 ↓</a></div><a className="iso-dev-manual" href="/zh/getting-started/01-install">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
-      <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
-      <div className="iso-plate-note"><span className="iso-plate-caption">看流量如何分到两个可用区。</span></div>
-      <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div>
+      <a className="iso-system-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" fetchPriority="high" /></a>
+      <div className="iso-plate-note"><span className="iso-plate-caption">追踪请求从 Service 到 Pod 的路径。</span></div>
+      <div className="iso-system-bar"><strong>Kubernetes</strong><a className="iso-carousel-edit" href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div>
     </section>
     <a className="iso-view-all" href="/zh/gallery">浏览 35 张作品 ↗</a>
   </div>
@@ -29340,9 +29347,9 @@ Source: https://iso-topology.beauty/zh
         <a className="iso-work-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-regions.svg" alt="Google Cloud 全球负载均衡器后面的两组区域 API" width="1704" height="1117" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪请求如何分流到两个区域。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a></div></div>
       </div>
-      <div className="iso-work" data-work="kubernetes-request">
-        <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>追踪请求从 Service 到 Pod 的路径。</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div></div>
+      <div className="iso-work" data-work="aws-dual-az">
+        <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>看流量如何分到两个可用区。</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="放大 Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="让文档处理与检索共享索引。" width="2529" height="1125" loading="lazy" /></a>
@@ -32946,11 +32953,12 @@ Source: https://iso-topology.beauty/zh/solutions/aws-multi-az
 
 一位用户通过 **Web B** 保存修改。离它最近的数据库标着 **Standby**。顺着 **API B** 出发的实线走，就能找到接收写入的实例。
 
-[下载两页 PowerPoint 和可编辑工程](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip)。第一页讲清为什么两个可用区只有一个写入点。有人追问哪条请求跨区，再切到第二页。
-
 <div className="iso-blueprint not-prose" lang="zh">
 <div className="iso-view-tools">
+<div className="iso-project-links">
+<a href="https://nexusfox88.github.io/iso-topology/aws/?lang=zh" target="_blank" rel="noopener">在线编辑 ↗</a>
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
+</div>
 <div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
 </div>
 <div className="iso-drawings" aria-live="polite">
@@ -32958,6 +32966,8 @@ Source: https://iso-topology.beauty/zh/solutions/aws-multi-az
 <div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两组私有服务分处两个可用区。API B 的写入要跨区。</div></div>
 </div>
 </div>
+
+点 **在线编辑**，把 **API B** 改名为 **Orders**，点 **Rename**。用 **Compare** 确认两张图都更新了，再点 **Save project** 保存副本。
 
 ## 从数据库反向读图
 
@@ -32998,11 +33008,15 @@ Connections: 0 added, 1 removed, 6 preserved
 Routes: 6 unchanged, 0 changed, 0 unverified
 ```
 
+若看到 `iso-route-clearance-unresolved`，请打开等距图，确认剩余连线和箭头没有被节点挡住。这里的 `6 unchanged` 只说明六条路径没有改动。
+
 设计参考 · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [继续追踪公网入口](/zh/examples/aws-confluence) · [全部架构实战](/zh/solutions)
 
 ## 部署变化后更新汇报页
+
+[下载两页 PowerPoint 和可编辑工程](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip)。第一页讲清为什么两个可用区只有一个写入点。有人追问哪条请求跨区，再切到第二页。
 
 用 Studio 编辑 `project.isotopo.json`，再用 `isotopo bundle project.isotopo.json updated` 输出到新目录。把包里的 `slides.json` 交给 [PowerPoint 导出工具](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export)。标题、说明和演讲备注可以直接在 PowerPoint 修改。改接线时请回到工程里，保证平面图和汇报图一致。
 

@@ -5,9 +5,9 @@
   const hero = document.querySelector('.iso-carousel');
   assert(hero, 'Carousel did not initialize');
   const buttons = [...document.querySelectorAll('.iso-carousel-picker button')];
-  const works = ['azure-hub','gcp-regions','kubernetes-request','databricks',
-    'clickhouse','duckdb','snowflake','langchain'].map(id => document.querySelector('.iso-work[data-work="'+id+'"]'));
-  assert(buttons.length === works.length + 1, 'Missing artwork');
+  const works = new Map([...document.querySelectorAll('.iso-work[data-work]')].map(w => [w.dataset.work, w]));
+  assert(buttons.length === 9 && new Set(buttons.map(b => b.dataset.mark)).size === buttons.length, 'Missing artwork');
+  const editors = new Map([['aws-dual-az','aws'], ['azure-hub','azure'], ['gcp-regions','gcp'], ['kubernetes-request','kubernetes']]);
   const image = hero.querySelector('.iso-system-art img');
   await document.fonts.ready;
   window.scrollTo({top: 0, behavior: 'instant'});
@@ -106,18 +106,20 @@
     assert(project.pathname === art.pathname.replace(/\.svg$/, '.isotopo.json')
       && project.download === project.pathname.split('/').pop(), 'Incorrect project URL or filename');
     const editor = hero.querySelector('.iso-open-editor');
-    const slug = ['aws','azure','gcp'][i];
+    const plate = art.querySelector(':scope>svg').dataset.plate;
+    const slug = editors.get(plate);
     assert(slug ? editor?.href === 'https://nexusfox88.github.io/iso-topology/' + slug + '/' &&
       editor.offsetWidth > 0 && editor.textContent.includes(btn.title) : !editor, 'Incorrect editor for ' + art.pathname);
     assert(panel.querySelector('code').textContent === request, 'Example changed independent prompt');
     assert(buttons.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1,'Ambiguous selection');
     heights.push(hero.getBoundingClientRect().height);
     if (i) {
-      const source = works[i-1];
+      const source = works.get(plate);
+      assert(source && source.querySelector('h3').textContent.includes(btn.title), 'Wrong project title');
       assert(hero.querySelector('.iso-plate-caption').textContent === source.querySelector('p').textContent,'Wrong use case');
       assert(hero.querySelector('.iso-carousel-edit').href === source.querySelector('a[download]').href, 'Stale editable project');
       assert(hero.querySelector('.iso-system-art').href === source.querySelector('.iso-work-art').href, 'Stale full-size image');
-    } else assert(art.pathname.endsWith('/aws-dual-az.svg'), 'AWS should open the gallery');
+    } else assert(slug && !works.has(plate), 'Opening project must have a matching editor and unique artwork');
   }
   assert(Math.max(...heights) - Math.min(...heights) < 1, 'Art stage jumps between slides');
   const key = key => hero.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));

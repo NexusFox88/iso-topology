@@ -4,6 +4,7 @@
   // Key by the actual file, never by vendor. Other diagrams from the same
   // vendor can have entirely different nodes and saved positions.
   const editors = new Map([
+    ['/assets/plates/kubernetes-request.isotopo.json', 'kubernetes'],
     ['/assets/plates/aws-dual-az.isotopo.json', 'aws'],
     ['/assets/plates/azure-hub.isotopo.json', 'azure'],
     ['/assets/plates/gcp-regions.isotopo.json', 'gcp'],
@@ -102,12 +103,15 @@
     const edit = hero.querySelector('.iso-carousel-edit');
     const note = caption.parentElement;
     addOfficeLink(home.querySelector('[data-office-editor]')?.parentElement, zh);
-    const vendors = [
-      ['azure-hub', 'azure'], ['gcp-regions', 'googlecloud'],
-      ['kubernetes-request', 'kubernetes'], ['databricks', 'databricks'], ['clickhouse', 'clickhouse'],
-      ['duckdb', 'duckdb'], ['snowflake', 'snowflake'], ['langchain', 'langchain']
-    ];
-    const works = vendors.map(([id]) => home.querySelector(`[data-work="${id}"]`));
+    const logos = new Map([
+      ['kubernetes-request', 'kubernetes'], ['langchain', 'langchain'], ['aws-dual-az', 'aws'],
+      ['duckdb', 'duckdb'], ['azure-hub', 'azure'], ['clickhouse', 'clickhouse'],
+      ['gcp-regions', 'googlecloud'], ['databricks', 'databricks'], ['snowflake', 'snowflake']
+    ]);
+    const first = art.pathname.split('/').pop().replace(/\.svg$/, '');
+    if (!logos.has(first)) return;
+    const works = [...logos.keys()].filter(id => id !== first)
+      .map(id => home.querySelector(`[data-work="${id}"]`));
     if (works.some(w => !w)) return;
     function slide(name, anchor, project, description) {
       const img = anchor.querySelector('img');
@@ -137,7 +141,7 @@
     picker.setAttribute('role', 'group');
     picker.setAttribute('aria-label', zh ? '选择架构图' : 'Choose a diagram');
     const marks = slides.map((slide, i) => {
-      const key = i ? vendors[i-1][1] : 'aws';
+      const key = logos.get(i ? works[i-1].dataset.work : first);
       const b = button((zh ? '查看：' : 'Show: ') + slide.title, '');
       b.title = slide.title;
       b.dataset.mark = key;

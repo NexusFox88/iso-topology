@@ -7,11 +7,12 @@ mode: "wide"
 
 A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
 
-[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
-
 <div className="iso-blueprint not-prose" lang="en">
 <div className="iso-view-tools">
+<div className="iso-project-links">
+<a href="https://nexusfox88.github.io/iso-topology/aws/" target="_blank" rel="noopener">Edit online ↗</a>
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+</div>
 <div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
 </div>
 <div className="iso-drawings" aria-live="polite">
@@ -19,6 +20,8 @@ A user saves a change through **Web B**. The nearest database is **Standby**. Fo
 <div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
 </div>
 </div>
+
+Open **Edit online**, change **API B** to **Orders** and select **Rename**. Use **Compare** to check the new name in both views, then **Save project** to keep a copy.
 
 ## Read the database end first
 
@@ -59,11 +62,15 @@ Connections: 0 added, 1 removed, 6 preserved
 Routes: 6 unchanged, 0 changed, 0 unverified
 ```
 
+If you see `iso-route-clearance-unresolved`, check the isometric view for lines or arrowheads hidden behind components. `6 unchanged` tells you that the six paths kept their geometry.
+
 Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)
 
 ## Update the slide after a change
+
+[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
 
 Edit `project.isotopo.json` in Studio. Export to a fresh directory with `isotopo bundle project.isotopo.json updated`. Reuse the included `slides.json` with the [PowerPoint exporter](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export). Titles, captions and speaker notes are editable in PowerPoint. Change the topology in the project so the slide and plan agree.
 

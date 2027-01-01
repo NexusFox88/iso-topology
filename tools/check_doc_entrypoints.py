@@ -178,8 +178,22 @@ for readme in (root/'README.md', root/'README.zh-CN.md'):
             failures.append(f'{readme.name} needs exactly one {example} exercise link')
         allowed.setdefault(readme, []).append(url)
 
-    for slug in ('aws', 'azure', 'gcp', 'network'):
+    for slug in ('kubernetes', 'network', 'aws', 'azure', 'gcp'):
         url = f'https://nexusfox88.github.io/iso-topology/{slug}/'
+        if slug == 'aws':
+            if prefix:
+                url += '?lang=zh'
+            case = f'{prefix}solutions/aws-multi-az'
+            guide = root / f'docs/{case}.mdx'
+            project = '/assets/plates/aws-dual-az.isotopo.json'
+            for target in (f'{site}/{case}', 'docs' + project):
+                if f']({target})' not in text:
+                    failures.append(f'{readme.name} missing AWS example entry {target}')
+            body = guide.read_text(encoding='utf-8')
+            if body.count(f'href="{url}"') != 1 or f'href="{project}" download=' not in body:
+                failures.append(f'{guide} needs the matching editor and project')
+            allowed[guide] = [url]
+            allowed[root/'docs/llms-full.txt'].append(url)
         if text.count(f']({url})') != 1:
             failures.append(f'{readme.name} needs exactly one {slug} editor link')
         allowed.setdefault(readme, []).append(url)
@@ -189,7 +203,10 @@ trial = 'https://nexusfox88.github.io/iso-topology/?example=replica'
 for prefix, readme in [('', 'README.md'), ('zh/', 'README.zh-CN.md')]:
     for page in [root/readme, root/'docs'/prefix/'index.mdx', root/'docs'/prefix/'quickstart.mdx']:
         target = f']({trial})' if page.name == 'quickstart.mdx' else f'href="{trial}"'
-        if page.read_text().count(target) != 1:
+        content = page.read_text()
+        if page == root/readme and target not in content.split('\n## ', 1)[0]:
+            failures.append(f'{readme} needs the shared first edit in its introduction')
+        if content.count(target) != 1:
             failures.append(f'{page.name} needs one direct trial entry')
         allowed.setdefault(page, []).append(trial)
 
@@ -239,8 +256,8 @@ for path in sorted(docs.union(entries)):
                     failures.append(f'{path.relative_to(root)}:{n} link directly to {asset_aliases[link]}')
         for url in allowed.get(path, ()):
             line = line.replace(f']({url})', ']()')
-            if url == trial:
-                line = line.replace(f'href="{trial}"', '')
+            if url == trial or '/iso-topology/aws/' in url:
+                line = line.replace(f'href="{url}"', '')
         if path in service_pages:
             for url in service_pages[path]:
                 line = line.replace(f'src="{url}"', '')

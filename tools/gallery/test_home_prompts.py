@@ -34,7 +34,10 @@ class HomePrompts(unittest.TestCase):
                 article = (folder / 'articles/edit-architecture-diagrams-with-ai.md').read_text()
                 self.assertNotIn('iso-workbench', page)
                 self.assertNotIn('/assets/plates/dispatch.', page)
-                self.assertIn('/assets/plates/aws-dual-az.isotopo.json', page)
+                hero = page.split('className="iso-system-hero"', 1)[1].split('</section>', 1)[0]
+                art = re.search(r'href="/assets/plates/([\w-]+)\.svg"', hero).group(1)
+                self.assertIn(f'/assets/plates/{art}.isotopo.json', hero)
+                self.assertNotIn(f'data-work="{art}"', page)
                 self.assertIn('/assets/kite/walkthrough.mp4', page)
                 self.assertIn('/assets/kite/kite.isotopo.json', page)
                 self.assertEqual(re.findall(r'data-seek="([0-9.]+)"', page), ['0', '9.2', '24.9'])

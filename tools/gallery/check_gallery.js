@@ -6,8 +6,8 @@
   const gallery = document.querySelector('.iso-gallery');
   assert(gallery && gallery.querySelectorAll('h1').length === 1, 'Missing gallery heading');
   const editors = [...gallery.querySelectorAll('.iso-open-editor')];
-  assert(editors.length === 4 && editors.every(a => a.offsetWidth > 0), 'Missing direct editor');
-  assert(editors.map(a => a.pathname.split('/').at(-2)).sort().join() === 'aws,azure,gcp,network',
+  assert(editors.length === 5 && editors.every(a => a.offsetWidth > 0), 'Missing direct editor');
+  assert(editors.map(a => a.pathname.split('/').at(-2)).sort().join() === 'aws,azure,gcp,kubernetes,network',
     'Unexpected gallery editor destinations');
   const prints = [...gallery.querySelectorAll('.iso-print')];
   assert(prints.length === 35, 'Incomplete gallery');

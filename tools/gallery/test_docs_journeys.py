@@ -108,7 +108,7 @@ class TestFirstVisit(unittest.TestCase):
                      if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'pages')
         script = read(DOCS/'home-carousel.js')
         targets = dict(re.findall(r"\['/assets/([^']+)\.isotopo\.json', '([a-z]+)'\]", script))
-        self.assertEqual(set(targets.values()), {'aws', 'azure', 'gcp', 'network'})
+        self.assertEqual(set(targets.values()), set(pages))
         for asset, slug in targets.items():
             self.assertEqual(pages[slug][3], asset)
             self.assertTrue((DOCS/f'assets/{asset}.isotopo.json').is_file())

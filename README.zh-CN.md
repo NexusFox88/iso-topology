@@ -7,7 +7,7 @@
 
 <h1 align="center">让架构图跟代码一起演进。</h1>
 
-用 VS Code 或 Cursor 画架构图，也可以让编程 Agent 修改同一份工程。用平面图核对连接，在 Git 里审查改动，再从同一版本导出 2.5D 演示图。
+iso-topology 是一款开源架构绘图工具。让编程 Agent 画出系统架构，在 Studio 里手动微调。同一份工程，用平面图核对连接，用 2.5D 等距图讲解系统，在 Git 里审查改动。
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>安装 VS Code 扩展</strong></a> ·
@@ -47,21 +47,19 @@
 
 ## 在浏览器里改一处
 
-在同一份工程中拖动服务、换线，对照平面图和等距图。
-
-[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [办公室网络](https://nexusfox88.github.io/iso-topology/network/)
-
-[追踪一次跨区写入](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture)。打开 [AWS 双区工程](docs/assets/plates/aws-dual-az.isotopo.json)，沿平面图找到 API B 的写入端点，再切到[等距图](docs/assets/plates/aws-dual-az.svg)看它跨过了哪个可用区边界。
-
 **[把报表查询切到只读副本](https://nexusfox88.github.io/iso-topology/?example=replica)** · [初始项目](docs/assets/read-routing/primary.isotopo.json)
 
 点击 **Read from Replica**。[对照修改前后的读写路径](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools)，确认报表从副本读取，订单仍写入主库。
 
+在浏览器里打开一份工程。拖动节点或改接一条线，再对照平面图和等距图。
+
+[Kubernetes](https://nexusfox88.github.io/iso-topology/kubernetes/) · [办公室网络](https://nexusfox88.github.io/iso-topology/network/) · [AWS](https://nexusfox88.github.io/iso-topology/aws/?lang=zh) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/)
+
+沿着 [AWS 跨区写入路径](https://iso-topology.beauty/zh/solutions/aws-multi-az)找到主库。[工程源文件](docs/assets/plates/aws-dual-az.isotopo.json) · [平面图 SVG](docs/assets/solutions/aws-dual-az-plan.svg) · [等距图 SVG](docs/assets/plates/aws-dual-az.svg)
+
 **[给 AWS 服务改名](https://nexusfox88.github.io/iso-topology/?example=aws)** · [初始项目](docs/assets/aws-agent/before.isotopo.json)
 
 把 **API / ECS** 改成 **Orders**，点击 **Apply label** 并下载项目。接着[在 Orders 和 Worker 之间加入 Amazon SQS](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture)。打开[加完队列的项目](docs/assets/aws-agent/orders-queued.isotopo.json)，可以看到原有六个节点都留在原位。
-
-[对照 AWS 平面图和等距图](https://iso-topology.beauty/zh/solutions/aws-multi-az)。沿着 API B 的写入路径找主库。
 
 <a id="让-agent-安装并出图"></a>
 
@@ -155,7 +153,6 @@ isotopo studio jobs.isotopo.json
 
 | 任务 | 可直接打开的例子 |
 |---|---|
-| 向业务团队解释为什么两个可用区只有一个写入点 | [两页 AWS 汇报和工程](https://iso-topology.beauty/zh/solutions/aws-multi-az) |
 | 停交换机前查受影响设备，交付端口表 | [两个 42U 机柜和完整回放](https://iso-topology.beauty/zh/guides/switch-shutdown) · [接错端口的 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5) |
 | 同时维护支付概览和订单写入路径 | [同一个工程的五张图](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent) |
 | 让 Agent 添加缓存，检查漏画的服务和意外移位 | [保留 24 个位置和 27 条走线](https://iso-topology.beauty/zh/guides/add-cache-without-reflow) |
