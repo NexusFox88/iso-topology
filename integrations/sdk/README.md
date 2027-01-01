@@ -4,11 +4,11 @@ Render two views of the same office network. Follow cable C17 to Build 02 in `to
 
 ## Run the Node example
 
-In an empty folder with Node.js 20 or later, install the JavaScript client from the [SDK release](https://github.com/NexusFox88/iso-topology/releases/tag/sdk-v0.1.0).
+In an empty folder with Node.js 20 or later, install the JavaScript client. The [SDK release](https://github.com/NexusFox88/iso-topology/releases/tag/sdk-v0.1.0) includes the same package and checksums.
 
 ```sh
 npm init -y
-npm install --save-exact https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/nexusfox88-iso-topology-sdk-0.1.0.tgz
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
 ```
 
 Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/v0.36.0/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.

@@ -18,7 +18,7 @@ const tar = 'nexusfox88-iso-topology-sdk-' + version + '.tgz'
 test('The SDK quickstart pins the packaged version and links outside npm to public resources', async () => {
   const guide = await readFile(new URL('README.md', sdk), 'utf8')
   const preview = 'https://github.com/NexusFox88/iso-topology/releases/download/sdk-v' + version + '/'
-  assert.ok(guide.includes('npm install --save-exact ' + preview + tar + '\n'))
+  assert.ok(guide.includes('npm install --save-exact ' + name + '@' + version + '\n'))
   assert.ok(guide.includes(preview + 'SHA256SUMS)'))
   assert.ok(guide.includes(preview + 'SDK-preview.zip)'))
   assert.doesNotMatch(guide, /\]\(\.\.?\//)

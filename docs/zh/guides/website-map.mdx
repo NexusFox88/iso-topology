@@ -29,13 +29,13 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 将压缩包里的 `outline.json` 和 `bindings.json` 放在组件旁边。示例中的链接指向页面内的操作说明。接入自己的应用时，把每个 `href` 改成站内路径，例如 `/docs/logs`。
 
-在已有的 React 18 或 19 项目中，直接用 npm 安装 GitHub Release 里的 SDK。
+在 React 18 或 19 项目中安装 SDK。地图在浏览器里运行，无需安装命令行工具。
 
 ```sh
-npm install --save-exact https://github.com/NexusFox88/iso-topology/releases/download/sdk-v0.1.0/nexusfox88-iso-topology-sdk-0.1.0.tgz
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
 ```
 
-如果从源码安装，在应用目录里运行 `npm install --install-links /path/to/iso-topology/integrations/sdk`，将路径换成本地仓库中的 SDK 目录。
+也可以下载[同一版本的安装包和校验文件](https://github.com/NexusFox88/iso-topology/releases/tag/sdk-v0.1.0)。如果从源码安装，在应用目录里运行 `npm install --install-links /path/to/iso-topology/integrations/sdk`，将路径换成本地仓库中的 SDK 目录。
 
 ```jsx
 'use client'

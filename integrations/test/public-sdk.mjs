@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const version = '0.1.0'
-const spec = `https://github.com/NexusFox88/iso-topology/releases/download/sdk-v${version}/nexusfox88-iso-topology-sdk-${version}.tgz`
+const spec = `@nexusfox88/iso-topology-sdk@${version}`
 const integrity = 'sha512-tbtXRYIyzFmaSy+Xu/SpQ0QXGUVoovGUMcONdPKmHl1dYxWh6zd6WOohxKkbY9ChXwGmcrVCWWyEUgFQkfUCNg=='
 for (const file of [
   'docs/guides/website-map.mdx',
@@ -24,11 +24,12 @@ try {
   const config = join(cwd, 'empty.npmrc')
   writeFileSync(config, '')
   execFileSync('npm', ['install', '--save-exact', spec, '--ignore-scripts',
-    '--no-fund', '--no-audit', '--userconfig', config, '--cache', join(cwd, 'cache')],
+    '--no-fund', '--no-audit', '--registry=https://registry.npmjs.org/', '--userconfig', config, '--cache', join(cwd, 'cache')],
     { cwd, stdio: 'inherit' })
   const lock = JSON.parse(readFileSync(join(cwd, 'package-lock.json'), 'utf8'))
   const sdk = lock.packages['node_modules/@nexusfox88/iso-topology-sdk']
   assert.equal(sdk.version, version)
+  assert.equal(new URL(sdk.resolved).hostname, 'registry.npmjs.org')
   assert.equal(sdk.integrity, integrity)
   execFileSync(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict'
