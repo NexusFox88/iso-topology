@@ -2186,6 +2186,8 @@ function wireDrag(preserveInspector=false){
     // thicken the drawing or place hit targets above later-painted nodes.
     const hit=p.cloneNode(false);
     hit.removeAttribute('data-connector');hit.removeAttribute('data-route');hit.removeAttribute('class');hit.removeAttribute('id');
+    // SVG markers paint independently of a transparent stroke and scale with its width.
+    for(const attr of ['marker-start','marker-mid','marker-end'])hit.removeAttribute(attr);
     hit.setAttribute('data-edge-hit',p.getAttribute('data-connector'));
     if(p.getAttribute('data-hit-clip'))hit.setAttribute('clip-path',p.getAttribute('data-hit-clip'));
     hit.setAttribute('stroke','transparent');hit.setAttribute('stroke-width','10');

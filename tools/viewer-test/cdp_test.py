@@ -1168,6 +1168,15 @@ check("cloud-blank-drag-place-undo", ev("""
  return !dirty&&zoomer.querySelectorAll('[data-service-icon=plan]').length===2&&zoomer.querySelectorAll('path[data-connector]').length===1;
 })()
 """))
+check("plan-arrow-only-on-visible-path", ev("""
+(()=>{
+ const path=zoomer.querySelector('path[data-connector][marker-end]');
+ const hit=zoomer.querySelector('path[data-edge-hit]');
+ return !!path && !!hit && hit.dataset.edgeHit===path.dataset.connector &&
+   getComputedStyle(path).markerEnd!=='none' && getComputedStyle(hit).markerEnd==='none' &&
+   hit.getAttribute('pointer-events')==='stroke' && hit.getAttribute('d')===path.getAttribute('d');
+})()
+"""))
 blank.terminate()
 check("cloud-blank-disk", "id: sqs-2" in blank_file.read_text())
 
