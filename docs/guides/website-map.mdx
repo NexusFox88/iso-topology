@@ -29,11 +29,13 @@ Open `http://127.0.0.1:8080/`. Open `service.isotopo.json` in [Studio](/guides/s
 
 Copy `outline.json` and `bindings.json` from the archive next to this component. Change each `href` to a path in your app, such as `/docs/logs`. The example uses fragment links to its own operation descriptions.
 
+Add the SDK to your React 18 or 19 app. The map runs in the browser without the CLI.
+
 ```sh
 npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
 ```
 
-To install from source, run `npm install --install-links /path/to/iso-topology/integrations/sdk` in your app, replacing the path with the SDK directory in your checkout.
+You can also download the [same package and checksums](https://github.com/NexusFox88/iso-topology/releases/tag/sdk-v0.1.0). To install from source, run `npm install --install-links /path/to/iso-topology/integrations/sdk` in your app, replacing the path with the SDK directory in your checkout.
 
 ```jsx
 'use client'
