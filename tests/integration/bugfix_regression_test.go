@@ -10,6 +10,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/input"
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // hasErr reports whether any issue is error-severity.
@@ -639,4 +640,59 @@ func TestApplyMove_IdempotentInAutosizeGroup(t *testing.T) {
 	if !strings.Contains(string(out2), "wx: 50") || !strings.Contains(string(out2), "wy: 30") {
 		t.Fatalf("real move incorrect (want wx:50,wy:30):\n%s", out2)
 	}
+}
+
+func TestValidate_RoutedPlanLoop(t *testing.T) {
+	const src = `
+canvas: {projection: top, padding: 24, aspectRatio: -1}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: total, shape: rectangle, geom: {w: 200, d: 80, h: 12}}
+    connectors:
+      - from: total.port-front-25
+        to: total.port-front-75
+        routing: orthogonal2
+        arrow: triangle
+        planWaypoints: [{wx: 50, wy: 140}, {wx: 150, wy: 140}]
+`
+	doc, err := input.Parse([]byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	check := func(wantWarning bool) {
+		t.Helper()
+		found := false
+		for _, issue := range diagnostics.Validate(doc) {
+			if strings.Contains(issue.Message, "self-loop") {
+				found = true
+			}
+		}
+		if found != wantWarning {
+			t.Errorf("self-loop warning = %v, want %v", found, wantWarning)
+		}
+	}
+	svg := render.RenderDocument(doc)["scene"]
+	if !strings.Contains(svg, `d="M74.00 104.00 L74.00 164.00 L174.00 164.00 L174.00 104.00"`) ||
+		!strings.Contains(svg, `marker-end="url(#planarrow)"`) {
+		t.Fatal("expected a visible return path with distinct endpoints")
+	}
+	check(false)
+	c := doc.Nodes["scene"].Connectors[0]
+	c.Routing = "orthogonal"
+	check(false)
+	c.Routing = "straight"
+	check(true)
+	c.Routing = "orthogonal2"
+	c.From, c.To = "total.port-front", "total.port-front-50"
+	check(true)
+	c.From, c.To = "total.port-front-25", "total.port-front-75"
+	doc.Canvas.Projection = "iso"
+	check(true)
+	doc.Canvas.Projection = "top"
+	c.Waypoints3D, c.PlanWaypoints = c.PlanWaypoints, nil
+	check(false)
+	c.Waypoints3D = nil
+	check(true)
 }

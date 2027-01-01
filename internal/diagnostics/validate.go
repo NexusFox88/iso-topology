@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/internal/layout"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/routing"
@@ -201,9 +202,8 @@ func Validate(doc *model.Document) []model.Issue {
 					}
 				}
 			}
-			// A self-loop (from==to) projects to a zero-length segment: the
-			// arrow points in an arbitrary direction and no route is visible.
-			if c.From != "" && model.ConnectorTarget(c.From) == model.ConnectorTarget(c.To) {
+			// A plan loop can deliberately return to a different port on the same part.
+			if c.From != "" && model.ConnectorTarget(c.From) == model.ConnectorTarget(c.To) && !routedPlanLoop(doc.Canvas, c) {
 				issues = append(issues, model.Issue{
 					Severity: model.SeverityWarning,
 					Path:     cPath,
@@ -510,6 +510,21 @@ func Validate(doc *model.Document) []model.Issue {
 	issues = append(issues, StyleConsistencyIssues(doc)...)
 
 	return issues
+}
+
+func routedPlanLoop(canvas *model.Canvas, c *model.Connector) bool {
+	if canvas == nil || canvas.Projection != "top" || (c.Routing != "orthogonal" && c.Routing != "orthogonal2") ||
+		(len(c.PlanWaypoints) == 0 && len(c.Waypoints3D) == 0) {
+		return false
+	}
+	// Compare positions on a unit footprint without resolving or mutating layout.
+	// A side midpoint and its explicit 50% spelling denote the same port.
+	unit := geometry.PlanRect{W: 1, D: 1}
+	_, from, _ := model.SplitConnectorRef(c.From)
+	_, to, _ := model.SplitConnectorRef(c.To)
+	a, okA := routing.PlanPort(unit, from)
+	b, okB := routing.PlanPort(unit, to)
+	return okA && okB && (a.WX != b.WX || a.WY != b.WY)
 }
 
 // themeRoleIssues checks the named-theme surface: theme.use must name a
