@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "layout_state": {
+    "version": 1,
+    "positions": {
+      "orders": {
+        "x": -435,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "reports": {
+        "x": -95,
+        "y": 325,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "primary": {
+        "x": -95,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "replica": {
+        "x": 315,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "billing": {
+        "x": 315,
+        "y": -450,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      }
+    }
+  },
+  "format": "json",
+  "source": "{\n  \"canvas\": {\n    \"background\": \"#111224\",\n    \"padding\": 40\n  },\n  \"theme\": {\n    \"text\": {\n      \"family\": \"Source Sans Pro\",\n      \"size\": 24,\n      \"weight\": \"600\",\n      \"color\": \"#F4F2FF\"\n    }\n  },\n  \"nodes\": {\n    \"scene\": {\n      \"shape\": \"composite\",\n      \"parts\": [\n        {\n          \"id\": \"orders\",\n          \"label\": \"Orders\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": -435,\n            \"wy\": -65,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 190,\n            \"d\": 130,\n            \"h\": 36\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#504698\",\n              \"left\": \"#302969\",\n              \"right\": \"#393079\"\n            },\n            \"stroke\": {\n              \"color\": \"#AD9CFB\",\n              \"width\": 2\n            },\n            \"text\": {\n              \"family\": \"Source Sans Pro\",\n              \"size\": 35,\n              \"color\": \"#FFFFFF\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"cornerRadius\": 0\n            }\n          }\n        },\n        {\n          \"id\": \"reports\",\n          \"label\": \"Reports\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": -95,\n            \"wy\": 325,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 190,\n            \"d\": 130,\n            \"h\": 36\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#DFFF81\",\n              \"left\": \"#95AF53\",\n              \"right\": \"#6B873F\"\n            },\n            \"stroke\": {\n              \"color\": \"#DEFF87\",\n              \"width\": 2\n            },\n            \"text\": {\n              \"family\": \"Source Sans Pro\",\n              \"size\": 35,\n              \"color\": \"#1B2A16\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"cornerRadius\": 0\n            }\n          }\n        },\n        {\n          \"id\": \"primary\",\n          \"label\": \"Primary\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": -95,\n            \"wy\": -65,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 190,\n            \"d\": 130,\n            \"h\": 36\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#504698\",\n              \"left\": \"#302969\",\n              \"right\": \"#393079\"\n            },\n            \"stroke\": {\n              \"color\": \"#AD9CFB\",\n              \"width\": 2\n            },\n            \"text\": {\n              \"family\": \"Source Sans Pro\",\n              \"size\": 35,\n              \"color\": \"#FFFFFF\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            }\n          }\n        },\n        {\n          \"id\": \"replica\",\n          \"label\": \"Replica\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 315,\n            \"wy\": -65,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 190,\n            \"d\": 130,\n            \"h\": 36\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#504698\",\n              \"left\": \"#302969\",\n              \"right\": \"#393079\"\n            },\n            \"stroke\": {\n              \"color\": \"#AD9CFB\",\n              \"width\": 2\n            },\n            \"text\": {\n              \"family\": \"Source Sans Pro\",\n              \"size\": 35,\n              \"color\": \"#FFFFFF\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            }\n          }\n        },\n        {\n          \"id\": \"billing\",\n          \"label\": \"Billing\",\n          \"shape\": \"rectangle\",\n          \"offset\": {\n            \"wx\": 315,\n            \"wy\": -450,\n            \"wz\": 0\n          },\n          \"geom\": {\n            \"w\": 190,\n            \"d\": 130,\n            \"h\": 36\n          },\n          \"style\": {\n            \"palette\": {\n              \"top\": \"#504698\",\n              \"left\": \"#302969\",\n              \"right\": \"#393079\"\n            },\n            \"stroke\": {\n              \"color\": \"#AD9CFB\",\n              \"width\": 2\n            },\n            \"text\": {\n              \"family\": \"Source Sans Pro\",\n              \"size\": 35,\n              \"color\": \"#FFFFFF\",\n              \"weight\": \"600\",\n              \"orient\": \"iso\"\n            },\n            \"effects\": {\n              \"cornerRadius\": 0\n            }\n          }\n        }\n      ],\n      \"connectors\": [\n        {\n          \"from\": \"orders.port-right\",\n          \"to\": \"primary.port-left\",\n          \"routing\": \"orthogonal\",\n          \"arrow\": \"triangle\",\n          \"stroke\": {\n            \"color\": \"#B4A5FF\",\n            \"width\": 4\n          }\n        },\n        {\n          \"from\": \"primary.port-right\",\n          \"to\": \"replica.port-left\",\n          \"routing\": \"orthogonal\",\n          \"arrow\": \"triangle\",\n          \"stroke\": {\n            \"color\": \"#B4A5FF\",\n            \"width\": 4\n          }\n        },\n        {\n          \"from\": \"reports.port-right\",\n          \"to\": \"replica.port-front\",\n          \"routing\": \"orthogonal\",\n          \"arrow\": \"triangle\",\n          \"stroke\": {\n            \"color\": \"#DFFF81\",\n            \"width\": 5\n          }\n        },\n        {\n          \"to\": \"replica.port-back\",\n          \"routing\": \"orthogonal\",\n          \"arrow\": \"triangle\",\n          \"labelFontSize\": 24,\n          \"label\": \"read\",\n          \"stroke\": {\n            \"color\": \"#DFFF81\",\n            \"width\": 4\n          },\n          \"from\": \"billing.port-front\"\n        },\n        {\n          \"to\": \"primary.port-back\",\n          \"waypoints\": [\n            {\n              \"wx\": 140,\n              \"wy\": -385\n            },\n            {\n              \"wx\": 140,\n              \"wy\": -145\n            }\n          ],\n          \"routing\": \"orthogonal\",\n          \"arrow\": \"triangle\",\n          \"labelFontSize\": 24,\n          \"label\": \"write\",\n          \"stroke\": {\n            \"color\": \"#F4A079\",\n            \"width\": 4\n          },\n          \"from\": \"billing.port-left\"\n        }\n      ]\n    }\n  }\n}"
+}

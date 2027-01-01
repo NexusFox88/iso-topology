@@ -1,0 +1,13 @@
+{
+  "roles": {
+    "primary": "primary",
+    "replica": "replica"
+  },
+  "operations": {
+    "orders.port-right": "write",
+    "primary.port-right": "replicate",
+    "reports.port-right": "read",
+    "billing.port-front": "read",
+    "billing.port-left": "write"
+  }
+}
